@@ -1,0 +1,251 @@
+/* Home page refinement, agent 4 (task 43.1): Featured picks (section 3) and Event packs (section 4).
+   Both sections read as one screen at 1440 x 680 below the 80 px header: their sizes follow the window's height
+   (svh) between a floor and a ceiling. Section rhythm: --a4-gap above each. Look A's inks, the store's lettering (Figtree).
+   Featured keeps look B's studio sweep (home-a-xb.css), smaller and with twenty pieces. Event packs has three
+   variations (home-variants.js), one set of labels with hairlines to each product, and a preview drawer. */
+
+.la { --a4-gap: clamp(56px, 10svh, 112px); --a4-ink: #12342A; --a4-forest: #1F4A36; --a4-muted: #4B655D; --a4-meta: #6E827B;
+  --a4-dew: #E1E8E4; --a4-mist: #F1F5F2; --a4-ease: cubic-bezier(.2, .7, .2, 1);
+  --a4-studio: radial-gradient(120% 92% at 50% 18%, #FFFFFF 0%, #F6F6F8 42%, #E9EAEE 100%); }
+
+/* ---------- 3. Featured picks ---------- */
+.xb .a4-feat {
+  --a4-stage: clamp(210px, calc(100svh - 392px), 380px);
+  --a4-pad: clamp(10px, 2svh, 22px);
+}
+.xb .a4-feat.b-section { padding-top: var(--a4-gap); }
+.xb .a4-feat .b-head { margin-bottom: clamp(14px, 2.6svh, 30px); }
+.xb .a4-feat .b-head h2 { font-size: clamp(34px, calc(14px + 3.6svh), 46px); }
+.xb .a4-feat .b-head p { margin-top: 8px; font-size: 17px; }
+/* a plain light ground (owner, 2026-11-30: no band behind the products): each product stands on its own soft shadow */
+.xb .a4-feat .b-feat-sweep { background: none; }
+.xb .a4-feat .b-feat-stage .p::after {
+  bottom: -7px; width: 78%; height: 16px; background: radial-gradient(closest-side, rgba(0, 0, 0, .22), rgba(0, 0, 0, .07) 58%, transparent); filter: blur(3px);
+}
+.xb .a4-feat .b-feat-track { padding-top: var(--a4-pad); padding-bottom: var(--a4-pad); }
+.xb .a4-feat .b-feat-item { flex: 0 0 clamp(232px, 18.4vw, 330px); padding-right: 22px; }
+.xb .a4-feat .b-feat-item, .xb .a4-feat .b-feat-item a { min-width: 0; }   /* a long row of swatches never widens its card */
+.xb .a4-feat .b-feat-stage { height: var(--a4-stage); }
+.xb .a4-feat .b-feat-stage .p {
+  width: auto; height: calc(var(--h, 60) * .9%); aspect-ratio: var(--ar, 1); bottom: 8%; max-width: 100%;
+}
+.xb .a4-feat .b-feat-stage .p > img { width: 100%; height: 100%; object-fit: contain; }
+.xb .a4-feat .b-feat-stage .p.is-hang::after { width: 50%; }
+.xb .a4-feat .b-feat-stage .p:has(img[src*="ball-"])::after { display: none; }   /* the ball pictures carry their own shadow */
+.xb .a4-feat .b-feat-name { display: block; font-size: 17px; font-weight: 600; font-stretch: 104%; letter-spacing: -.012em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xb .a4-feat .b-feat-kind { margin-top: 2px; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xb .a4-feat .a4-buy { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
+.xb .a4-feat .b-feat-price { font-size: 15px; font-weight: 600; }
+.xb .a4-feat .a4-buy .b-dots { min-width: 0; margin-top: 0; flex-wrap: nowrap; overflow: hidden; }
+.xb .a4-feat .a4-buy .b-feat-price { flex: none; }
+.xb .a4-feat .a4-buy .b-dots i { width: 12px; height: 12px; }
+.xb .a4-feat .a4-buy .b-dots i:nth-of-type(n+6) { display: none; }   /* five at most, then the count */
+.xb .a4-feat .a4-buy .b-dots em { white-space: nowrap; }
+.xb .a4-feat .b-feat-foot { margin-top: clamp(6px, 1.4svh, 18px); }
+.xb .a4-feat .b-feat-count { min-width: 6em; }
+
+/* ---------- 4. Event packs: shared ---------- */
+.la .a4-packs.la-section { --a4-h: clamp(390px, calc(100svh - 250px), 620px); padding-top: var(--a4-gap); }
+.la .a4-packs-head { margin-bottom: clamp(16px, 2.8svh, 30px); }
+.la .a4-packs-head h2 { font-size: clamp(34px, calc(14px + 3.6svh), 46px); }
+.la .a4-packs-head .la-sub { margin-top: 8px; font-size: 17px; max-width: 40em; }
+.la .a4-packs-head .la-link { margin-bottom: 4px; }
+.la .a4-v { height: var(--a4-h); }
+
+/* the set: a studio floor that leans a little toward the cursor (home-a-motion.js), the products standing on it */
+.la .a4-set { position: absolute; inset: 0; }
+.la .a4-set-tilt { position: absolute; inset: 0; }
+.la .a4-floor {
+  position: absolute; inset: 0;
+  transform: perspective(1600px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .8s var(--a4-ease);
+}
+.la .a4-set-tilt.is-tilting .a4-floor { transition: transform .14s linear; }
+.la .a4-p {
+  position: absolute; left: var(--x); bottom: var(--b); z-index: var(--z, 1); height: var(--h); aspect-ratio: var(--ar);
+  translate: -50% 0; pointer-events: none;
+}
+.la .a4-p img { display: block; width: 100%; height: 100%; filter: drop-shadow(0 10px 12px rgba(18, 30, 26, .08)); }
+.la .a4-p::after {   /* the contact shadow */
+  content: ""; position: absolute; left: 50%; bottom: -5px; z-index: -1; width: 86%; height: 14px; translate: -50% 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(14, 30, 24, .3), rgba(14, 30, 24, .08) 62%, transparent); filter: blur(2.5px);
+}
+.la .a4-p.is-hang::after { width: 46%; }
+.la .a4-p.is-ball::after { display: none; }
+.la .a4-p.is-second img { filter: drop-shadow(0 10px 12px rgba(18, 30, 26, .08)) brightness(.97); }
+
+/* the labels: on a rail above the set (or below it for the short pieces), each joined to its product by a hairline */
+.la .a4-ann { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+.la .a4-lines { position: absolute; left: 0; top: 0; overflow: visible; }
+.la .a4-lines path { fill: none; stroke: rgba(18, 52, 42, .42); stroke-width: 1; }
+.la .a4-lines .a4-pin-ring { fill: rgba(255, 255, 255, .92); stroke: rgba(18, 52, 42, .18); stroke-width: 1; }
+.la .a4-lines .a4-pin { fill: var(--a4-forest); }
+.la .a4-tag {
+  position: absolute; left: 0; top: 0; display: flex; flex-direction: column; gap: 1px; padding: 7px 12px 8px;
+  font-size: 13px; font-weight: 600; line-height: 1.25; color: var(--a4-ink); white-space: nowrap;
+  background: rgba(255, 255, 255, .94); border-radius: 10px; box-shadow: 0 0 0 1px rgba(18, 52, 42, .1);
+}
+.la .a4-tag small { font-size: 11.5px; font-weight: 500; color: var(--a4-meta); }
+
+/* buttons: look A's pills; an outline one for light grounds */
+.la .a4-btn-line { background: transparent; color: var(--a4-ink); border-color: rgba(18, 52, 42, .32); }
+.la .a4-btn-line:hover { border-color: var(--a4-ink); background: rgba(255, 255, 255, .6); }
+.la .a4-btn-line:focus-visible { outline-color: var(--a4-forest); box-shadow: none; }
+.la .a4-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+.la .a4-acts .la-btn { height: 46px; padding: 0 22px; font-size: 15px; }
+.la .a4-name { font-size: clamp(26px, calc(10px + 2.8svh), 34px); font-weight: 550; letter-spacing: -.03em; line-height: 1.05; }
+.la .a4-price { display: flex; align-items: baseline; gap: 8px; }
+.la .a4-price strong { font-size: clamp(34px, calc(10px + 4svh), 46px); font-weight: 550; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.la .a4-price span { font-size: 15px; color: var(--a4-muted); }
+.la .a4-field { margin-top: 6px; font-size: 13.5px; line-height: 1.45; color: var(--a4-meta); font-variant-numeric: tabular-nums; }
+
+/* motion: a new pack's pieces are set down one after another; nothing moves with reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .la .a4-p.is-new { animation: a4-set-down .7s var(--a4-ease) both; animation-delay: var(--d, 0ms); }
+}
+@keyframes a4-set-down { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: none; } }
+@keyframes a4-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- the stage: one wide studio set, the pack's name, price and actions beside it ---------- */
+.la .a4-stage {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(270px, 24vw, 340px); grid-template-rows: minmax(0, 1fr);
+  height: 100%; min-height: 0; overflow: hidden; border-radius: 24px; background: var(--a4-studio);
+}
+.la .a4-stage .a4-set { position: relative; inset: auto; }
+.la .a4-info { position: relative; z-index: 10; display: flex; flex-direction: column; min-height: 0; padding: clamp(28px, 5svh, 48px) clamp(28px, 3vw, 44px) clamp(28px, 5svh, 44px) 12px; }
+.la .a4-info .a4-price { margin-top: auto; }
+.la .a4-info .a4-field { margin-top: 8px; }
+.la .a4-info .a4-acts { flex-wrap: nowrap; margin-top: clamp(16px, 2.6svh, 24px); }
+.la .a4-info .a4-acts .la-btn { height: 46px; padding: 0 20px; }
+.la .a4-info .a4-acts .la-btn-forest { flex: 1 1 auto; }
+
+/* ---------- variation 1: tabs above the set ---------- */
+.la .a4-va { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: clamp(16px, 2.8svh, 30px); }
+.la .a4-tabs { position: relative; display: flex; gap: clamp(22px, 2.8vw, 44px); border-bottom: 1px solid var(--a4-dew); }
+.la .a4-tabs [role="tab"] {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 0 0 13px; font: inherit; color: var(--a4-meta);
+  background: none; border: 0; cursor: pointer; transition: color .25s ease;
+}
+.la .a4-tabs [role="tab"] span { font-size: 15px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
+.la .a4-tabs [role="tab"] small { font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.la .a4-tabs [role="tab"]:hover, .la .a4-tabs [aria-selected="true"] { color: var(--a4-ink); }
+.la .a4-tabs [aria-selected="true"] small { color: var(--a4-forest); }
+.la .a4-tabs [role="tab"]:focus-visible { outline: 3px solid color-mix(in srgb, var(--a4-forest) 60%, transparent); outline-offset: 4px; border-radius: 6px; }
+.la .a4-tabs-bar {
+  position: absolute; left: 0; bottom: -1px; width: var(--bw, 0); height: 2px; border-radius: 1px; background: var(--a4-forest);
+  transform: translateX(var(--bx, 0)); transition: transform .45s var(--a4-ease), width .45s var(--a4-ease);
+}
+
+/* ---------- variation 2: a stepper beside the set ---------- */
+.la .a4-stepper { display: flex; align-items: center; gap: 10px; margin-bottom: clamp(18px, 3.4svh, 32px); }
+.la .a4-step-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; padding: 0; color: var(--a4-ink);
+  background: #fff; border: 0; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(18, 52, 42, .2); cursor: pointer; transition: box-shadow .2s ease;
+}
+.la .a4-step-btn:hover { box-shadow: inset 0 0 0 1px var(--a4-ink); }
+.la .a4-step-btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--a4-forest) 60%, transparent); outline-offset: 2px; }
+.la .a4-step-at { min-width: 6.5em; text-align: center; font-size: 13.5px; color: var(--a4-meta); font-variant-numeric: tabular-nums; }
+
+/* ---------- variation 3: a short list beside the set ---------- */
+.la .a4-info-list { padding-top: clamp(22px, 4svh, 40px); }
+.la .a4-plist { margin: 0; padding: 0; list-style: none; }
+.la .a4-plist button {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%;
+  height: clamp(30px, calc((var(--a4-h) - 200px) / 8), 40px); padding: 0 2px 0 18px; font: inherit; font-size: 15px; color: var(--a4-meta);
+  background: none; border: 0; cursor: pointer; transition: color .25s ease;
+}
+.la .a4-plist button::before {
+  content: ""; position: absolute; left: 2px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: var(--a4-forest);
+  transform: scale(0); transition: transform .35s var(--a4-ease);
+}
+.la .a4-plist button:hover, .la .a4-plist [aria-pressed="true"] { color: var(--a4-ink); }
+.la .a4-plist [aria-pressed="true"] { font-weight: 600; }
+.la .a4-plist [aria-pressed="true"]::before { transform: none; }
+.la .a4-plist-price { font-variant-numeric: tabular-nums; }
+.la .a4-plist button:focus-visible { outline: 3px solid color-mix(in srgb, var(--a4-forest) 60%, transparent); outline-offset: 0; border-radius: 6px; }
+.la .a4-info-list .a4-field { margin-top: auto; }
+
+/* ---------- the preview drawer ---------- */
+.a4-pv {
+  position: fixed; inset: 0 0 0 auto; width: min(1080px, 82vw); max-width: none; height: 100dvh; max-height: none; margin: 0;
+  padding: 0; border: 0; background: #fff; color: var(--a4-ink, var(--hs-ink)); box-shadow: -30px 0 80px -30px rgba(10, 30, 22, .45);
+  font-family: "Figtree", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+.a4-pv::backdrop { background: rgba(10, 30, 22, .38); backdrop-filter: blur(2px); }
+html.a4-pv-open { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .a4-pv[open] { animation: a4-drawer-in .42s var(--a4-ease, ease) both; }
+  .a4-pv[open]::backdrop { animation: a4-fade .42s ease both; }
+  .a4-pv.is-closing { animation: a4-drawer-out .26s ease-in both; }
+  .a4-pv.is-closing::backdrop { animation: a4-fade .26s ease reverse both; }
+  .a4-pv-good { animation: a4-fade .45s ease both; animation-delay: var(--d, 0ms); }
+}
+@keyframes a4-drawer-in { from { transform: translateX(48px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes a4-drawer-out { to { transform: translateX(48px); opacity: 0; } }
+.a4-pv h3, .a4-pv h4, .a4-pv p { margin: 0; }
+.a4-pv-in { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; height: 100%; }
+.a4-pv-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding: clamp(20px, 3.6svh, 34px) clamp(24px, 3vw, 44px) 16px; }
+.a4-pv-title h3 { font-size: clamp(28px, calc(10px + 3svh), 38px); font-weight: 550; letter-spacing: -.032em; line-height: 1.05; }
+.a4-pv .a4-pv-title p { margin-top: 8px; font-size: 15.5px; color: var(--hs-body); }
+.a4-pv-nav { display: flex; align-items: center; gap: 8px; flex: none; }
+.a4-pv-step {
+  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; font: 600 13.5px/1 "Figtree", sans-serif; color: var(--hs-ink);
+  background: #fff; border: 0; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(18, 52, 42, .2); cursor: pointer;
+}
+.a4-pv-step:hover { box-shadow: inset 0 0 0 1px #12342A; }
+.a4-pv-close {
+  display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-left: 8px; padding: 0;
+  color: #fff; background: #12342A; border: 0; border-radius: 50%; cursor: pointer;
+}
+.a4-pv-close:hover { background: #1F4A36; }
+.a4-pv :focus-visible { outline: 3px solid color-mix(in srgb, #1F4A36 60%, transparent); outline-offset: 2px; }
+.a4-pv-goods {
+  display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 0; margin: 0 clamp(24px, 3vw, 44px); padding: 0; list-style: none;
+  overflow-y: auto; align-content: start; border-radius: 20px; background: linear-gradient(180deg, #fff 0, #fff 100%);
+}
+.a4-pv-good { display: flex; flex-direction: column; min-width: 0; padding: 0 16px 18px; border-left: 1px solid #E1E8E4; }
+.a4-pv-good:first-child { border-left: 0; padding-left: 0; }
+.a4-pv-good:last-child { padding-right: 0; }
+.a4-pv-pic {
+  position: relative; display: block; height: clamp(150px, 27svh, 320px); margin-bottom: 12px; overflow: hidden; border-radius: 16px;
+  background: radial-gradient(120% 92% at 50% 18%, #FFFFFF 0%, #F6F6F8 42%, #E9EAEE 100%);
+}
+.a4-pv-p { position: absolute; left: 50%; bottom: 10%; height: var(--h, 70%); aspect-ratio: var(--ar); max-width: 88%; translate: -50% 0; }
+.a4-pv-p img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
+.a4-pv-p::after {
+  content: ""; position: absolute; left: 50%; bottom: -5px; z-index: -1; width: 80%; height: 12px; translate: -50% 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(14, 30, 24, .28), transparent); filter: blur(2px);
+}
+.a4-pv-p.is-ball::after { display: none; }
+.a4-pv-good h4 { font-size: 16.5px; font-weight: 600; letter-spacing: -.015em; }
+.a4-pv .a4-pv-how { margin-top: 4px; font-size: 13.5px; line-height: 1.45; color: var(--hs-body); }
+.a4-pv .a4-pv-choose { margin-top: 12px; font-size: 12.5px; font-weight: 600; color: var(--hs-ink); }
+.a4-pv-picks { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.a4-pv-choose + .a4-pv-picks { margin-top: 6px; }
+.a4-pv-picks li { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.a4-pv-thumb { flex: none; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px; background: #F2F2F5; }
+.a4-pv-thumb img { max-width: 84%; max-height: 84%; object-fit: contain; }
+.a4-pv-picks li > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+.a4-pv-picks strong { font-size: 13.5px; font-weight: 600; }
+.a4-pv-picks small { font-size: 12px; line-height: 1.35; color: var(--hs-soft); }
+.a4-pv-foot {
+  display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 28px;
+  margin: 14px clamp(24px, 3vw, 44px) 0; padding: 16px 0; border-top: 1px solid #E1E8E4;
+}
+.a4-pv-price { display: flex; align-items: baseline; gap: 8px; }
+.a4-pv-price strong { font-size: 40px; font-weight: 550; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.a4-pv-price span { font-size: 15px; color: var(--hs-body); }
+.a4-pv-field { display: inline-flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: #F1F5F2; }
+.a4-pv-field-label { padding: 0 8px 0 10px; font-size: 13px; font-weight: 600; color: var(--hs-body); }
+.a4-pv-field button {
+  min-width: 46px; height: 34px; padding: 0 12px; font: 600 14px/1 "Figtree", sans-serif; color: #12342A; background: transparent;
+  border: 0; border-radius: 999px; cursor: pointer; font-variant-numeric: tabular-nums;
+}
+.a4-pv-field button[aria-checked="true"] { background: #fff; box-shadow: 0 1px 4px rgba(14, 34, 27, .18); }
+.a4-pv-total { font-size: 13.5px; line-height: 1.45; color: var(--hs-body); font-variant-numeric: tabular-nums; }
+.a4-pv-total strong { font-size: 15px; color: var(--hs-ink); }
+.a4-pv-foot .la-btn { height: 50px; }
+.a4-pv .a4-pv-note { margin: 0 clamp(24px, 3vw, 44px); padding: 0 0 clamp(14px, 2.4svh, 24px); max-width: 80em; font-size: 12.5px; line-height: 1.5; color: var(--hs-soft); }
+/* narrower desktop windows: keep the grids whole (desktop only, D-42) */
+@media (max-width: 1100px) {
+  .a4-pv-foot { grid-template-columns: auto minmax(0, 1fr); }
+}

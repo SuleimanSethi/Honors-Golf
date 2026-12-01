@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-  var CATEGORY = { hats: 'Hats', balls: 'Golf balls', tumblers: 'Tumblers', apparel: 'Apparel', towels: 'Towels', 'caddy-kit': 'Caddy Kit' };  // the header's names (D-115)
+  var CATEGORY = { hats: 'Hats', balls: 'Golf balls', tumblers: 'Drinkware', apparel: 'Apparel', towels: 'Towels', 'caddy-kit': 'Caddy Kit', gear: 'Gear' };  // the header's names (D-115)
   var input = document.getElementById('q');
   var clear = document.querySelector('[data-clear]');
   var count = document.getElementById('search-count');

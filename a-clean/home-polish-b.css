@@ -1,0 +1,53 @@
+/* Home page polish, agent B: points 4, 10 (carousel arrows in the heading row, Featured picks four at a time). Every rule gated by html.pl-N (round 9, 2026-12-01). */
+
+/* ---------- Point 4 (pl-4): every carousel's arrows in its heading row, one size and one style ----------
+   The style is Your branding's (home-r5.css .r5-arrow): 44 px, white, a 1 px grey ring and a soft drop shadow; on hover
+   the ink fills it and the arrow turns white; "N of M" beside it in 14 px soft grey. */
+html.pl-4 body.la .xb .b-round,
+html.pl-4 body.la .r3-dial-btn,
+html.pl-4 body.la .a1-round {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  color: var(--hs-ink, #111111); background: #fff; box-shadow: 0 0 0 1px #D9D9D9, 0 10px 22px -16px rgba(14, 30, 24, 0.5);
+  transition: background-color 0.25s ease, color 0.25s ease, opacity 0.2s ease;
+}
+html.pl-4 body.la .xb .b-round:hover:not(:disabled),
+html.pl-4 body.la .r3-dial-btn:hover,
+html.pl-4 body.la .a1-round:hover { color: #fff; background: var(--hs-ink, #111111); box-shadow: 0 0 0 1px #D9D9D9, 0 10px 22px -16px rgba(14, 30, 24, 0.5); }
+html.pl-4 body.la .xb .b-round:focus-visible,
+html.pl-4 body.la .r3-packs .r3-dial-btn:focus-visible,
+html.pl-4 body.la .a1-round:focus-visible { outline: 2px solid var(--hs-ink, #111111); outline-offset: 4px; }
+html.pl-4 body.la .a1-round svg { width: 20px; height: 20px; }
+html.pl-4 body.la .xb .b-feat-arrows,
+html.pl-4 body.la .r3-deck-arrows,
+html.pl-4 body.la .a1-pk-nav { gap: 10px; }
+html.pl-4 body.la .xb .b-feat-count,
+html.pl-4 body.la .r3-deck-at {
+  font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--hs-soft, #6B6B6B); font-variant-numeric: tabular-nums; text-align: right;
+}
+html.pl-4 body.la .r3-deck-at strong { font-weight: inherit; color: inherit; }
+
+/* Featured picks: home-polish-b.js moves the foot (the count and the arrows) into the heading row, a third column after
+   Shuffle and View all, on the same line (its bottom 4 px above the sub-line's, as Shuffle's). */
+html.pl-4 body.la .xb .b-feat .b-head { grid-template-columns: minmax(0, 1fr) auto auto; }
+html.pl-4 body.la .xb .b-feat .b-head > .b-feat-foot {
+  grid-column: 3; grid-row: 1 / span 2; align-self: end; justify-content: flex-end; gap: 18px;
+  max-width: none; margin: 0 0 4px; padding: 0;
+}
+html.pl-4 body.la .xb .b-feat .b-head > .b-feat-foot .b-feat-count { min-width: 5.75em; }   /* "17–20 of 20" fits, so the row doesn't shift as it counts */
+
+/* Event packs: the foot stays in the deck's box (home-r3.js listens there) and is lifted into the heading row, its bottom
+   level with the link's; the link steps left to make room and centres on the arrows. */
+@media (min-width: 901px) {
+  html.pl-4 body.la #packs .r3-cards { position: relative; }
+  html.pl-4 body.la #packs .r3-deck-foot {
+    position: absolute; right: 0; bottom: calc(100% + var(--hs-gap, 40px) + 4px); z-index: 2;
+    justify-content: flex-end; gap: 18px; margin: 0;
+  }
+  html.pl-4 body.la #packs .r3-deck-at { min-width: 40px; }
+  html.pl-4 body.la #packs .a4-packs-head .la-link { margin-right: calc(40px + 18px + 98px + 32px); line-height: 44px; }
+}
+
+/* narrow windows: Featured's count and arrows take their own line under the heading */
+@media (max-width: 900px) {
+  html.pl-4 body.la .xb .b-feat .b-head > .b-feat-foot { grid-column: 1 / -1; grid-row: auto; margin: 20px 0 0; }
+}

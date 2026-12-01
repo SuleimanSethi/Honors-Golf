@@ -99,6 +99,7 @@
     var items = o.designs.map(function (c) { return amount(c, qty(c)); }).join(', ');
     out('facts').innerHTML = '<h2 id="facts-title">Order</h2><dl class="facts">' +
       '<dt>Placed</dt><dd>' + A.when(o.placed) + '</dd>' +
+      '<dt>Needed by</dt><dd>' + A.needBy(o) + '</dd>' +
       '<dt>Items</dt><dd>' + items + '</dd>' +
       '<dt>Payment</dt><dd>' + badge('Paid', '') + '</dd>' +
       '<dt>Total</dt><dd class="total">' + A.money(o.total) + '</dd></dl>' +

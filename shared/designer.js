@@ -28,10 +28,17 @@
     gold: { name: 'Gold', hex: '#9A7128' }
   };
   var COLORS = P.colors || BALL_COLORS;
-  // Example prices until Chuck sets them (spec OQ-3).
-  var TIERS = P.tiers || [{ min: 6, price: 54 }, { min: 12, price: 49 }, { min: 24, price: 44 }];
-  var MIN_QTY = P.min || 6;
-  var MIN_PX = P.minPx || 264; // 0.88 in print at 300 DPI (spec GB-2 example)
+  // One price per unit (D-181), from cart.js, for the product, brand or style this page sells (P.line; the golf ball page
+  // by default). No quantity breaks (D-179): bigger orders get a discount on the whole order, which the cart takes off.
+  // The polo page shows no prices (priced by quote, D-154) and overrides the bar itself.
+  var CART = window.HonorsCart;
+  var PRICE_LINE = P.line || { product: 'ball', brand: P.state && P.state.brand, ball: P.state && P.state.ball };
+  // A product whose price depends on the design (the tumbler's second side, D-175) passes P.priceLine(state).
+  function priceOf(state) { return CART && CART.unitPrice ? CART.unitPrice(P.priceLine ? Object.assign({}, PRICE_LINE, P.priceLine(state)) : PRICE_LINE) : 0; }
+  var MIN_QTY = P.min || 2;   // the golf ball page: 2 dozen (D-201); other products pass their own
+  // The golf ball's low-resolution check (spec GB-2): Chuck's ball printer needs at least 300 dpi (D-221) across the
+  // 23 mm (0.906 in) print (D-219), so 300 x 0.906 = 272 pixels across. Every other product passes its own.
+  var MIN_PX = P.minPx || 272;
   var NEXT_LABEL = P.nextLabel || { 1: 'Next: ball and color', 2: 'Next: quantity' };
   // How quantities read: golf balls in dozens.
   var UNIT = P.unit || {
@@ -49,18 +56,91 @@
     '<rect x="-5" y="6" width="10" height="11" fill="#1F2E55"/>' +
     '<text y="36" font-size="12" font-weight="700" letter-spacing="2" text-anchor="middle" fill="#1F2E55" font-family="Figtree, sans-serif">PINECREST</text>' +
     '<text y="50" font-size="8" letter-spacing="2" text-anchor="middle" fill="#1F2E55" font-family="Figtree, sans-serif">GOLF CLUB</text>';
+  // ---- The golf ball's print size (D-219; spec GB-1) ----
+  // Chuck's ball printer prints a circle 23 mm across, on a ball 42.67 mm across. Every ball picture shares one frame
+  // (tools/balls/fit.py): the ball 878 px across on a 1000 px canvas, so 351.2 units across in the 400-unit picture,
+  // centred at 200, 196. Seen straight on, the print circle is 189.3 units across, 54% of the ball. Every kind of
+  // artwork is fitted inside it: a logo as large as it fits; lettering scaled down only where it would pass the edge.
+  var BALL_MM = 42.67, PRINT_MM = 23, PRINT_CX = 200, PRINT_CY = 196;
+  var PRINT_R = PRINT_MM / BALL_MM * (400 * 878 / 1000) / 2;   // 94.65 units
+  var SAMPLE_SCALE = PRINT_R / 66;   // the sample logo's badge (ring r 64, stroke 4) fills the circle
+  // Only the ball page draws its prints this way for now: the other designers' recent-design cards still show a ball
+  // the way the cart, account and admin pages do, until those draw it the same way.
+  var PRINT_FITTED = !P.draw;
+  function r1(n) { return Math.round(n * 10) / 10; }
+  // The ink of a line of lettering in its font (the letters themselves, not their line box), so a wide font or a
+  // script's flourishes are fitted too. Measured on a canvas, as the tumbler's engraving is.
+  var inkPad = document.createElement('canvas').getContext('2d');
+  function inkOf(text, size, fam, spacing) {
+    inkPad.font = size + 'px ' + fam; inkPad.textAlign = 'center';
+    if ('letterSpacing' in inkPad) inkPad.letterSpacing = (spacing || 0) + 'px';
+    var m = inkPad.measureText(text || '');
+    return { l: m.actualBoundingBoxLeft, r: m.actualBoundingBoxRight, a: m.actualBoundingBoxAscent, d: m.actualBoundingBoxDescent };
+  }
+  // Lines of lettering, each at its own size and its baseline 10 units plus its size below the line above, are
+  // centred on the print circle by their ink and scaled down until every corner of it sits inside the circle.
+  function fitLines(lines, fam, spacing) {
+    var base = 0, laid = lines.map(function (ln, i) {
+      if (i) base += 10 + ln.size;
+      return { size: ln.size, base: base, m: inkOf(ln.text, ln.size, fam, spacing) };
+    });
+    var top = Math.min.apply(null, laid.map(function (x) { return x.base - x.m.a; }));
+    var mid = (top + Math.max.apply(null, laid.map(function (x) { return x.base + x.m.d; }))) / 2, far = 0;
+    laid.forEach(function (x) {
+      [x.base - x.m.a - mid, x.base + x.m.d - mid].forEach(function (y) { far = Math.max(far, Math.hypot(x.m.l, y), Math.hypot(x.m.r, y)); });
+    });
+    var k = far > PRINT_R ? PRINT_R / far : 1;
+    return laid.map(function (x) { return { size: x.size * k, y: PRINT_CY + (x.base - mid) * k }; });
+  }
+  // Text: line 1 up to 46 units and line 2 up to 40, each sized by its length, then fitted together. Monogram: 92 units.
+  function textLayout(line1, line2, fam) {
+    var s1 = fitSize(line1, 46), lines = [{ text: line1, size: s1 }];
+    if (line2) lines.push({ text: line2, size: Math.min(Math.round(s1 * 1.25), fitSize(line2, 40)) });
+    return fitLines(lines, fam, 0);
+  }
+  function monoLayout(mono, fam) {
+    var x = fitLines([{ text: mono, size: 92 }], fam, 4)[0];
+    return { size: x.size, y: x.y, spacing: 4 * x.size / 92 };
+  }
+  // An uploaded logo: the largest box of its own shape whose corners sit on the circle.
+  function logoBox(ratio) {
+    var q = ratio > 0 && isFinite(ratio) ? ratio : 1, h = 2 * PRINT_R / Math.sqrt(q * q + 1);
+    return { w: h * q, h: h };
+  }
+  // A logo's visible artwork, as fractions of its picture: the box around the pixels that aren't see-through or plain
+  // white, so a logo in a white box is fitted by the logo, not the box (UI-35, round 2). A logo that is all white on
+  // a see-through ground falls back to its see-through edge; a picture that can't be read, to the whole picture.
+  function artBox(img) {
+    var w = img.naturalWidth, h = img.naturalHeight;
+    if (!w || !h) return null;
+    var k = Math.min(1, 256 / Math.max(w, h)), cw = Math.max(1, Math.round(w * k)), ch = Math.max(1, Math.round(h * k));
+    var c = document.createElement('canvas'); c.width = cw; c.height = ch;
+    var g = c.getContext('2d'), d;
+    try { g.drawImage(img, 0, 0, cw, ch); d = g.getImageData(0, 0, cw, ch).data; } catch (e) { return null; }
+    var ink = [cw, ch, -1, -1], solid = [cw, ch, -1, -1];
+    for (var y = 0; y < ch; y++) for (var x = 0; x < cw; x++) {
+      var i = (y * cw + x) * 4;
+      if (d[i + 3] < 24) continue;
+      var box = Math.min(d[i], d[i + 1], d[i + 2]) < 236 ? [ink, solid] : [solid];
+      box.forEach(function (b) { b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); });
+    }
+    var b = ink[2] >= 0 ? ink : solid[2] >= 0 ? solid : null;
+    return b ? { x: b[0] / cw, y: b[1] / ch, w: (b[2] - b[0] + 1) / cw, h: (b[3] - b[1] + 1) / ch } : null;
+  }
+
   var BALL_SVG =
     '<svg class="ball-svg" viewBox="0 0 400 400" role="img" aria-labelledby="ball-title">' +
     '<title id="ball-title">Preview of your golf ball</title>' +
     '<defs><clipPath id="ballClip"><circle cx="200" cy="196" r="174"/></clipPath></defs>' +
-    '<image href="' + ballImage(P.state && P.state.brand) + '" width="400" height="400"/>' +
+    '<image href="' + ballImage(P.state && (P.state.ball || P.state.brand)) + '" width="400" height="400"/>' +
     '<g clip-path="url(#ballClip)" style="mix-blend-mode: multiply">' +
     '<g id="art-text" text-anchor="middle"><text id="t-line1" x="200" y="190"></text><text id="t-line2" x="200" y="230"></text></g>' +
     '<g id="art-mono" text-anchor="middle"><text id="t-mono" x="200" y="228" font-size="92" letter-spacing="4"></text></g>' +
     '<g id="art-logo" transform="translate(200 196)">' +
+    '<g transform="scale(' + r1(SAMPLE_SCALE * 1000) / 1000 + ')">' +
     '<rect id="logo-white-box" x="-78" y="-78" width="156" height="156" fill="#FFFFFF"/>' +
     '<g id="logo-sample">' + SAMPLE_LOGO +
-    '</g>' +
+    '</g></g>' +
     '<image id="logo-upload" x="-80" y="-80" width="160" height="160" preserveAspectRatio="xMidYMid meet"/>' +
     '</g>' +
     '</g>' +
@@ -89,27 +169,33 @@
     fileName: byId('file-name'), fileNote: byId('file-note'), bgToggle: byId('bg-toggle'),
     thumbSample: byId('thumb-sample'), thumbUpload: byId('thumb-upload'),
     lowres: byId('lowres-notice'), rights: byId('rights'), rightsError: byId('rights-error'),
+    cleanupBox: byId('logo-cleanup'),   // the logo clean-up's two choices (UI-35, shared/cleanup.js)
     qty: byId('qty'), dec: byId('qty-dec'), inc: byId('qty-inc'), total: byId('total'),
     save: byId('save-design'), add: byId('add-to-cart'), next: byId('step-next'), back: byId('step-back'),
     toast: byId('toast')
   };
   function setText(sel, text) { $$(sel).forEach(function (n) { n.textContent = text; }); }
 
-  function tierIndex(qty) { var idx = 0; TIERS.forEach(function (t, i) { if (qty >= t.min) idx = i; }); return idx; }
   function money(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
   function fitSize(text, max) { var len = Math.max(text.length, 1); return Math.round(Math.min(max, 250 / (len * 0.56))); }
 
+  // The ball's print, fitted inside its 23 mm circle (see "The golf ball's print size" above).
   function renderBall() {
     var fam = FONTS[state.font], ink = COLORS[state.color].hex;
-    var size1 = fitSize(state.line1, 46);
-    var size2 = state.line2 ? Math.min(Math.round(size1 * 1.25), fitSize(state.line2, 40)) : 0;
-    var block = size1 + (state.line2 ? 10 + size2 : 0);
-    var y1 = Math.round(196 - block / 2 + size1 * 0.8);
+    var lines = textLayout(state.line1, state.line2, fam), l1 = lines[0], l2 = lines[1], mono = monoLayout(state.mono, fam);
     el.artText.setAttribute('font-family', fam); el.artText.setAttribute('fill', ink);
-    el.tLine1.textContent = state.line1; el.tLine1.setAttribute('font-size', size1); el.tLine1.setAttribute('y', y1);
-    el.tLine2.textContent = state.line2; el.tLine2.setAttribute('font-size', size2 || 1); el.tLine2.setAttribute('y', y1 + 10 + size2);
+    el.tLine1.textContent = state.line1; el.tLine1.setAttribute('font-size', r1(l1.size)); el.tLine1.setAttribute('y', r1(l1.y));
+    el.tLine2.textContent = state.line2; el.tLine2.setAttribute('font-size', l2 ? r1(l2.size) : 1); el.tLine2.setAttribute('y', r1(l2 ? l2.y : l1.y));
     el.artMono.setAttribute('font-family', fam); el.artMono.setAttribute('fill', ink);
     el.tMono.textContent = state.mono;
+    el.tMono.setAttribute('font-size', r1(mono.size)); el.tMono.setAttribute('y', r1(mono.y)); el.tMono.setAttribute('letter-spacing', r1(mono.spacing));
+    // The logo's visible artwork is fitted in the print circle, then scaled by the buyer's Logo size (100% = the circle).
+    var pct = (state.logoSize || 100) / 100, art = state.logo.art || { x: 0, y: 0, w: 1, h: 1 }, ratio = state.logo.ratio || 1;
+    var box = logoBox(ratio * art.w / art.h), iw = box.w / art.w * pct, ih = box.h / art.h * pct;
+    el.logoUpload.setAttribute('x', r1(-(art.x + art.w / 2) * iw)); el.logoUpload.setAttribute('y', r1(-(art.y + art.h / 2) * ih));
+    el.logoUpload.setAttribute('width', r1(iw)); el.logoUpload.setAttribute('height', r1(ih));
+    el.logoSample.parentNode.setAttribute('transform', 'scale(' + r1(SAMPLE_SCALE * pct * 1000) / 1000 + ')');
+    if (ballSize) { ballSize.value = String(state.logoSize); byId('logo-size-out').textContent = state.logoSize + '%'; }
     el.artText.style.display = state.tab === 'text' ? '' : 'none';
     el.artMono.style.display = state.tab === 'monogram' ? '' : 'none';
     el.artLogo.style.display = state.tab === 'logo' ? '' : 'none';
@@ -117,7 +203,7 @@
     el.logoWhite.style.display = state.logo.sample && !state.logo.bgRemoved ? '' : 'none';
     if (state.logo.url && !state.logo.isPdf) { el.logoUpload.setAttribute('href', state.logo.url); el.logoUpload.style.display = ''; }
     else { el.logoUpload.removeAttribute('href'); el.logoUpload.style.display = 'none'; }
-    return size1;
+    return l1.size;
   }
 
   function render() {
@@ -140,12 +226,18 @@
       el.bgToggle.textContent = state.logo.bgRemoved ? 'Undo' : 'Remove it';
       el.bgToggle.hidden = false;
     } else {
-      el.fileNote.textContent = state.logo.isPdf ? 'PDF received. This review build can’t preview PDFs.' : 'Uploaded';
+      // With the clean-up (UI-35) the note says which version is in use: the buyer's upload or the print-ready one.
+      var using = cleanup ? cleanup.inUse(state.logo) : null;
+      el.fileNote.textContent = state.logo.isPdf ? 'PDF received. This review build can’t preview PDFs.'
+        : using === 'clean' ? 'Using the print-ready version' : using ? 'Using your upload' : 'Uploaded';
       el.bgToggle.hidden = true;
     }
     el.thumbSample.style.display = state.logo.sample ? '' : 'none';
     el.thumbUpload.hidden = state.logo.sample || !state.logo.url || state.logo.isPdf;
-    el.lowres.hidden = !state.logo.lowRes || state.tab !== 'logo';
+    if (!el.thumbUpload.hidden && el.thumbUpload.getAttribute('src') !== state.logo.url) el.thumbUpload.src = state.logo.url;
+    // The print-ready version is sharp, so the low-resolution notice is for the buyer's own upload only.
+    el.lowres.hidden = !state.logo.lowRes || state.tab !== 'logo' || (!!cleanup && cleanup.inUse(state.logo) === 'clean');
+    if (cleanup) cleanup.render(state.logo);
     if (picker.on) renderSaved();
 
     var fontName = { classic: 'Classic', block: 'Block', script: 'Script', clean: 'Clean' }[state.font];
@@ -157,17 +249,13 @@
     var title = document.getElementById('ball-title');
     if (title) title.textContent = desc;
 
-    var ti = tierIndex(state.qty);
-    var nextTier = TIERS[ti + 1];
-    setText('[data-out="tier-hint"]', nextTier
-      ? 'Add ' + UNIT.count(nextTier.min - state.qty).replace(' ', ' more ') + ' to pay ' + UNIT.each(nextTier.price) + '.'
-      : UNIT.best);
-    $$('[data-tier]').forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.tier) === ti)); });
     el.qty.textContent = state.qty;
     el.dec.disabled = state.qty <= MIN_QTY;
-    el.total.textContent = money(state.qty * TIERS[ti].price);
-    setText('[data-out="qty-summary"]', UNIT.count(state.qty) + ' at ' + UNIT.each(TIERS[ti].price));
-    setText('[data-out="total"]', money(state.qty * TIERS[ti].price));
+    var PRICE = priceOf(state);
+    el.total.textContent = money(state.qty * PRICE);
+    setText('[data-out="qty-summary"]', UNIT.count(state.qty) + ' at ' + UNIT.each(PRICE));
+    setText('[data-out="total"]', money(state.qty * PRICE));
+    setText('[data-out="unit-price"]', '$' + PRICE);
 
     var main, sub;
     if (state.saved) {
@@ -241,11 +329,16 @@
   function acceptUpload(file, isPdf, url, probe) {
     clearUploadError();
     // A signed-in buyer's logos stay in their list (UI-22), so only a guest's replaced upload is let go.
-    if (state.logo.url && !picker.on) URL.revokeObjectURL(state.logo.url);
+    if (state.logo.url && !picker.on) URL.revokeObjectURL(cleanup ? cleanup.originalUrl(state.logo) : state.logo.url);
     var logo = state.logo = { sample: false, name: file.name, url: isPdf ? null : url || URL.createObjectURL(file), bgRemoved: false, lowRes: false, isPdf: isPdf };
+    if (cleanup) cleanup.offer(logo, file);   // Your upload beside a print-ready version (UI-35); not for a PDF
     if (!isPdf) {
       el.thumbUpload.src = logo.url;
-      var measure = function (img) { logo.lowRes = Math.max(img.naturalWidth, img.naturalHeight) < MIN_PX && !/\.svg$/i.test(file.name); };
+      var measure = function (img) {
+        logo.lowRes = Math.max(img.naturalWidth, img.naturalHeight) < MIN_PX && !/\.svg$/i.test(file.name);
+        logo.ratio = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1;   // its shape, for the ball's print box
+        logo.art = artBox(img);   // its visible artwork, which the ball's print circle fits
+      };
       if (probe) measure(probe);
       else { var p = new Image(); p.onload = function () { measure(p); render(); }; p.src = logo.url; }
     }
@@ -253,8 +346,12 @@
     edited(); render();
   }
   byId('logo-file').addEventListener('change', function (e) {
-    var input = e.target, file = input.files && input.files[0];
-    if (!file) return;
+    var file = e.target.files && e.target.files[0];
+    if (file) takeFile(file);
+  });
+  // Every upload takes this path: a file the buyer picks, or one of the clean-up's sample uploads (UI-35).
+  function takeFile(file) {
+    var input = byId('logo-file');
     if (file.size > 25 * 1024 * 1024) { input.value = ''; showUploadError('size'); return; }
     if (!uploadError.el) { acceptUpload(file, file.type === 'application/pdf' || /\.pdf$/i.test(file.name)); return; }
     sniff(file, function (kind) {
@@ -269,16 +366,29 @@
         acceptUpload(file, false, url, probe);
       }).catch(function () { URL.revokeObjectURL(url); input.value = ''; showUploadError('convert'); });
     });
-  });
+  }
+  // The logo clean-up (UI-35; spec AI-1, AI-2): after an upload, Your upload beside a Print-ready version. Choosing
+  // swaps state.logo.url between the two; it needs #logo-cleanup on the page and shared/cleanup.js before this script.
+  var cleanup = window.HonorsCleanup && el.cleanupBox
+    ? window.HonorsCleanup.mount(el.cleanupBox, { take: takeFile, measure: artBox, changed: function () { edited(); render(); } })
+    : null;
+  // The golf ball's Logo size (UI-35 round 2, the owner's note): 40% up to 100%, the largest that fits Chuck's 23 mm
+  // print circle (D-219), which stays the limit and is where it starts. The other designers wire their own control.
+  var ballSize = PRINT_FITTED ? byId('logo-size') : null;
+  if (ballSize) {
+    if (!state.logoSize) state.logoSize = 100;
+    ballSize.addEventListener('input', function () { set({ logoSize: Number(ballSize.value) }); });
+  }
   el.rights.addEventListener('change', function () { el.rightsError.hidden = true; });
 
   $$('[data-font]').forEach(function (b) { b.addEventListener('click', function () { set({ font: b.dataset.font }); }); });
   $$('[data-color]').forEach(function (b) { b.addEventListener('click', function () { set({ color: b.dataset.color }); }); });
   el.dec.addEventListener('click', function () { set({ qty: Math.max(MIN_QTY, state.qty - 1) }); });
   el.inc.addEventListener('click', function () { set({ qty: Math.min(999, state.qty + 1) }); });
-  $$('[data-tier]').forEach(function (b) {
-    b.addEventListener('click', function () { var i = Number(b.dataset.tier); if (tierIndex(state.qty) !== i) set({ qty: TIERS[i].min }); });
-  });
+  // The quantity step's order discounts (D-179; its price is set in render, D-181); Stanley and Corkcicle's price is an
+  // example (OQ-9).
+  if (CART && CART.discountNote) setText('[data-out="tier-hint"]', CART.discountNote() + ' Your cart takes it off.');
+  $$('[data-out="price-note"]').forEach(function (n) { n.hidden = !(CART && CART.examplePrice && CART.examplePrice(PRICE_LINE)); });
 
   function rightsOk() {
     if (state.tab !== 'logo' || el.rights.checked) return true;
@@ -455,7 +565,7 @@
     var logo = state.logo;
     var rec = { code: state.code, product: PRODUCT, kind: state.tab, line1: state.line1, line2: state.line2, mono: state.mono,
       font: state.font, color: state.color, qty: state.qty, saved: new Date().toISOString(),
-      logo: { sample: logo.sample, name: logo.name, bgRemoved: logo.bgRemoved, isPdf: logo.isPdf, url: null } };
+      logo: { sample: logo.sample, name: logo.name, bgRemoved: logo.bgRemoved, isPdf: logo.isPdf, url: null, ratio: logo.ratio } };
     ['shape', 'material', 'patch', 'edge', 'logoSize'].concat(P.keep || []).forEach(function (k) { if (k in state) rec[k] = state[k]; });
     if (design.preview) rec.preview = design.preview;
     if (P.page) { rec.name = P.name; rec.page = P.page; }   // an accessory's card names it and opens its page
@@ -478,6 +588,7 @@
   // names its own page) taken when it was saved.
   function ballPrint(d) {
     var ink = (COLORS[d.color] || BALL_COLORS[d.color] || BALL_COLORS.navy).hex, fam = esc(FONTS[d.font] || FONTS.classic);
+    if (PRINT_FITTED) return fittedPrint(d, ink, FONTS[d.font] || FONTS.classic);
     if (d.kind === 'logo') {
       var lg = d.logo || { sample: true, bgRemoved: true };
       if (lg.sample) return '<g transform="translate(200 196)">' + (lg.bgRemoved === false ? '<rect x="-78" y="-78" width="156" height="156" fill="#FFFFFF"/>' : '') + SAMPLE_LOGO + '</g>';
@@ -489,6 +600,23 @@
     return '<g text-anchor="middle" font-family="' + fam + '" fill="' + ink + '"><text x="200" y="' + y1 + '" font-size="' + s1 + '">' + esc(d.line1) + '</text>' +
       (d.line2 ? '<text x="200" y="' + (y1 + 10 + s2) + '" font-size="' + s2 + '">' + esc(d.line2) + '</text>' : '') + '</g>';
   }
+  // The same print as the ball page's stage: fitted inside the 23 mm circle.
+  function fittedPrint(d, ink, family) {
+    var fam = esc(family);
+    if (d.kind === 'logo') {
+      var lg = d.logo || { sample: true, bgRemoved: true };
+      if (lg.sample) return '<g transform="translate(200 196) scale(' + r1(SAMPLE_SCALE * 1000) / 1000 + ')">' + (lg.bgRemoved === false ? '<rect x="-78" y="-78" width="156" height="156" fill="#FFFFFF"/>' : '') + SAMPLE_LOGO + '</g>';
+      var b = logoBox(lg.ratio);
+      return lg.url ? '<image href="' + esc(lg.url) + '" x="' + r1(PRINT_CX - b.w / 2) + '" y="' + r1(PRINT_CY - b.h / 2) + '" width="' + r1(b.w) + '" height="' + r1(b.h) + '" preserveAspectRatio="xMidYMid meet"/>' : '';
+    }
+    if (d.kind === 'monogram') {
+      var m = monoLayout(d.mono || '', family);
+      return '<text x="200" y="' + r1(m.y) + '" font-size="' + r1(m.size) + '" letter-spacing="' + r1(m.spacing) + '" text-anchor="middle" font-family="' + fam + '" fill="' + ink + '">' + esc(d.mono) + '</text>';
+    }
+    var t = textLayout(d.line1 || '', d.line2 || '', family);
+    return '<g text-anchor="middle" font-family="' + fam + '" fill="' + ink + '"><text x="200" y="' + r1(t[0].y) + '" font-size="' + r1(t[0].size) + '">' + esc(d.line1) + '</text>' +
+      (t[1] ? '<text x="200" y="' + r1(t[1].y) + '" font-size="' + r1(t[1].size) + '">' + esc(d.line2) + '</text>' : '') + '</g>';
+  }
   function recentThumb(d) {
     var missing = d.product === 'hat' || d.page ? !d.preview : d.kind === 'logo' && d.logo && !d.logo.sample && !d.logo.url;
     if (missing) {
@@ -496,7 +624,7 @@
         '<rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5L6 19.5"/></svg>Preview unavailable</span>';
     }
     if (d.product === 'hat' || d.page) return '<img class="recent-hat" src="' + esc(d.preview) + '" alt="">';
-    return '<span class="ball"><svg class="ball-svg" viewBox="0 0 400 400" aria-hidden="true"><image href="' + ballImage(d.brand) + '" width="400" height="400"/>' +
+    return '<span class="ball"><svg class="ball-svg" viewBox="0 0 400 400" aria-hidden="true"><image href="' + ballImage(d.ball || d.brand) + '" width="400" height="400"/>' +
       '<g style="mix-blend-mode: multiply">' + ballPrint(d) + '</g></svg></span>';
   }
   // One design on the shelf: the product, its code and when it was saved (or that it's the one open now).
@@ -526,11 +654,15 @@
     el.line1.value = state.line1; el.line2.value = state.line2; el.mono.value = state.mono;
     if (d.logo) {
       var logo = state.logo = { sample: !!d.logo.sample, name: d.logo.name, url: d.logo.sample ? null : d.logo.url || null,
-        bgRemoved: d.logo.sample ? d.logo.bgRemoved !== false : false, lowRes: false, isPdf: !!d.logo.isPdf };
+        bgRemoved: d.logo.sample ? d.logo.bgRemoved !== false : false, lowRes: false, isPdf: !!d.logo.isPdf, ratio: d.logo.ratio };
       if (logo.url) {
         el.thumbUpload.src = logo.url;
         var probe = new Image();
-        probe.onload = function () { logo.lowRes = Math.max(probe.naturalWidth, probe.naturalHeight) < MIN_PX && !/\.svg$/i.test(logo.name); render(); };
+        probe.onload = function () {
+          logo.lowRes = Math.max(probe.naturalWidth, probe.naturalHeight) < MIN_PX && !/\.svg$/i.test(logo.name);
+          if (probe.naturalWidth && probe.naturalHeight) logo.ratio = probe.naturalWidth / probe.naturalHeight;
+          render();
+        };
         probe.src = logo.url;
       }
     }
@@ -574,6 +706,11 @@
   if (P.init) P.init({ state: state, set: set, render: render });
   if (recent.on) recentStart();
   render();
+  // The ball's lettering is fitted by the letters' own shapes, so it's drawn again once the lettering fonts have loaded.
+  if (PRINT_FITTED && document.fonts && document.fonts.load) {
+    Promise.all(Object.keys(FONTS).map(function (k) { return document.fonts.load('46px ' + FONTS[k]); }))
+      .then(function () { render(); renderRecent(); }, function () { /* a font that fails keeps the fallback's fit */ });
+  }
   if (reviewState === 'upload-failed' && uploadError.el) showUploadError('convert');
   if (reviewState === 'cart-unreachable' && addError) showAddError();
 })();

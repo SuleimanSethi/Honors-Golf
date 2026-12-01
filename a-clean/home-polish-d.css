@@ -1,0 +1,89 @@
+/* Home page polish, agent D: points 5, 6, 7 (one button system, one type scale, one corner size). Every rule gated by html.pl-N (round 9, 2026-12-01). */
+
+/* ---------- Point 5: one button system (html.pl-5) ----------
+   Two sizes. Large, for the buttons on photos and dark bands (hero, story band, closing band, the pack preview's
+   footer): 52 px high, 16 px text. Small, for buttons inside sections (Shop hats, Shuffle, the pack cards' Preview
+   and Build): 44 px high, 15 px text. One weight for both (500) and one tracking. The second button on photos takes
+   the hero's frosted style in the closing band too. Carousel arrows (point 4) and the FAQ's topic tabs are left alone. */
+html.pl-5 body.la .r1-actions .la-btn,
+html.pl-5 body.la .xb .b-story-copy .b-btn,
+html.pl-5 body.la .a3-cl .la-actions .la-btn,
+html.pl-5 body .a4-pv-foot .la-btn {
+  height: 52px; padding: 0 28px; font-size: 16px; font-weight: 500; letter-spacing: -0.005em;
+}
+html.pl-5 body.la .a1-acc-go,
+html.pl-5 body.la .a1-pk.is-panel .a1-pk-go,
+html.pl-5 body.la .xb .b-btn-ghost,
+html.pl-5 body.la .a4-acts .la-btn {
+  height: 44px; padding: 0 20px; font-size: 15px; font-weight: 500; letter-spacing: -0.005em;
+}
+html.pl-5 body.la .a1-acc-go, html.pl-5 body.la .a1-pk.is-panel .a1-pk-go { padding-right: 18px; }   /* the arrow side */
+@media (max-width: 600px) {
+  html.pl-5 body.la .r1-actions .la-btn, html.pl-5 body.la .xb .b-story-copy .b-btn, html.pl-5 body.la .a3-cl .la-actions .la-btn { padding: 0 22px; }
+}
+/* the closing band's second button, frosted like the hero's */
+html.pl-5 body.la .a3-cl .la-btn-line {
+  background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+}
+html.pl-5 body.la .a3-cl .la-btn-line:hover { background: rgba(255, 255, 255, 0.24); border-color: #fff; }
+
+/* ---------- Point 6: one type scale (html.pl-6) ----------
+   Six text sizes: 13 (small print), 15 (secondary lines), 16 (body), 18 (leads and small titles), 24 and 32 (card
+   titles and big lines). Headings keep the owner's 48 and 56 px and the hero keeps its own; the header, the footer
+   (both shared with every page) and the text drawn inside pictures (the yardage and step marks) are left alone.
+   Text links take one weight, 500. */
+/* 13 (Featured picks' sub-line too: at 15 px a long one, "Structured 5-panel rope hat, woven patch", is cut short) */
+html.pl-6 body.la .a4-tag small,
+html.pl-6 body.la .xb .b-feat-kind,
+html.pl-6 body.la .xb .b-dots em, html.pl-6 body.la .xb .b-dots .v2-sw-more,
+html.pl-6 body.la .a1-pk-count,
+html.pl-6 body .a4-pv .a4-pv-note,
+html.pl-6 body .a4-pv .a4-pv-picks small,
+html.pl-6 body .a4-pv .a4-pv-step { font-size: 13px; }
+/* 15 */
+html.pl-6 body.la .xb .b-feat-count,
+html.pl-6 body.la .a2-notes p,
+html.pl-6 body.la .a4-field,
+html.pl-6 body.la .r5-disc, html.pl-6 body.la .r5-of,
+html.pl-6 body.la .a1-pk-now, html.pl-6 body.la .a1-pk-line, html.pl-6 body.la .a1-pk-name,
+html.pl-6 body.la .a1-acc-go, html.pl-6 body.la .a1-pk.is-panel .a1-pk-go,
+html.pl-6 body .a4-pv .a4-pv-title p, html.pl-6 body .a4-pv .a4-pv-total, html.pl-6 body .a4-pv .a4-pv-field button,
+html.pl-6 body .a4-pv .a4-pv-how, html.pl-6 body .a4-pv .a4-pv-picks strong { font-size: 15px; }
+/* 16 */
+html.pl-6 body.la .r1-actions .la-btn,
+html.pl-6 body.la .xb .b-story-copy p:not(.b-story-second) { font-size: 16px; }
+html.pl-6 body.la .r6-faq { --r6-ap: 16px; --r6-ah: 32px; }
+/* 18 */
+html.pl-6 body.la .a2-notes h3,
+html.pl-6 body.la .a2-yard-head p,
+html.pl-6 body.la .a1-acc-name,
+html.pl-6 body.la .a3-cl p,
+html.pl-6 body.la .r4-how .r4-t,
+html.pl-6 body .a4-pv .a4-pv-good h4 { font-size: 18px; }
+/* 24 */
+html.pl-6 body.la .r5-dt,
+html.pl-6 body.la .xb .b-story-second,
+html.pl-6 body.la .r3-card-price strong { font-size: 24px; }
+/* 32 */
+html.pl-6 body.la .a1-acc-title, html.pl-6 body.la .a1-pk-title, html.pl-6 body.la .a1-pk.is-panel .a1-pk-title,
+html.pl-6 body.la .r3-card-name,
+html.pl-6 body .a4-pv .a4-pv-title h3, html.pl-6 body .a4-pv .a4-pv-price strong { font-size: 32px; }
+/* Your branding's step titles drop under 28 px, so they keep their own 600 rather than the display weight (home-fonts.js
+   marks 28 px and up once, at load, so this holds whether the class came before or after it) */
+html.pl-6[data-hf] body.la .r5-dt.hf-display { font-weight: 600 !important; letter-spacing: -0.03em !important; }
+/* text links: one weight */
+html.pl-6 body.la .la-link, html.pl-6 body.la .xb .b-link, html.pl-6 body.la .r6-ask a { font-weight: 500; }
+
+/* ---------- Point 7: one corner size (html.pl-7) ----------
+   Bands with corners (How it works, the story band, Common questions) share 28 px; cards (Shop the range's panels,
+   the Event packs and Your branding decks, Who we outfit's page, How it works' pictures) share 20 px, the middle of
+   today's 16 to 26 and clearly below the bands' 28. Widths stay. Small pieces inside cards (callouts, chips, the upload mock-ups) keep theirs. */
+html.pl-7 body.la .xb .b-story-band,
+html.pl-7 body.la .r4-gdband,
+html.pl-7 body.la .r6-green > .la-wrap::before { border-radius: 28px; }
+html.pl-7 body.la .a1-acc-panel,
+html.pl-7 body.la .r3-card,
+html.pl-7 body.la .r5-dcard,
+html.pl-7 body.la .a2-yard-page,
+html.pl-7 body.la .r4-gdark .r4-pin-pic { border-radius: 20px; }

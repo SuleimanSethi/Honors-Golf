@@ -1,0 +1,38 @@
+/* Home page polish, agent E: points 11, 12 (How it works markers and shorter hold, small fixes). Every rule gated by html.pl-N (round 9, 2026-12-01). */
+
+/* ---- 11. How it works: a shorter hold, and the 1-2-3 markers take a click (home-polish-e.js scrolls to the step) ----
+   The hold was twice the window under the header (2 x 616 = 1,232 px at 1440 x 680); 1.3 x makes it 801 px, about 267 px a
+   step. The tee, the ball, the green (and its flag) and their numbers are the targets; the one under the pointer or focus
+   lights in white, the open step keeps its filled look. */
+html.pl-11 .la .r4-gdark .r4-scroll::after { height: calc(1.3 * var(--r4-vh)); }
+html.pl-11 .la .r4-gdark .r4-gline :is(.r4-tee, .r4-disc, .r4-green, .r4-flag, .r4-mk) { cursor: pointer; }
+html.pl-11 .la .r4-gdark:not([data-step="0"]) .r4-gline[data-pl-hot="0"] .r4-tee,
+html.pl-11 .la .r4-gdark:not([data-step="1"]) .r4-gline[data-pl-hot="1"] .r4-disc,
+html.pl-11 .la .r4-gdark:not([data-step="2"]) .r4-gline[data-pl-hot="2"] .r4-green { stroke: #fff; fill: rgba(255, 255, 255, 0.18); }
+html.pl-11 .la .r4-gdark:not([data-step="0"]) .r4-gline[data-pl-hot="0"] .r4-mk[data-k="0"],
+html.pl-11 .la .r4-gdark:not([data-step="1"]) .r4-gline[data-pl-hot="1"] .r4-mk[data-k="1"],
+html.pl-11 .la .r4-gdark:not([data-step="2"]) .r4-gline[data-pl-hot="2"] .r4-mk[data-k="2"] { fill: #fff; }
+/* keyboard focus: the marker's own shape takes a thick white line (home-polish-e.js marks it), not a box over the drawing */
+html.pl-11 .la .r4-gdark .r4-gline .r4-mk:focus { outline: none; }
+html.pl-11 .la .r4-gdark .r4-gline[data-pl-focus="0"] .r4-tee,
+html.pl-11 .la .r4-gdark .r4-gline[data-pl-focus="1"] .r4-disc,
+html.pl-11 .la .r4-gdark .r4-gline[data-pl-focus="2"] .r4-green { stroke: #fff; stroke-width: 3; }
+
+/* ---- 12. Small fixes ---- */
+/* (a) Reduced motion: How it works' pictures stay (home-r4.css hides every pinned design's pictures in that mode, for
+   design 7's plain list; the dark band keeps its pinned layout, so its pictures come back and simply swap without easing) */
+@media (prefers-reduced-motion: reduce) {
+  html.pl-12 .la .r4-gdark .r4-pin-pics { display: block; }
+}
+/* (b) The story band's caption: full white over a soft, blurred shade of the band's green, like a shadow under the line;
+   no box, no edge. Over the pale cart seat it measured 2.4 to 2.6:1 (median); on, a median of 5.4 to 5.5:1, nine in ten
+   pixels of its ground at 4.9:1 or better */
+html.pl-12 .xb .b-story-cap { color: #fff; }
+html.pl-12 .xb .b-story-cap::before {
+  content: ""; position: absolute; z-index: -1; inset: -6px -16px; border-radius: 999px; pointer-events: none;
+  background: rgba(9, 29, 22, 0.5); filter: blur(14px);
+}
+/* (c) The header's Shop, About and Contact: a 40 px tall target around each 16 px word, as the menu arrow already has
+   (header.css); the word, its underline and its focus ring stay as they are */
+html.pl-12 .hdr .hdr-link { position: relative; }
+html.pl-12 .hdr .hdr-link::after { content: ""; position: absolute; inset: -12px 0; }

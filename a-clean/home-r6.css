@@ -1,0 +1,139 @@
+/* Home page, round 5, agent 6: Common questions (section 9). The owner kept the answers (round 3's "Goods on white": the
+   goods, the answer's large line and its text under it) and asked for new ways to place the questions (2026-12-01: "I
+   like the answers, but I don't like how the questions are placed ... Create more designs for that."). Four question
+   areas, one answers side:
+   - the page system: no green text (ink #111 for the heading, the open question and links; #525252 body; #6B6B6B the
+     rest), the 48/600 heading, the spacing switch (--hs-pad above the heading, --hs-gap from the heading to the content);
+   - the heading row runs across the top; under it the questions (5/12) and the answer (7/12), 64 px apart. The answer
+     stage takes its height from the questions column, so the two start and end on the same lines whatever the window;
+     the goods take what the answer's text leaves, and the text sits on the column's bottom line;
+   - no rules between questions, no boxes; the only ground is a soft grey one under the open question (1) or topic (3).
+   .a3-faq and .a3-anchor keep their rules in home-a3.css (the #faq-discounts jump follows --a3-pad, set here). */
+
+.la .r6-faq {
+  --a3-pad: var(--hs-pad, 112px);
+  --r6-ink: var(--hs-ink, #111111);
+  --r6-body: var(--hs-body, #525252);
+  --r6-soft: var(--hs-soft, #6B6B6B);
+  --r6-ground: #F2F2F2;
+  --r6-ease: cubic-bezier(.2, .7, .2, 1);
+  --r6-ah: clamp(28px, 2.4vw, 38px);     /* the answer's large line (round 3's size, kept) */
+  --r6-ap: clamp(16px, 1.15vw, 17.5px);  /* the answer's text (kept) */
+}
+
+/* ---------- shared: the section, the heading row, the grid ---------- */
+/* Top padding only: the section ends where its content ends; the photo band's own 112 px margin is the gap below */
+.la .r6-v { padding: var(--hs-pad, 112px) 0 0; }
+.la .r6-top { display: flex; align-items: baseline; justify-content: space-between; gap: 32px; margin-bottom: var(--hs-gap, 40px); }
+.la .r6-faq .r6-h2 { font-size: 48px; font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; color: var(--r6-ink); text-wrap: nowrap; }
+.la .r6-ask { font-size: 18px; font-weight: 400; line-height: 1.5; color: var(--r6-soft); }
+.la .r6-ask a { color: var(--r6-ink); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.la .r6-ask a:hover { text-decoration-thickness: 2px; }
+.la .r6-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 64px; }
+.la .r6-qs { position: relative; min-width: 0; }
+
+.la .r6-q {
+  display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none;
+  font: inherit; font-weight: 500; text-align: left; color: var(--r6-soft); cursor: pointer; transition: color 0.25s ease;
+}
+.la .r6-q:hover, .la .r6-q[aria-selected="true"], .la .r6-q[aria-expanded="true"] { color: var(--r6-ink); }
+.la .r6-faq button:focus-visible { outline: 2px solid var(--r6-ink); outline-offset: 2px; border-radius: 12px; }
+.la .r6-faq .placeholder { color: var(--r6-soft); }
+
+/* ---------- shared: the answers (round 3's "Goods on white", kept; only the text colours are new). The panels stack in
+   one cell that fills the stage; the stage is as tall as the questions column. ---------- */
+.la .r6-stage { position: relative; min-width: 0; }
+.la .r6-panels { position: absolute; inset: 0; display: grid; }
+.la .r6-panel {
+  grid-area: 1 / 1; display: flex; flex-direction: column; min-width: 0; min-height: 0;
+  visibility: hidden; opacity: 0; transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+.la .r6-panel.is-shown { visibility: visible; opacity: 1; transition: opacity 0.5s ease, visibility 0s; }
+.la .r6-goods {
+  container-type: size; position: relative; flex: 1 1 0; min-height: 0;
+  display: flex; align-items: flex-end; justify-content: center; gap: clamp(6px, 1.2vw, 20px); margin: 0; padding-bottom: 7%;
+}
+.la .r6-goods img {
+  position: relative; z-index: 1; display: block; height: calc(var(--h, 80) * 1%); width: auto; aspect-ratio: var(--ar);
+  filter: drop-shadow(0 16px 14px rgba(12, 28, 21, 0.16));
+}
+.la .r6-floor {
+  position: absolute; left: 30%; right: 30%; bottom: calc(7% - 14px); height: 28px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(12, 28, 21, 0.13), rgba(12, 28, 21, 0));
+}
+.la .r6-goods:has(.r6-g-polo, .r6-g-towel, .r6-g-caddy) .r6-floor { display: none; }   /* hanging goods cast no floor shadow */
+.la .r6-g-polo { --h: 92; }
+.la .r6-g-caddy { --h: 86; }
+.la .r6-g-tumbler { --h: 88; }
+.la .r6-g-hat1 { --h: 64; }
+.la .r6-g-towel { --h: 96; }
+.la .r6-g-bottle { --h: 88; }
+.la .r6-g-set { gap: 0; }
+.la .r6-g-tall { --h: 72; margin-right: -2%; }
+.la .r6-g-hat { --h: 50; z-index: 2 !important; }
+.la .r6-g-ball { --h: 19; margin-left: -3%; z-index: 3 !important; }
+.la .r6-g-balls { padding-bottom: 5%; }
+.la .r6-balls { --b: min(5.4vw, 80px, 22.4cqh); display: grid; grid-template-columns: repeat(6, var(--b)); gap: calc(var(--b) * 0.14) calc(var(--b) * 0.16); }
+.la .r6-balls img { width: var(--b); height: var(--b); filter: drop-shadow(0 6px 5px rgba(12, 28, 21, 0.2)); }
+
+/* the answer: room for its large line and two lines of text (a third takes a little from the goods); the text sits on
+   the column's bottom line */
+.la .r6-ans {
+  flex: none; display: flex; flex-direction: column; justify-content: flex-end;
+  min-height: calc(var(--r6-ah) * 1.15 + 12px + var(--r6-ap) * 1.6 * 2); text-align: center;
+  transform: translate3d(0, 8px, 0); transition: transform 0.6s var(--r6-ease);
+}
+.la .r6-panel.is-shown .r6-ans { transform: none; }
+.la .r6-ans h3 { font-size: var(--r6-ah); font-weight: 600; letter-spacing: -0.024em; line-height: 1.15; color: var(--r6-ink); text-wrap: balance; }
+.la .r6-ans p { max-width: 31em; margin: 12px auto 0; font-size: var(--r6-ap); line-height: 1.6; color: var(--r6-body); text-wrap: pretty; }
+.la .r6-ans em, .la .r6-open em { font-style: normal; font-weight: 600; color: var(--r6-ink); }
+
+/* ---------- 3. Topics first: three topics as a quiet row (the open one on the soft ground); that topic's questions under
+   them; "Ask us" closes the column. The three lists stack in one cell, so the column keeps the longest one's height. ---------- */
+.la .r6-topics { display: flex; gap: 4px; margin: 0 0 32px -16px; }
+.la .r6-topic {
+  height: 40px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent;
+  font: inherit; font-size: 16px; font-weight: 600; line-height: 1; color: var(--r6-soft); cursor: pointer;
+  transition: background-color 0.3s ease, color 0.25s ease;
+}
+.la .r6-topic:hover { color: var(--r6-ink); }
+.la .r6-topic[aria-selected="true"] { background: var(--r6-ground); color: var(--r6-ink); }
+.la .r6-sets { display: grid; }
+.la .r6-set { grid-area: 1 / 1; transition: opacity 0.4s ease, transform 0.5s var(--r6-ease); }
+.la .r6-set.is-off { visibility: hidden; opacity: 0; transform: translate3d(0, 6px, 0); transition: opacity 0.2s ease, transform 0s linear 0.2s, visibility 0s linear 0.2s; }
+.la .r6-v3 .r6-q { padding: 20px 0; font-size: 24px; line-height: 1.25; letter-spacing: -0.02em; text-wrap: balance; }
+.la .r6-v3 .r6-ask { padding-top: 24px; font-size: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .la .r6-ground, .la .r6-panel, .la .r6-panel.is-shown, .la .r6-ans, .la .r6-open, .la .r6-open p,
+  .la .r6-item.is-open .r6-open, .la .r6-item.is-open .r6-open p, .la .r6-set, .la .r6-set.is-off { transition: none; }
+}
+@media (max-width: 1000px) {
+  .la .r6-grid { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
+  .la .r6-stage { height: 56svh; }
+}
+
+/* ---------- The pick: Topics first on a deep green studio plate (owner, 2026-12-01: "create an option 7 in green studio
+   look", then "for common questions lets go with 7"). One plate holds the heading row, the questions and the answer; it is
+   drawn behind the column (the la-wrap's ::before, inset by the page padding), so its edge sits on the page's 112 px
+   column edge like the Event packs cards; the content sits 48 px inside it. Lit like a product studio: a soft pool of
+   light over the goods, the green falling darker toward the floor, firm contact shadows. White text, never green. ---------- */
+.la .r6-green > .la-wrap { position: relative; isolation: isolate; }
+.la .r6-green > .la-wrap::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: var(--la-pad); right: var(--la-pad); border-radius: 24px;
+  background:
+    radial-gradient(40% 58% at 71% 34%, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0) 72%),
+    linear-gradient(180deg, #143A2C 0%, #10301F 50%, #0C251B 100%);
+  box-shadow: inset 0 -60px 80px -60px rgba(0, 0, 0, 0.35), 0 30px 60px -30px rgba(0, 0, 0, 0.45);
+}
+.la .r6-green .r6-top { padding: 48px 48px 0; }
+.la .r6-green .r6-grid { padding: 0 48px 48px; }
+.la .r6-green {
+  --r6-ink: #FFFFFF; --r6-body: rgba(255, 255, 255, 0.74); --r6-soft: rgba(255, 255, 255, 0.62); --r6-ground: rgba(255, 255, 255, 0.12);
+}
+.la .r6-green .r6-ask a { color: #fff; }
+.la .r6-green .r6-goods img, .la .r6-green .r6-balls img { filter: drop-shadow(0 12px 10px rgba(0, 0, 0, 0.4)); }
+.la .r6-green .r6-floor {
+  left: 22%; right: 22%; height: 34px; bottom: calc(7% - 17px);
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0));
+}

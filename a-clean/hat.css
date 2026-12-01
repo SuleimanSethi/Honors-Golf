@@ -39,6 +39,18 @@
 .look-a .hat-studio.is-failed .stage-patch { display: flex; }
 .look-a .stage-patch canvas { width: 156px; height: auto; }
 .look-a .stage-patch figcaption { font-size: 12px; font-weight: 600; color: var(--muted); }
+/* The side and back spots (D-168) on a hat without a 3D model, and when the 3D view can't load: each spot that's on,
+   flat on a swatch of the hat's color like the patch card (hat.js), in a column in the bottom right corner. No corner
+   is free of the hat there (the still picture's brim, the photo's edge), so each card sits on the stage's white ground,
+   like its notes and view buttons, to stay readable over it. */
+.look-a .stage-spots { display: none; position: absolute; right: 20px; bottom: 24px; z-index: 1; flex-direction: column; gap: 8px; }
+.look-a .hat-studio.is-photo .stage-spots, .look-a .hat-studio.is-failed .stage-spots { display: flex; }
+.look-a .hat-studio.is-real .stage-spots { display: none; }
+.look-a .stage-spot { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 10px 8px; background: rgba(255, 255, 255, 0.82); border-radius: var(--radius-m); }
+.look-a .stage-spot[hidden] { display: none; }
+/* One scale for both (hat.js): a card the 4 in arch fills is min(132px, 28cqh) wide; --card is each canvas's share of it. */
+.look-a .stage-spot canvas { width: calc(min(132px, 28cqh) * var(--card, 1)); height: auto; }
+.look-a .stage-spot figcaption { font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 .look-a .studio-status { z-index: 1; }
 
 /* Patch controls: shape chips with a drawn outline, and material chips with a line of description. */
@@ -50,6 +62,12 @@
 .look-a .chip-shape.is-rect { width: 34px; height: 23px; border-radius: 5px; }
 .look-a .chip-text { height: auto; min-height: 80px; align-items: flex-start; padding: 14px 16px; text-align: left; }
 .look-a .chip-title { font-size: 16px; font-weight: 600; }
+/* Patch sizes (D-170, D-198): four chips, a size each, lower than the shape chips (no outline to draw). */
+.look-a .patch-size { height: 52px; padding: 0 6px; }
+.look-a .patch-size .chip-title { font-size: 15px; white-space: nowrap; }
+/* Lettering sizes (D-255): the same low chips, each with its width under its name. */
+.look-a .letter-size { height: 64px; gap: 2px; padding: 0 6px; }
+.look-a .letter-size .chip-title { font-size: 15px; }
 
 /* Logo size: a slider with its value beside the label. */
 .look-a .size-head { display: flex; justify-content: space-between; align-items: baseline; }
@@ -75,10 +93,12 @@
 .look-a .hat-studio.is-photo .stage-coming { display: inline-flex; }
 
 /* Real photos beside the 3D hat (D-148): a column of thumbnails left of the stage (under it on a phone),
-   3D first, then the store's photos of the colorway picked (hat.js). A photo covers the stage, plain, with its own
-   note; the 3D stays loaded underneath. */
-.look-a .hat-photo, .look-a .photo-chip { display: none; }
+   3D first, then the store's photos of the colorway picked (hat.js). A photo covers the stage, with the buyer's design
+   drawn on it (D-169) and its own note; the 3D stays loaded underneath. */
+.look-a .hat-photo, .look-a .photo-chip, .look-a .photo-decor { display: none; }
 .look-a .hat-studio.is-real .hat-photo { display: block; position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+/* The buyer's design on the photo (D-169): a canvas the photo's size, over it and cropped the same way (hat.js). */
+.look-a .hat-studio.is-real .photo-decor { display: block; position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; pointer-events: none; }
 .look-a .hat-studio.is-real .photo-chip {
   display: inline-flex; position: absolute; top: 20px; left: 20px; z-index: 1; margin: 0; padding: 6px 12px;
   background: rgba(255, 255, 255, 0.82); border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--muted);
@@ -121,3 +141,36 @@
 .look-a #emb-letter-hint[hidden] { display: none; }
 /* D-142: the logo-colors note is empty for embroidered work (its threads are picked just below), so it takes no gap. */
 .look-a #logo-color-note:empty { display: none; }
+
+/* More spots (D-168): embroidery on the side and over the back strap opening, after the front's details. One card per
+   spot, like the polo page's spots and the saved logos: its whole top row is the switch (the knob as on the polo
+   page). While a spot is on, its card takes the Forest edge of a chosen card and opens that spot's own editor inside it,
+   so it's always clear which spot is being designed. */
+.look-a .spots { display: flex; flex-direction: column; gap: 12px; }
+.look-a .spot { background: var(--surface); border: 1px solid var(--field-line); border-radius: var(--radius-m); }
+.look-a .spot:not(.is-on):hover { border-color: #98A7A2; }
+.look-a .spot.is-on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.look-a .spot-head {
+  width: 100%; display: flex; align-items: center; gap: 16px; padding: 14px 16px 14px 18px;
+  background: transparent; border: 0; border-radius: var(--radius-m); color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.look-a .spot-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.look-a .spot-name { font-size: 16px; font-weight: 600; color: var(--ink); }
+.look-a .spot .switch {
+  flex-shrink: 0; width: 46px; height: 28px; padding: 2px;
+  display: flex; align-items: center; background: var(--surface); border: 1.5px solid var(--control-line); border-radius: 999px;
+}
+.look-a .spot .switch-knob {
+  width: 20px; height: 20px; display: flex; align-items: center; justify-content: center;
+  background: var(--control-line); border-radius: 50%; color: transparent; transition: transform 0.18s ease;
+}
+.look-a .spot-head[aria-checked="true"] .switch { background: var(--accent); border-color: var(--accent); }
+.look-a .spot-head[aria-checked="true"] .switch-knob { transform: translateX(18px); background: var(--on-dark); color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .look-a .spot .switch-knob { transition: none; } }
+/* The spot's editor, under a hairline: what goes there, then its artwork, lettering and thread. */
+.look-a .spot-editor { display: flex; flex-direction: column; gap: 18px; margin: 0 18px; padding: 18px 0 20px; border-top: 1px solid var(--line); }
+.look-a .spot-logo { font-size: 15px; line-height: 1.45; }
+.look-a .spot-logo-name { font-weight: 600; overflow-wrap: anywhere; }
+.look-a .spot-letters { display: flex; flex-direction: column; gap: 20px; }
+/* A spot that's on but blank says it isn't included, right under the box it's about (the field's own 8px gap). */
+.look-a .spot-editor .spot-empty { margin-top: -10px; }

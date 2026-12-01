@@ -185,6 +185,12 @@
 .look-a .tier-range, .look-a .tier-unit { font-size: 13px; color: var(--muted); }
 .look-a .tier-price { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
 .look-a .tier-hint { font-size: 14px; font-weight: 600; color: var(--accent); }
+/* One price per unit (D-181), then the order discounts (D-179) in the hint's place */
+.look-a .unit-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 8px; }
+.look-a .unit-price-value { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.look-a .unit-price-unit { font-size: 16px; color: var(--muted); }
+.look-a .unit-price-note { flex-basis: 100%; font-size: 13px; color: var(--muted); }
+.look-a .unit-price-note[hidden] { display: none; }
 .look-a .total { display: none !important; }
 .look-a .qty-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .look-a .qty-left { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 12px; }
@@ -253,6 +259,13 @@
 .look-a .sum-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .look-a .sum-label { font-size: 17px; font-weight: 600; }
 .look-a .sum-value { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+/* The order discount (D-179): once it applies, the subtotal steps down and the total takes its size */
+.look-a .sum-row[hidden] { display: none; }
+.look-a .sum-row.is-before .sum-label { font-weight: 500; color: var(--muted); }
+.look-a .sum-row.is-before .sum-value { font-size: 17px; font-weight: 600; color: var(--muted); }
+.look-a .sum-discount .sum-label { font-weight: 500; }
+.look-a .sum-off { font-size: 17px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.look-a .discount-note { margin-top: -4px; }
 .look-a .btn-block { width: 100%; height: 52px; margin-top: 8px; }
 .look-a .checkout-note { font-size: 14px; font-weight: 600; color: var(--caution-fg); }
 .look-a .pay-note { padding-top: 12px; border-top: 1px solid var(--line); }

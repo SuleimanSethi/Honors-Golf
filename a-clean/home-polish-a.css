@@ -1,0 +1,18 @@
+/* Home page polish, agent A: points 1, 2, 3 (first screen line, header over the hero, Shop menu). Every rule gated by html.pl-N (round 9, 2026-12-01). */
+/* Point 1 (pl-1a, pl-1b, pl-1c) is words only: home-polish-a.js. Point 2 (pl-2) is one condition in home-a3.js. */
+
+/* ---------- 3. The Shop menu (pl-3): it hangs flush under the bar, fits the window, and its rows sit tighter (about
+   56 px apart instead of 67); the hat picture with YOUR LOGO is swapped in by home-polish-a.js ---------- */
+html.pl-3 .look-a .hdr-panel {
+  top: calc(100% + 1px);                               /* under the light bar's hairline, no gap */
+  max-height: calc(100vh - 80px);                      /* the window, less the bar */
+  grid-template-rows: minmax(0, 1fr) auto;             /* in a window too short for it, the list scrolls, the foot stays */
+  border-radius: 0 0 12px 12px;                        /* hangs from the bar */
+}
+html.pl-3 body.la .hdr:not(.is-light) .hdr-panel { top: 100%; }          /* the dark wash has no hairline */
+html.pl-3 .look-a .hdr.is-scrolled .hdr-panel { max-height: calc(100vh - 64px); }
+html.pl-3 .look-a .hdr-rows { min-height: 0; overflow-y: auto; margin: 0 -16px; padding: 0 16px; scrollbar-width: thin; }
+html.pl-3 .look-a .hdr-row { gap: 0; padding-top: 7px; padding-bottom: 7px; }
+html.pl-3 .look-a .hdr-name { line-height: 1.15; }
+html.pl-3 .look-a .hdr-note { line-height: 1.3; }
+html.pl-3 .look-a .hdr-stage img[data-preview-img="hat"] { --z: 0.8 !important; }   /* the cut-out hat fills the stage edge to edge at 1 */

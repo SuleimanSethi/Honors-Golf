@@ -70,3 +70,20 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 })();
+
+// The buyer's agent (UI-17 core, AI-5): its script and the test panel's stylesheet, added from here so no page's HTML
+// changes. Paths are read from this script's own address. The core runs in the top window only, never in the packs
+// page's frames. Then Honors, the overhauled agent (step 1, the scripted play-through), which registers with the core.
+(function () {
+  var me = document.currentScript;
+  if (!me || window.top !== window || document.querySelector('script[src$="shared/agent/agent.js"]')) return;
+  var css = document.createElement('link');
+  css.rel = 'stylesheet'; css.href = new URL('../shared/agent/panel.css', me.src).href;
+  document.head.appendChild(css);
+  var js = document.createElement('script');
+  js.src = new URL('../shared/agent/agent.js', me.src).href;
+  document.body.appendChild(js);
+  var honors = document.createElement('script');
+  honors.src = new URL('../shared/agent-overhaul/honors.js', me.src).href;
+  document.body.appendChild(honors);
+})();

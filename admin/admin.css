@@ -445,3 +445,10 @@ body.admin {
 .hdesign-code { font: 650 14px/20px var(--font); font-variant-numeric: tabular-nums; }
 .hdesign-what { color: var(--p-text-2); }
 .hblock-foot { display: flex; align-items: center; gap: 16px; padding-top: 14px; border-top: 1px solid var(--p-border-2); }
+
+/* ---- The buyer's need-by date (C-17): just the date, in the admin's neutrals, never a tone or a flag (D-67) ---- */
+.kcard-need { margin-top: 4px; color: var(--p-text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.kcard-need span { color: var(--p-text); font-weight: 550; }
+.kcard.is-shipped .kcard-need { margin-top: 2px; font-size: 12px; line-height: 16px; }
+.hblock-need { margin-left: auto; color: var(--p-text-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hblock-need span { color: var(--p-text); font-weight: 550; }

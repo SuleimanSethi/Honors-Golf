@@ -10,7 +10,9 @@
 <link rel="stylesheet" href="../shared/base.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="accessory.css">
+<link rel="stylesheet" href="towel.css">
 <link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="../shared/cleanup.css">
 <meta name="robots" content="noindex, nofollow">
 </head>
 <body class="look-a acc" data-cart-drawer>
@@ -26,20 +28,22 @@
       <ul class="hdr-rows">
        <li><a class="hdr-row" href="hat.html" data-preview="hat"><span class="hdr-name">Hats</span><span class="hdr-note">Four styles, with your patch or embroidery</span></a></li>
        <li><a class="hdr-row" href="./" data-preview="ball"><span class="hdr-name">Golf balls</span><span class="hdr-note">Titleist or Callaway, by the dozen</span></a></li>
-       <li><a class="hdr-row" href="accessory.html" aria-current="page" data-preview="tumbler"><span class="hdr-name">Tumblers</span><span class="hdr-note">Brawn &amp; Fox, Stanley or Corkcicle, laser-engraved</span></a></li>
-       <li><a class="hdr-row" href="apparel.html" data-preview="polo"><span class="hdr-name">Apparel</span><span class="hdr-note">Brand polos with your logo, priced by quote</span></a></li>
+       <li><a class="hdr-row" href="accessory.html" aria-current="page" data-preview="tumbler"><span class="hdr-name">Drinkware</span><span class="hdr-note">Brawn &amp; Fox, printed in full color</span></a></li>
+       <li><a class="hdr-row" href="shop.html?c=apparel" data-nav="apparel" data-preview="polo"><span class="hdr-name">Apparel</span><span class="hdr-note">Straight Down polos, vests and quarter-zips, priced by quote</span></a></li>
        <li><a class="hdr-row" href="shop.html?c=towels" data-nav="towels" data-preview="towel"><span class="hdr-name">Towels</span><span class="hdr-note">Golf towels with your logo</span></a></li>
        <li><a class="hdr-row" href="shop.html?c=caddy-kit" data-nav="caddy-kit" data-preview="caddy-kit"><span class="hdr-name">Caddy Kit</span><span class="hdr-note">Bag essentials with your logo</span></a></li>
+       <li><a class="hdr-row" href="shop.html?c=gear" data-nav="gear" data-preview="gear"><span class="hdr-name">Gear</span><span class="hdr-note">Pinned speakers and rangefinders, Grooveit club brushes</span></a></li>
        <li><a class="hdr-row" href="packs.html" data-packs-link data-preview="packs"><span class="hdr-name">Event packs</span><span class="hdr-note">A ready-made mix for every player in the field</span></a></li>
       </ul>
       <p class="hdr-foot"><a href="shop.html" data-nav="all">Shop all products</a><a href="home.html#custom">How custom orders work</a></p>
       <a class="hdr-stage" href="hat.html" data-preview-stage aria-hidden="true" tabindex="-1">
        <img data-preview-img="hat" src="img/hat-origin-001.webp" alt="" style="--z:1">
        <img data-preview-img="ball" src="../shared/ball-titleist.webp" alt="" style="--z:1">
-       <img data-preview-img="tumbler" src="img/tumbler-brawn-and-fox-white-tile.webp" alt="" style="--z:1">
-       <img data-preview-img="polo" src="img/polo-white-yourlogo.webp" alt="" style="--z:1">
+       <img data-preview-img="tumbler" src="img/tumbler-brawn-and-fox-20oz-steel-tile.webp" alt="" style="--z:1">
+       <img data-preview-img="polo" src="img/sd-sullivan-polo-herb-tile.webp" alt="" style="--z:1">
        <img data-preview-img="towel" src="img/towel-bf-white-tile.webp" alt="" style="--z:1">
        <img data-preview-img="caddy-kit" src="img/caddy-bf-white-tile.webp" alt="" style="--z:1">
+       <img data-preview-img="gear" src="img/gear-dart-2-black.webp" alt="" style="--z:1">
        <img data-preview-img="packs" src="img/event-pack-items.webp" alt="" style="--z:1">
       </a>
      </div>
@@ -62,17 +66,20 @@
           <img class="acc-photo" data-acc-photo src="img/tumbler-forest-front.webp" alt="">
           <canvas class="acc-engrave" data-acc-engrave width="1600" height="1600" role="img" aria-label="Preview of your tumbler"></canvas>
         </div>
-        <p class="stage-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></svg><span data-acc-chip>Dashed line: the engraving area</span></p>
+        <img class="acc-real" alt="" data-acc-real>
+        <p class="photo-chip" data-acc-real-chip>Photo of the tumbler, before your logo</p>
+        <p class="stage-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></svg><span data-acc-chip>Dashed line: the print area</span></p>
         <div class="view-seg" role="group" aria-label="Sides" data-acc-views></div>
         <div class="studio-status"><span class="status-dot" data-out="status-dot"></span><span data-out="status-main">Not saved yet</span></div>
       </div>
+      <div class="towel-views" role="group" aria-label="Pictures of the product" data-acc-pics hidden></div>
       <p class="studio-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></svg><span>Your design number stays the same as you make changes, until you order.</span></p>
     </div>
     <form class="panel" id="panel" novalidate>
       <div class="panel-head">
-        <nav class="crumbs" aria-label="Breadcrumb"><a href="home.html">Home</a><span aria-hidden="true">/</span><a href="shop.html?c=tumblers">Tumblers</a><span aria-hidden="true">/</span><span aria-current="page" data-acc-brand>Brawn &amp; Fox</span></nav>
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="home.html">Home</a><span aria-hidden="true">/</span><a href="shop.html?c=tumblers">Drinkware</a><span aria-hidden="true">/</span><span aria-current="page" data-acc-brand>Brawn &amp; Fox</span></nav>
         <h1 data-acc-name>Brawn &amp; Fox tumbler</h1>
-        <p class="lede">Laser engraved with your logo, text or monogram.</p>
+        <p class="lede">Printed in full color with your logo, text or monogram.</p>
       </div>
       <ol class="steps" aria-label="Steps">
   <li data-step-marker="1"><span class="step-bar"></span><span class="step-name">1. Artwork</span></li>
@@ -80,8 +87,8 @@
   <li data-step-marker="3"><span class="step-bar"></span><span class="step-name">3. Quantity</span></li>
 </ol>
       <section class="block" data-block="1" id="block-1" aria-labelledby="h-1">
-<h2 id="h-1">Artwork. <span>What should we engrave?</span></h2>
-<div class="seg" role="group" aria-label="What to engrave">
+<h2 id="h-1">Artwork. <span>What should we print?</span></h2>
+<div class="seg" role="group" aria-label="What to print">
   <button type="button" data-tab="logo" aria-pressed="true"><svg class="seg-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5L6 19.5"/></svg><span>Logo</span></button>
   <button type="button" data-tab="text" aria-pressed="false"><svg class="seg-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.5V5h14v1.5M12 5v14M9 19h6"/></svg><span>Text</span></button>
   <button type="button" data-tab="monogram" aria-pressed="false"><svg class="seg-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 15V9l3.5 4 3.5-4v6"/></svg><span>Monogram</span></button>
@@ -97,6 +104,7 @@
     <div class="file-meta"><span class="file-name" id="file-name">pinecrest-logo.jpg</span><span class="hint" id="file-note">White background removed</span></div>
     <button type="button" class="text-btn" id="bg-toggle">Undo</button>
   </div>
+  <div class="cleanup" id="logo-cleanup" hidden></div><!-- the logo clean-up, UI-35 (shared/cleanup.js) -->
   <label class="upload-btn" for="logo-file"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span>Upload a different logo</span></label>
   <input class="visually-hidden" type="file" id="logo-file" accept=".png,.jpg,.jpeg,.svg,.pdf,image/png,image/jpeg,image/svg+xml,application/pdf">
   <span class="hint">PNG, JPG, SVG or PDF, up to 25 MB.</span>
@@ -104,9 +112,9 @@
   <div class="field size-field">
     <div class="size-head"><label for="logo-size">Logo size</label><output id="logo-size-out" for="logo-size">85%</output></div>
     <input type="range" id="logo-size" min="40" max="100" step="1" value="85">
-    <span class="hint">At 100% your logo fills the engraving area, never past it.</span>
+    <span class="hint">At 100% your logo fills the print area, never past it.</span>
   </div>
-  <div class="notice" id="lowres-notice" role="status" hidden><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18v.5"/></svg><span>This logo is low-resolution for the engraving size, so fine details may be lost. A larger file or a PDF works better. You can still use it.</span></div>
+  <div class="notice" id="lowres-notice" role="status" hidden><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18v.5"/></svg><span>This logo is low-resolution for the print size, so fine details may be lost. A larger file or a PDF works better. You can still use it.</span></div>
   <label class="tick"><input type="checkbox" id="rights" checked><span>I own this logo or have permission to use it. <a href="#">Read the terms</a></span></label>
   <p class="field-error" id="rights-error" hidden>Tick the box to confirm you can use this logo.</p>
 </div>
@@ -115,7 +123,7 @@
     <div class="field"><label for="line1">Line 1</label><input id="line1" type="text" maxlength="20" autocomplete="off" value="Pinecrest"><span class="hint count" id="count1">9 of 20 characters</span></div>
     <div class="field"><label for="line2">Line 2 (optional)</label><input id="line2" type="text" maxlength="20" autocomplete="off" value="Golf Club"><span class="hint count" id="count2">9 of 20 characters</span></div>
   </div>
-  <div class="notice" id="small-text-notice" role="status" hidden><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18v.5"/></svg><span>Long lines engrave small on a tumbler, and small letters lose their detail. Shorter lines read better. You can still order it this way.</span></div>
+  <div class="notice" id="small-text-notice" role="status" hidden><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18v.5"/></svg><span>Long lines print small, and small letters lose their detail. Shorter lines read better. You can still order it this way.</span></div>
 </div>
 <div class="pane" data-pane="monogram" hidden>
   <div class="field"><label for="mono">Letters (1 to 3)</label><input id="mono" class="mono-input" type="text" maxlength="3" autocomplete="off" value="PGC"></div>
@@ -129,11 +137,28 @@
       <button type="button" class="chip" data-font="clean" aria-pressed="false"><span class="chip-sample" style="font-family:'Figtree',sans-serif">Aa</span><span class="chip-name">Clean</span></button>
     </div>
   </div>
+  <div class="field"><span class="label" id="ink-label">Print color: <span id="ink-name">Navy</span></span>
+    <div class="swatches" role="group" aria-labelledby="ink-label">
+      <button type="button" class="swatch" data-ink="black" aria-label="Black" aria-pressed="false"><span style="background:#1A1B1F"></span></button>
+      <button type="button" class="swatch" data-ink="navy" aria-label="Navy" aria-pressed="true"><span style="background:#1F2E55"></span></button>
+      <button type="button" class="swatch" data-ink="oxblood" aria-label="Oxblood" aria-pressed="false"><span style="background:#6B1E2A"></span></button>
+      <button type="button" class="swatch" data-ink="red" aria-label="Red" aria-pressed="false"><span style="background:#C8262B"></span></button>
+      <button type="button" class="swatch" data-ink="green" aria-label="Green" aria-pressed="false"><span style="background:#1E5B3F"></span></button>
+      <button type="button" class="swatch" data-ink="gold" aria-label="Gold" aria-pressed="false"><span style="background:#9A7128"></span></button>
+    </div>
+  </div>
 </div>
-<p class="hint" id="logo-color-note">Engraving is one tone: your logo shows as bare steel, whatever its colors.</p>
+<p class="hint" id="logo-color-note">Logos print in their own colors.</p>
 </section>
 <section class="block" data-block="2" id="block-2" aria-labelledby="h-2">
-<h2 id="h-2">Tumbler. <span>Choose its color and side.</span></h2>
+<h2 id="h-2">Tumbler. <span id="h-2-sub">Choose its color and side.</span></h2>
+<div class="field" data-acc-size-field hidden><span class="label" id="size-label">Size: <span id="size-name"></span></span>
+  <div class="acc-sizes" role="group" aria-labelledby="size-label" data-acc-sizes></div>
+  <span class="hint" id="size-hint" hidden></span>
+</div>
+<div class="field" data-acc-top-field hidden><span class="label" id="top-label">Top: <span id="top-name"></span></span>
+  <div class="acc-sizes" role="group" aria-labelledby="top-label" data-acc-tops></div>
+</div>
 <div class="field"><span class="label" id="color-label">Color: <span id="color-name">Forest</span></span>
   <div class="swatches" role="group" aria-labelledby="color-label">
     <button type="button" class="swatch" data-color="forest" aria-label="Forest" aria-pressed="true"><span style="background:#1F4A36"></span></button>
@@ -142,19 +167,15 @@
     <button type="button" class="swatch" data-color="steel" aria-label="Stainless" aria-pressed="false"><span style="background:#C9CCCF"></span></button>
   </div>
 </div>
-<div class="field"><span class="label" id="areas-label">Engraving</span>
+<div class="field"><span class="label" id="areas-label">Printing</span>
   <div class="acc-areas" role="group" aria-labelledby="areas-label" aria-describedby="areas-hint" data-acc-areas></div>
   <span class="hint" id="areas-hint"></span>
 </div>
 </section>
 <section class="block" data-block="3" id="block-3" aria-labelledby="h-3">
-<h2 id="h-3">Quantity. <span>The more you order, the less each tumbler costs.</span></h2>
-<div class="tiers" role="group" aria-label="Price breaks">
-  <button type="button" class="tier" data-tier="0" aria-pressed="true"><span class="tier-range">24 to 71</span><span class="tier-price">$19</span><span class="tier-unit">per tumbler</span></button>
-  <button type="button" class="tier" data-tier="1" aria-pressed="false"><span class="tier-range">72 to 143</span><span class="tier-price">$17</span><span class="tier-unit">per tumbler</span></button>
-  <button type="button" class="tier" data-tier="2" aria-pressed="false"><span class="tier-range">144 or more</span><span class="tier-price">$15</span><span class="tier-unit">per tumbler</span></button>
-</div>
-<p class="tier-hint" data-out="tier-hint" aria-live="polite">Add 24 more tumblers to pay $17 each.</p>
+<h2 id="h-3">Quantity. <span>Bigger orders get a discount on the whole order.</span></h2>
+<p class="unit-price"><span class="unit-price-value" data-out="unit-price">$15</span> <span class="unit-price-unit">each</span><span class="unit-price-note" data-out="price-note" hidden>[Example price until Chuck confirms this brand]</span></p>
+<p class="tier-hint" data-out="tier-hint">Orders from $2,500 get 2.5% off, from $5,000 5% off and from $10,000 7.5% off. Your cart takes it off.</p>
 <div class="qty-row">
   <div class="qty-left">
     <div class="stepper" role="group" aria-label="Quantity in tumblers">
@@ -162,7 +183,7 @@
       <output id="qty" aria-live="polite">48</output>
       <button type="button" id="qty-inc" aria-label="One tumbler more">+</button>
     </div>
-    <span class="hint">tumblers. Minimum 24 per design.</span>
+    <span class="hint"><span data-qty-noun>tumblers</span>. Minimum 24 per design.</span>
   </div>
   <div class="total"><span class="hint">Total</span><span class="total-value" id="total">$912.00</span></div>
 </div>
@@ -186,12 +207,12 @@
       <p>Custom golf goods for events and companies.</p>
       <p class="placeholder">[Contact email and phone from Chuck]</p>
     </div>
-    <nav aria-label="Shop"><h2>Shop</h2><a href="shop.html?c=hats">Hats</a><a href="shop.html?c=balls">Golf balls</a><a href="shop.html?c=tumblers">Tumblers</a><a href="shop.html?c=apparel">Apparel</a><a href="shop.html?c=towels">Towels</a><a href="shop.html?c=caddy-kit">Caddy Kit</a><a href="packs.html" data-packs-link>Event packs</a></nav>
-    <nav aria-label="Custom orders"><h2>Custom orders</h2><a href="home.html#custom">How it works</a><a href="home.html#custom">Try your logo</a><a href="./">Price breaks</a><a href="#" data-request-link>Request a product</a></nav>
+    <nav aria-label="Shop"><h2>Shop</h2><a href="shop.html?c=hats">Hats</a><a href="shop.html?c=balls">Golf balls</a><a href="shop.html?c=tumblers">Drinkware</a><a href="shop.html?c=apparel">Apparel</a><a href="shop.html?c=towels">Towels</a><a href="shop.html?c=caddy-kit">Caddy Kit</a><a href="shop.html?c=gear">Gear</a><a href="packs.html" data-packs-link>Event packs</a></nav>
+    <nav aria-label="Custom orders"><h2>Custom orders</h2><a href="home.html#custom">How it works</a><a href="home.html#custom">Try your logo</a><a href="home.html#faq-title">Order discounts</a><a href="request.html" data-request-link>Request a product</a></nav>
     <nav aria-label="Help"><h2>Help</h2><a href="shipping.html">Shipping and Returns</a><a href="contact.html">Contact</a><a href="home.html#faq-title">Common questions</a></nav>
     <nav aria-label="Company"><h2>Company</h2><a href="about.html">About</a><a href="#">Privacy policy</a><a href="#">Terms</a></nav>
   </div>
-  <div class="wrap"><div class="footer-base"><span>&copy; 2026 Honors Golf Supply</span><span>Prices shown are examples.</span></div></div>
+  <div class="wrap"><div class="footer-base"><span>&copy; 2026 Honors Golf Supply</span></div></div>
 </footer>
 
 <div class="bar">
@@ -209,6 +230,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script src="../shared/cart.js"></script>
 <script src="../shared/accessory.js"></script>
+<script src="../shared/pack-flow.js"></script><!-- pack mode (?pack=), before designer.js; changes nothing without it -->
+<script src="../shared/cleanup.js"></script><!-- the logo clean-up (UI-35), before designer.js -->
 <script src="../shared/designer.js"></script>
 <script src="header.js"></script>
 </body>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prices · Honors · Honors Golf Supply · Shopify</title>
+<!-- UI-60 Chuck's price editor (spec C-16; D-126, D-179, D-180, D-181, D-199, D-201, D-243; tracker task 37). Chuck sets
+     each product's price per unit, minimum per design and lead time, the add-ons and the whole-order discount levels
+     himself, never in code. Each product shows its price and minimum as buyers will see them before saving; Save is off,
+     with the reason, while a setting doesn't make sense. In the prototype a save records who and when and nothing on the
+     store changes. ?state=save-failed shows Shopify refusing the update: nothing changes and Chuck sees why. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="admin.css">
+<link rel="stylesheet" href="prices.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="admin" data-admin-page="prices">
+<a class="skip-link" href="#page">Skip to content</a>
+
+<div class="page pr-page" id="page">
+  <div class="page-head">
+    <div>
+      <h1 class="page-title">Prices</h1>
+      <p class="page-sub">What buyers pay, the smallest order per design and how long each product takes. Saving updates the store and Shopify together.</p>
+    </div>
+    <span class="review-note">Prototype: saving changes nothing on the store</span>
+  </div>
+
+  <div data-out="failed"></div>
+
+  <div class="pr-top">
+    <section class="card pr-discounts" aria-labelledby="pr-discounts-title">
+      <div class="card-head has-sub">
+        <div>
+          <h2 class="card-title" id="pr-discounts-title">Whole-order discounts</h2>
+          <p class="card-sub">The order’s total sets its discount, across every product in the cart.</p>
+        </div>
+      </div>
+      <div class="pr-tiers" data-out="tiers"></div>
+      <div class="pr-tiers-foot" data-out="tiers-foot"></div>
+    </section>
+
+    <section class="card pr-history" aria-labelledby="pr-history-title">
+      <div class="card-head has-sub">
+        <div>
+          <h2 class="card-title" id="pr-history-title">History</h2>
+          <p class="card-sub" data-out="last-saved"></p>
+        </div>
+      </div>
+      <ol class="pr-log" data-out="history"></ol>
+    </section>
+  </div>
+
+  <section class="card pr-products" aria-labelledby="pr-products-title">
+    <div class="card-head has-sub">
+      <div>
+        <h2 class="card-title" id="pr-products-title">Products</h2>
+        <p class="card-sub">Everything on Shop all, in the same order. Lead time runs from payment to delivery, shipping included.</p>
+      </div>
+    </div>
+    <table class="table pr-table">
+      <colgroup><col class="pr-col-name"><col class="pr-col-price"><col class="pr-col-min"><col class="pr-col-lead"><col class="pr-col-see"></colgroup>
+      <thead><tr><th scope="col">Product</th><th scope="col">Price per unit</th><th scope="col">Minimum per design</th><th scope="col">Lead time</th><th scope="col">Buyers see</th></tr></thead>
+      <tbody data-out="rows"></tbody>
+    </table>
+  </section>
+
+  <div class="pr-actions" data-out="actions"></div>
+</div>
+
+<div class="pr-savebar" data-out="savebar" hidden></div>
+<script src="admin.js"></script>
+<script src="prices.js"></script>
+</body>
+</html>

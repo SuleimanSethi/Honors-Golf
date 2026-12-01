@@ -77,7 +77,8 @@
       '<span class="hblock-summary" hidden>' + summary + '</span>' +
       '<button type="button" class="hblock-toggle" aria-expanded="true" aria-controls="hblock-body" aria-label="Collapse">' + icon('chevron', 16) + '</button></div>' +
     '<div class="hblock-body" id="hblock-body">' +
-      '<div class="hblock-stage">' + badge(stageName, TONES[o.stage]) + '<span class="sh-muted">' + stageLine + '</span></div>' +
+      '<div class="hblock-stage">' + badge(stageName, TONES[o.stage]) + '<span class="sh-muted">' + stageLine + '</span>' +
+        '<span class="hblock-need">Needed by <span>' + A.needBy(o) + '</span></span></div>' +
       '<div class="hblock-designs">' + o.designs.map(function (code) {
         var d = A.DESIGNS[code];
         return '<div class="hdesign">' + A.thumb(d) + '<div><div class="hdesign-code">' + code + '</div><div class="hdesign-what">' + what(d, qty(code)) + '</div></div>' +

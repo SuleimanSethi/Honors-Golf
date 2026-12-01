@@ -1,7 +1,7 @@
-/* Accessory page (UI-12): the photo stage with the engraving drawn over it, the engraving-area cards and the logo
+/* Accessory page (UI-12): the photo stage with the print drawn over it, the print-area cards and the logo
    size. The layout, panel, bar, cart and footer come from style.css. */
 
-/* The stage: the product photo (a square render) with a canvas of the same size over it for the engraving and the
+/* The stage: the product photo (a square render) with a canvas of the same size over it for the print and the
    area's dashed edge. It sits a little high and a little smaller than the stage, so the base clears the saved pill. */
 .look-a .acc-studio { overflow: hidden; container-type: size; }
 .look-a .acc-view { position: absolute; left: 0; right: 0; top: -2.2cqh; margin: 0 auto; width: min(100cqw, 96cqh); aspect-ratio: 1; }
@@ -14,16 +14,37 @@
   background: rgba(255, 255, 255, 0.82); border-radius: 999px;
   font-size: 12px; font-weight: 600; color: var(--muted);
 }
+/* The 30 oz stands taller (near its real size beside the 20 oz): the chip keeps to the left of its lid, on two lines. */
+.look-a .acc-studio[data-tall] .stage-chip { max-width: 168px; border-radius: 14px; align-items: flex-start; }
+.look-a .acc-studio[data-tall] .stage-chip svg { margin-top: 1px; flex-shrink: 0; }
 .look-a .view-seg { position: absolute; top: 16px; right: 16px; z-index: 1; display: flex; gap: 2px; padding: 4px; background: rgba(18, 52, 42, 0.06); border-radius: 999px; }
 .look-a .view-seg[hidden] { display: none; }
 .look-a .view-seg button { height: 34px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; }
 .look-a .view-seg button:hover { color: var(--ink); }
 .look-a .view-seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 1px rgba(0, 0, 0, 0.04); }
-.look-a .acc-studio .studio-status { z-index: 1; }
+.look-a .acc-studio .studio-status { z-index: 3; }
 
-/* Engraving areas: one card per area, switched on or off, with a tick box so it reads as "choose one or both". */
-.look-a .acc-areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.look-a .acc-area { height: auto; min-height: 80px; align-items: stretch; justify-content: center; gap: 2px; padding: 14px 16px; text-align: left; }
+/* Chuck's other photos beside the stage (D-244), as on the new products' page: the thumbnails come from towel.css; a
+   photo covers the stage, shown whole, with its own note in place of the stage's marks. */
+.look-a .acc-real, .look-a .acc-studio .photo-chip { display: none; }
+.look-a .acc-studio.is-real .acc-real {
+  display: block; position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%;
+  object-fit: cover; border-radius: inherit; background: var(--stage);
+}
+.look-a .acc-studio.is-real .photo-chip {
+  display: inline-flex; position: absolute; top: 20px; left: 20px; z-index: 3; margin: 0; padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.82); border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--muted);
+}
+.look-a .acc-studio.is-real .stage-chip, .look-a .acc-studio.is-real .view-seg { display: none; }
+
+/* Print areas: one card per area, switched on or off, with a tick box so it reads as "choose one or both". */
+.look-a .acc-areas { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
+/* Sizes (D-192) and the bottle's tops (D-245): cards three to a row, the size or top large and what it is under it */
+.look-a .acc-sizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.look-a .acc-size .chip-title { font-size: 18px; font-weight: 700; color: var(--ink); }
+.look-a .acc-size[aria-pressed="true"] { border: 2px solid var(--accent); background: var(--accent-soft); }
+.look-a [data-acc-size-field][hidden], .look-a [data-acc-top-field][hidden], .look-a #size-hint[hidden] { display: none; }
+.look-a .acc-area { height: auto; min-height: 80px; align-items: stretch; justify-content: flex-start; gap: 2px; padding: 14px 16px; text-align: left; }
 .look-a .acc-area-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .look-a .acc-area .chip-title { font-size: 16px; font-weight: 600; color: var(--ink); }
 .look-a .acc-tick { width: 22px; height: 22px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid var(--control-line); border-radius: 7px; color: transparent; }

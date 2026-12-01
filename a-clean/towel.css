@@ -1,6 +1,6 @@
-/* Towel page (UI-14): the stage, close-up and marks come from apparel.css. The design picture is the towel hanging from
-   its clip, 3 : 2, shown whole on the stage (its background is clear, so the stage's grey shows round it); the close-up
-   sits bottom right. */
+/* Towel page (UI-14): the stage, close-up and marks come from apparel.css. The design picture (the MagnaTowel hanging
+   from its clip, the caddy towel laid flat) is 3 : 2, shown whole on the stage (its background is clear, so the stage's
+   grey shows round it); the close-up sits bottom right. */
 .look-a .towel-studio .app-view {
   top: 50%; left: 50%; right: auto; margin: 0;
   width: min(100cqw, 150cqh); aspect-ratio: 3 / 2; transform: translate(-50%, -50%);
@@ -44,6 +44,9 @@
   .look-a .studio-col.has-views .towel-views { order: -1; flex-direction: column; margin-top: 0; }
   .look-a .studio-col.has-views .studio-note { grid-column: 2; }
 }
+/* The caddy towel (towel.html?towel=caddy): its close-ups beside the stage are tall, so each is shown whole on the
+   stage, clear of the photo note above it and the saved-or-not tag below, not cropped to fill it. */
+.look-a .towel-studio.shows-whole.is-real .towel-real { object-fit: contain; padding: 64px 24px 76px; box-sizing: border-box; }
 /* The caddy kit page (it shares this file): the saved-or-not tag sits bottom left, clear of the upright case, and the
    photos beside the stage are shown whole, not cropped to fill it (owner, session 15: "why have you zoomed in this image"). */
 .look-a .caddy-studio .studio-status { left: 20px; transform: none; }

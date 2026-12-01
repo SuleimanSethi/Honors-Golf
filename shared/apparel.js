@@ -17,10 +17,11 @@
     product: 'polo',
     name: 'Custom polos',               // as the cart and the recent-design cards name it
     noun: 'polo',
+    plural: 'polos',
     page: 'apparel.html',
     code: 'HGS-10453',                  // the next free sample design code (ball 10450, hat 10451, tumbler 10452)
     styles: ['logo', 'text', 'monogram'],
-    min: 12,
+    min: 24,                            // 24 polos per design, across sizes (D-201)
     tiers: [{ min: 12, price: 38 }, { min: 24, price: 34 }, { min: 48, price: 30 }],   // examples, the same as cart.js
     sizes: ['S', 'M', 'L', 'XL', '2XL'],
     // The photos are one CC0 polo render, recolored (img/CREDITS.md). `lit` is the fabric's lit tone in each photo,
@@ -36,26 +37,26 @@
     size: 1600,                         // the photos are this many pixels square
     pxPerIn: 27,                        // about 22 inches across the chest
     views: { front: 'Front', back: 'Back' },
-    // The spots: centre (x, y) on its view's photo, size in inches, and method. The sleeve is seen at an angle from the
+    // The spots: the left chest and left sleeve only (D-176; Chuck, 4 Nov: "we can take the back off"); the back view still
+    // shows the plain garment. Each: centre (x, y) on its view's photo, size in inches, and method. The sleeve is seen at an angle from the
     // front, so its artwork turns with the sleeve and is narrowed to the part of it that faces the camera.
     spots: [
       { id: 'chest', name: 'Left chest', view: 'front', x: 935, y: 478, width: 4, height: 4, method: 'embroidery' },
-      { id: 'sleeve', name: 'Left sleeve', view: 'front', x: 1266, y: 500, width: 3, height: 2, turn: -25, squeeze: 0.62, method: 'embroidery' },
-      { id: 'back', name: 'Back', view: 'back', x: 800, y: 322, width: 10, height: 4, method: 'print' }
+      { id: 'sleeve', name: 'Left sleeve', view: 'front', x: 1266, y: 500, width: 3, height: 2, turn: -25, squeeze: 0.62, method: 'embroidery' }
     ],
     start: {
       tab: 'logo', color: 'white', font: 'classic', logoSize: 85, line1: 'Pinecrest', line2: 'Golf Club', mono: 'PGC',
-      sizes: { S: 4, M: 10, L: 8, XL: 0, '2XL': 0 },
+      sizes: { S: 6, M: 10, L: 8, XL: 0, '2XL': 0 },   // 24 in all: the minimum (D-201)
       spots: {
         chest: { on: true, tab: 'logo' },
-        sleeve: { on: true, tab: 'monogram' },
-        back: { on: false, tab: 'text', line1: 'Pinecrest Golf Club', line2: '' }
+        sleeve: { on: true, tab: 'monogram' }
       }
     }
   };
   // The brand the buyer clicked on Shop all (D-119, D-137): ?brand=straight-down, redvanly, peter-millar or
-  // holderness-and-bourne, one polo per brand; a saved design (?design=) opens on its own brand; none or unknown opens
-  // the first, Straight Down. The page has no brand switch. Each brand offers the colors its Shop all tile shows, and
+  // holderness-and-bourne, one polo per brand; a saved design (?design=) opens on its own brand; none, unknown or on
+  // hold opens the first, Straight Down. Redvanly, Peter Millar and Holderness & Bourne are on hold (D-195: Chuck, 19 Nov,
+  // "Straight down only for now"), kept for later. The page has no brand switch. Each brand offers the colors its Shop all tile shows, and
   // opens on the first of them. The polo picture is our drawn polo, a placeholder until Chuck sends photography
   // (owner, session 14: "just add placeholder images and we'll ask chuck for photograpy"; talking points item 7).
   var DRAWN = APPAREL.colors;
@@ -66,29 +67,75 @@
   }
   var BRANDS = {
     'straight-down': { name: 'Straight Down', colors: drawn(['white', 'navy', 'grey']) },
-    redvanly: { name: 'Redvanly', colors: drawn(['navy', 'white', 'black']) },
-    'peter-millar': { name: 'Peter Millar', colors: drawn(['forest', 'white', 'navy']) },
-    'holderness-and-bourne': { name: 'Holderness & Bourne', colors: drawn(['black', 'white', 'grey']) }
+    redvanly: { hold: 'D-195', name: 'Redvanly', colors: drawn(['navy', 'white', 'black']) },
+    'peter-millar': { hold: 'D-195', name: 'Peter Millar', colors: drawn(['forest', 'white', 'navy']) },
+    'holderness-and-bourne': { hold: 'D-195', name: 'Holderness & Bourne', colors: drawn(['black', 'white', 'grey']) }
   };
+  var open = function (k) { return BRANDS.hasOwnProperty(k) && !BRANDS[k].hold; };   // three brands on hold (D-195)
   var brand = (function () {
     var q = new URLSearchParams(location.search), b = q.get('brand'), code = q.get('design'), d = null;
     try { d = code && (JSON.parse(localStorage.getItem('honors-recent-designs') || '[]') || []).filter(function (x) { return x.code === code; })[0]; } catch (e) { d = null; }
-    if (d && d.product === APPAREL.product && BRANDS[d.brand]) b = d.brand;
-    return BRANDS[b] ? b : 'straight-down';
+    if (d && d.product === APPAREL.product && open(d.brand)) b = d.brand;
+    return open(b) ? b : 'straight-down';
   })();
-  var BRAND = BRANDS[brand], TITLE = BRAND.name + ' polo', FIRST = Object.keys(BRAND.colors)[0];
+  var BRAND = BRANDS[brand], TITLE = BRAND.name + ' polo';
   APPAREL.colors = BRAND.colors;
+  // Straight Down's garments under Polos (D-176, D-185): each its own Shop all tile and page, ?garment=<key> (the owner's
+  // pick, session 23: "Own tile each"), pictured with Straight Down's own website photos (the owner's picks, sessions 22
+  // and 23; D-203), stand-ins until Chuck's. Their names, words, logo spots and colors are in shared/straight-down.js,
+  // made by tools/straight-down/make.py. Each is shown from the front (Straight Down has no plain back photo), with
+  // Straight Down's worn photos beside the stage. A saved design opens on its own garment; without one, this is the polo.
+  var SD = window.HonorsStraightDown || {};
+  var garment = (function () {
+    var q = new URLSearchParams(location.search), k = q.get('garment'), code = q.get('design'), d = null;
+    try { d = code && (JSON.parse(localStorage.getItem('honors-recent-designs') || '[]') || []).filter(function (x) { return x.code === code; })[0]; } catch (e) { d = null; }
+    if (d && d.product === APPAREL.product) k = d.garment || null;
+    return k && SD.hasOwnProperty(k) ? k : null;
+  })();
+  // The drawn polo has gone (split into the Del Mar and Sullivan polos, D-213): a link without a garment, an old brand
+  // link, or a design saved on the drawn polo opens Shop all's Polos, to pick a garment (the owner's pick, session 24:
+  // "Shop all's Polos"). The page stops loading first, so the designer below never starts on it (stopping after would
+  // also cancel the move).
+  if (!garment && Object.keys(SD).length) { window.stop(); location.replace('shop.html?c=apparel'); return; }
+  if (garment) {
+    var G = SD[garment], pic = function (c, what) { return 'img/sd-' + garment + '-' + c + '-' + what + '.webp'; };
+    brand = 'straight-down'; BRAND = BRANDS[brand];
+    TITLE = BRAND.name + ' ' + G.name;
+    APPAREL.noun = G.noun; APPAREL.plural = G.plural; APPAREL.pxPerIn = G.pxPerIn;
+    APPAREL.spots = G.spots.map(function (s) { return Object.assign({ view: 'front' }, s); });
+    APPAREL.views = { front: 'Front' };
+    APPAREL.shot = { y: 70, h: 1460 };   // the picture the cart and recent cards keep: the whole garment, collar to hem
+    APPAREL.colors = {};
+    Object.keys(G.colors).forEach(function (k) {
+      var c = G.colors[k];
+      APPAREL.colors[k] = { name: c.name, hex: c.hex, light: c.light, photos: { front: pic(k, 'front') },
+        worn: (c.worn || []).map(function (v) { return { id: v, src: pic(k, 'on-' + v), thumb: pic(k, 'on-' + v + '-thumb') }; }) };
+    });
+  }
+  var FIRST = Object.keys(APPAREL.colors)[0];
   APPAREL.start.color = FIRST;
   APPAREL.name = TITLE;
   document.title = TITLE + ' | Honors (A. Clean)';
-  // The brand's colors as swatches, before the designer wires them up.
+  // The colors as swatches, before the designer wires them up.
   (function () {
     var root = document.querySelector('.swatches'); if (!root) return;
-    root.innerHTML = Object.keys(BRAND.colors).map(function (k) {
-      var c = BRAND.colors[k];
-      return '<button type="button" class="swatch" data-color="' + k + '" aria-label="' + c.name + '" aria-pressed="' + (k === FIRST) + '"><span style="background:' + c.hex + '"></span></button>';
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }); };
+    root.innerHTML = Object.keys(APPAREL.colors).map(function (k) {
+      var c = APPAREL.colors[k];
+      return '<button type="button" class="swatch" data-color="' + esc(k) + '" aria-label="' + esc(c.name) + '" aria-pressed="' + (k === FIRST) + '"><span style="background:' + esc(c.hex) + '"></span></button>';
     }).join('');
-    var name = document.getElementById('color-name'); if (name) name.textContent = BRAND.colors[FIRST].name;
+    var name = document.getElementById('color-name'); if (name) name.textContent = APPAREL.colors[FIRST].name;
+  })();
+  // The garment's own word wherever the page names it ("2. Quarter-zip", "Minimum 24 quarter-zips per design").
+  (function () {
+    var Noun = APPAREL.noun.charAt(0).toUpperCase() + APPAREL.noun.slice(1);
+    var step = document.querySelector('[data-step-marker="2"] .step-name'); if (step) step.textContent = '2. ' + Noun;
+    var h2 = document.getElementById('h-2'); if (h2 && h2.firstChild) h2.firstChild.textContent = Noun + '. ';
+    var hint = document.getElementById('size-min-hint'); if (hint) hint.textContent = 'Minimum ' + APPAREL.min + ' ' + APPAREL.plural + ' per design, counted across sizes.';
+    $$('input[data-size]').forEach(function (inp) { inp.setAttribute('aria-label', inp.dataset.size + ', ' + APPAREL.plural); });
+    // The line under the name lists the garment's own spots: a vest has no sleeve (D-200).
+    var lede = document.querySelector('.lede');
+    if (lede) lede.textContent = 'Your logo, text or monogram on the ' + APPAREL.spots.map(function (s) { return s.name.toLowerCase(); }).join(' or ') + '.';
   })();
   var REVIEW_STATE = new URLSearchParams(location.search).get('state') || '';
 
@@ -363,7 +410,7 @@
       ? 'Dashed line: the ' + lower(active.name) + ', up to ' + active.width + ' × ' + active.height + ' in'
       : 'The ' + lower(active.name) + ' is on the ' + A.views[active.view].toLowerCase();
     $$('[data-view]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === view)); });
-    canvas.setAttribute('aria-label', 'Preview of your polo, ' + A.views[view].toLowerCase() + ' view: ' + describe(state));
+    canvas.setAttribute('aria-label', 'Preview of your ' + A.noun + ', ' + A.views[view].toLowerCase() + ' view: ' + describe(state));
     // The close-up of the spot being edited, on whichever side it is.
     var close = st.querySelector('[data-app-closeup]');
     if (close) {
@@ -392,7 +439,7 @@
     var first = A.spots.filter(function (sp) { return state.spots[sp.id].on; })[0] || A.spots[0], v = first.view, img = photo(state.color, v);
     if (!img) return null;
     var c = document.createElement('canvas'); c.width = 432; c.height = 400;
-    var g = c.getContext('2d'), sh = 1330, sw = sh * 432 / 400, sx = A.size / 2 - sw / 2, sy = 120, k = 400 / sh, f = img.naturalWidth / A.size;
+    var shot = A.shot || { y: 120, h: 1330 }, g = c.getContext('2d'), sh = shot.h, sw = sh * 432 / 400, sx = A.size / 2 - sw / 2, sy = shot.y, k = 400 / sh, f = img.naturalWidth / A.size;
     g.drawImage(img, sx * f, sy * f, sw * f, sh * f, 0, 0, 432, 400);
     A.spots.forEach(function (sp) {
       var l = layers[sp.id];
@@ -417,7 +464,7 @@
       else what = '“' + [art.line1, art.line2].filter(Boolean).join(' / ') + '” in ' + font + ' lettering';
       return sp.name + ': ' + what + ', ' + how + '.';
     });
-    return A.colors[state.color].name + ' polo. ' + parts.join(' ');
+    return A.colors[state.color].name + ' ' + A.noun + '. ' + parts.join(' ');
   }
 
   // ---- Keeping the designer's artwork and the spots in step ----
@@ -456,10 +503,10 @@
     });
     var short = state.qty < A.min, note = byId('size-min');
     note.hidden = !short; byId('size-min-hint').hidden = short;
-    if (short) byId('size-min-text').textContent = 'The minimum is ' + A.min + ' polos per design, across sizes. Add ' + (A.min - state.qty) + ' more to any size.';
+    if (short) byId('size-min-text').textContent = 'The minimum is ' + A.min + ' ' + A.plural + ' per design, across sizes. Add ' + (A.min - state.qty) + ' more to any size.';
     byId('add-to-cart').disabled = short;   // Request a quote (A-5)
     // No prices (priced by quote): the bar shows how many polos.
-    $$('[data-app-qty]').forEach(function (e) { e.textContent = state.qty + (state.qty === 1 ? ' polo' : ' polos'); });
+    $$('[data-app-qty]').forEach(function (e) { e.textContent = state.qty + ' ' + (state.qty === 1 ? A.noun : A.plural); });
   }
 
   function syncControls(state) {
@@ -468,7 +515,7 @@
     var active = spotById(state.spot), sewn = embroidered(active);
     byId('logo-color-note').textContent = 'Your logo is ' + METHODS[active.method].name + ' in its own colors, and shows flat here.';
     byId('thread-note').textContent = 'Lettering is ' + METHODS[active.method].name + ' in ' +
-      (A.colors[state.color].light ? 'Pine on a light polo.' : 'white on a dark polo.');
+      (A.colors[state.color].light ? 'Pine on a light ' : 'white on a dark ') + A.noun + '.';
     // An embroidered spot picks its threads in the embroidery designer instead.
     // (designer.js shows or hides the logo note by tab after this runs, so it's kept out of view with display.)
     byId('logo-color-note').style.display = sewn ? 'none' : ''; byId('thread-note').style.display = sewn ? 'none' : '';
@@ -508,21 +555,54 @@
     }
   }
 
+  // ---- Straight Down's worn photos beside the stage (as the hat and towel pages', D-148; working rule 10): a column of
+  // thumbnails left of the stage, your design first, then the garment worn, front and back, in the color picked. A photo
+  // covers the stage, shown whole, until the buyer clicks Yours or changes the artwork (init); a new color swaps them.
+  // The drawn polo has none, so its page shows no column. ----
+  var shots = null;
+  function setUpShots() {
+    var row = document.querySelector('[data-garment-views]'), stage = document.querySelector('[data-app-stage]');
+    var real = stage && stage.querySelector('[data-garment-real]');
+    if (!row || !real) return;
+    var current = 'design', color = null, WORN = { front: 'worn, front', back: 'worn, back' };
+    function worn(id) { return (A.colors[color].worn || []).filter(function (w) { return w.id === id; })[0]; }
+    function build() {
+      var list = A.colors[color].worn || [];
+      row.innerHTML = (list.length ? [{ id: 'design', thumb: photoUrl(color, 'front') }].concat(list) : []).map(function (w) {
+        return '<button type="button" class="garment-view" data-garment-view="' + w.id + '" aria-pressed="' + (w.id === current) + '" aria-label="' +
+          (w.id === 'design' ? 'Your design on the ' + A.noun : 'Straight Down’s photo of the ' + A.noun + ', ' + WORN[w.id]) + '"><img src="' + w.thumb + '" alt="">' +
+          (w.id === 'design' ? '<span class="view-tag">Yours</span>' : '') + '</button>';
+      }).join('');
+      $$('[data-garment-view]').forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.garmentView); }); });
+      row.hidden = !list.length; row.parentNode.classList.toggle('has-shots', !!list.length);
+    }
+    function show(id) {
+      if (id !== 'design' && !worn(id)) id = 'design';
+      current = id;
+      $$('[data-garment-view]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.garmentView === id)); });
+      stage.classList.toggle('is-real', id !== 'design');
+      if (id === 'design') return;
+      real.src = worn(id).src;
+      real.alt = 'Straight Down’s photo of the ' + A.colors[color].name + ' ' + A.noun + ', ' + WORN[id] + ', before your logo';
+    }
+    shots = { show: show, color: function (c) { if (c === color) return; color = c; build(); show(current); } };
+  }
+
   window.HonorsProduct = {
     product: A.product, name: A.name, noun: A.noun, page: A.page,
-    keep: ['spots', 'spot', 'sizes', 'logoSize', 'brand'],
+    keep: ['spots', 'spot', 'sizes', 'logoSize', 'brand', 'garment'],
     colors: A.colors,
-    tiers: A.tiers,
+    line: { product: A.product },   // priced by quote: the page shows no price (D-154)
     min: A.min,
     minPx: 400,   // about 100 pixels per inch across the 4-inch chest
-    nextLabel: { 1: 'Next: polo', 2: 'Next: sizes' },
+    nextLabel: { 1: 'Next: ' + A.noun, 2: 'Next: sizes' },
     unit: {
-      count: function (n) { return n + (n === 1 ? ' polo' : ' polos'); },
+      count: function (n) { return n + ' ' + (n === 1 ? A.noun : A.plural); },
       each: function (price) { return '$' + price + ' each'; },
-      best: 'You’re getting the best price per polo.'
+      best: 'You’re getting the best price per ' + A.noun + '.'
     },
     state: {
-      code: A.code, brand: brand, tab: A.start.tab, color: A.start.color, font: A.start.font, logoSize: A.start.logoSize,
+      code: A.code, brand: brand, garment: garment, tab: A.start.tab, color: A.start.color, font: A.start.font, logoSize: A.start.logoSize,
       line1: A.start.line1, line2: A.start.line2, mono: A.start.mono,
       sizes: Object.assign({}, A.start.sizes), qty: total(A.start.sizes), spot: 'chest'
     },
@@ -535,6 +615,7 @@
       syncSizes(state);
       syncControls(state);
       markReview();
+      if (shots) shots.color(state.color);
       layers = {};
       var small = false;
       A.spots.forEach(function (sp) {
@@ -561,13 +642,19 @@
         var memo = stitchMemo[k], sp = spotById(k);
         if (spots[k].on && sp && embroidered(sp) && memo) spots[k].stitch = EMB.file(memo.result, state.code);
       });
-      Object.assign(d, { product: A.product, brand: brand, sizes: Object.assign({}, state.sizes), spots: spots, spot: state.spot, logoSize: state.logoSize,
+      Object.assign(d, { product: A.product, brand: brand, garment: garment, name: TITLE, sizes: Object.assign({}, state.sizes), spots: spots, spot: state.spot, logoSize: state.logoSize,
         summary: describe(state), preview: shot, noPreview: !shot });
     },
     init: function (a) {
       api = a;
       a.state.spots = startSpots(a.state);
       buildSpots();
+      setUpShots();
+      // A change to the artwork brings the design back from a photo, so the buyer sees it (the photos are the plain garment).
+      var art = byId('block-1');
+      if (art) ['click', 'input'].forEach(function (type) {
+        art.addEventListener(type, function (e) { if (shots && e.target.closest('button, input, select, textarea')) shots.show('design'); });
+      });
       $$('[data-app-brand]').forEach(function (e) { e.textContent = BRAND.name; });
       $$('[data-app-name]').forEach(function (e) { e.textContent = TITLE; });
       // The embroidery designer (UI-36) for the embroidered spot being edited: a part's thread changes that spot; a fix
@@ -579,20 +666,25 @@
         onFix: function (fix) { if (fix.line2 === '') byId('line2').value = ''; a.set(fix); }
       });
       // Request a quote (A-5, C-14): the designer's last button, which here never adds to the cart. The design is saved
-      // with its code (A-5) and the request goes to Chuck; the quote form itself comes with task 29 (UI-18).
+      // with its code (A-5) and handed to the quote page (UI-18) in sessionStorage; a picture too big to keep is dropped.
       window.addEventListener('honors:add-to-cart', function (e) {
         e.preventDefault(); e.stopPropagation();
+        var d = e.detail, item = { design: d.design, qty: d.qty };
+        var keep = function (x) { try { sessionStorage.setItem('honors-quote-design', JSON.stringify(x)); return true; } catch (err) { return false; } };
+        if (keep(item) || keep({ design: Object.assign({}, d.design, { preview: null, noPreview: true }), qty: d.qty })) { location.href = 'quote.html?from=design'; return; }
         var t = byId('toast');
-        if (t) { t.textContent = 'Design ' + a.state.code + ' saved. The quote request form opens here (next step, task 29).'; t.hidden = false; clearTimeout(quoteTimer); quoteTimer = setTimeout(function () { t.hidden = true; }, 4500); }
+        if (t) { t.textContent = 'Design ' + a.state.code + ' saved. This browser blocked the quote page; ask us from the Contact page.'; t.hidden = false; clearTimeout(quoteTimer); quoteTimer = setTimeout(function () { t.hidden = true; }, 4500); }
       }, true);
-      // A recent design of another brand opens on its own brand's page rather than in this one.
+      // A recent design of another garment or brand opens on its own page rather than in this one.
       document.addEventListener('click', function (e) {
         var link = e.target.closest && e.target.closest('[data-recent-code]'), code = link && link.dataset.recentCode, r = null;
         if (!code) return;
         try { r = (JSON.parse(localStorage.getItem('honors-recent-designs') || '[]') || []).filter(function (x) { return x.code === code; })[0]; } catch (err) { r = null; }
-        if (r && r.product === A.product && BRANDS[r.brand] && r.brand !== brand) {
+        if (!r || r.product !== A.product) return;
+        var rg = r.garment && SD.hasOwnProperty(r.garment) ? r.garment : null;
+        if (rg !== garment || (!rg && open(r.brand) && r.brand !== brand)) {
           e.preventDefault(); e.stopPropagation();
-          location.href = A.page + '?brand=' + r.brand + '&design=' + encodeURIComponent(code);
+          location.href = A.page + (rg ? '?garment=' + rg : '?brand=' + (open(r.brand) ? r.brand : 'straight-down')) + '&design=' + encodeURIComponent(code);
         }
       }, true);
       // Only the allowed styles are offered.

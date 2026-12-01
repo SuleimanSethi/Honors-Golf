@@ -1,29 +1,34 @@
-// Event packs (UI-16, PK-1, D-125): three sample mixes for Chuck to react to (owner, session 15: "Yes, these three").
-// A pack's price per player is the sum of its products' example prices (OQ-3) at the price break the field reaches: one
-// of each product per player, so 72 players means 72 hats, 72 dozen balls and so on. The ladders are the same examples
-// as each product page and cart.js. Each pack asks about itself on the Contact page; how a pack is ordered is settled
-// once Chuck has seen them (PK-1).
+// Event packs (UI-16; task 27.2; PK-1, D-202, D-246, D-262, D-263): eight packs by price per player, small to big, and a
+// build-your-own pack. A pack's price per player is its own (D-262: $50 to $250, whatever its products add up to; from
+// shared/pack-flow.js), one of each per player, golf balls by the dozen; build your own is priced by the products it
+// picks (cart.js). The field's total then gets the whole-order discount once it reaches a level (D-179, D-202: packs get
+// no discount of their own), as the cart would. Start building opens the walk-through (pack.html) for that pack and the
+// players entered here.
 (function () {
   'use strict';
-  var TIERS = {
-    balls: [[6, 54], [12, 49], [24, 44]], hat: [[24, 22], [48, 20], [144, 18]], towel: [[24, 14], [72, 12], [144, 11]],
-    tumbler: [[24, 19], [72, 17], [144, 15]], caddy: [[24, 32], [72, 29], [144, 27]]
-  };
-  var PACKS = { essentials: ['balls', 'towel'], clubhouse: ['hat', 'balls', 'towel'], 'full-bag': ['hat', 'balls', 'tumbler', 'towel', 'caddy'] };
+  var C = window.HonorsCart, K = window.HonorsPack;
   var MIN = 24;
-  function price(item, n) { var p = TIERS[item][0][1]; TIERS[item].forEach(function (t) { if (n >= t[0]) p = t[1]; }); return p; }
-  function money(n) { return '$' + n.toLocaleString('en-US'); }
+  function money(n) { return '$' + n.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: n % 1 ? 2 : 0 }); }
+  // Build your own starts from its cheapest product (the tumbler or the water bottle).
+  var OWN_FROM = Math.min.apply(null, Object.keys(K.OPTIONS).map(function (id) { return C.unitPrice(K.OPTIONS[id].line); }));
   var input = document.getElementById('players'), hint = document.getElementById('players-hint');
   function render() {
     var n = Math.max(0, Math.min(9999, parseInt(input.value.replace(/\D/g, ''), 10) || 0)), short = n < MIN, at = Math.max(n, MIN);
     hint.textContent = short ? 'The minimum is ' + MIN + ' players. Prices below are for ' + MIN + '.' : 'Minimum ' + MIN + ' players.';
     hint.classList.toggle('players-short', short);
-    Object.keys(PACKS).forEach(function (id) {
-      var card = document.querySelector('[data-pack="' + id + '"]'); if (!card) return;
-      var each = PACKS[id].reduce(function (s, item) { return s + price(item, at); }, 0);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-pack]'), function (card) {
+      var id = card.dataset.pack;
+      card.querySelector('[data-pack-cta]').href = 'pack.html?pack=' + id + '&players=' + at;
+      if (id === 'own') {
+        card.querySelector('[data-pack-each]').textContent = 'From ' + money(OWN_FROM);
+        card.querySelector('[data-pack-total]').textContent = at + ' players: priced by the products you pick';
+        return;
+      }
+      var each = K.defaultEach(id), all = each * at, level = C.discountFor(all);
       card.querySelector('[data-pack-each]').textContent = money(each);
-      card.querySelector('[data-pack-total]').textContent = at + ' players: ' + money(each * at) + ' in all';
-      card.querySelector('[data-pack-cta]').href = 'contact.html?pack=' + id + '&players=' + at;
+      card.querySelector('[data-pack-total]').textContent = at + ' players: ' + (level
+        ? money(all - Math.round(all * level.pct) / 100) + ' in all, after the ' + level.pct + '% order discount'
+        : money(all) + ' in all');
     });
   }
   input.addEventListener('input', function () { if (input.value !== '' && String(parseInt(input.value.replace(/\D/g, ''), 10) || '') !== input.value) input.value = input.value.replace(/\D/g, ''); render(); });

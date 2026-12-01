@@ -74,22 +74,24 @@
   ];
 
   // ---- Sample orders. Every line is priced at the break for its design's total quantity (C-3). `since`: when the order
-  //      entered its stage (Received: when it was paid; Shipped: the Shopify fulfillment); `heldFrom`: the stage before On hold ----
+  //      entered its stage (Received: when it was paid; Shipped: the Shopify fulfillment); `heldFrom`: the stage before On hold;
+  //      `needBy`: the date the buyer picked in the cart (C-17), at least the 5-week lead time after payment (D-199). 1036,
+  //      1042 and 1047 match the buyer account's orders; the others are sample dates ----
   var ORDERS = [
-    { no: 1036, buyer: 'alex', placed: '2026-09-05 10:22', stage: 'shipped', since: '2026-09-15 14:02', lines: [{ design: 'HGS-10377', qty: 12 }] },
-    { no: 1037, buyer: 'megan', placed: '2026-09-07 09:48', stage: 'shipped', since: '2026-09-17 11:30', lines: [{ design: 'HGS-10381', qty: 24 }] },
-    { no: 1038, buyer: 'riley', placed: '2026-09-09 15:03', stage: 'shipped', since: '2026-09-19 16:45', lines: [{ design: 'HGS-10386', qty: 12 }] },
-    { no: 1039, buyer: 'dana', placed: '2026-09-11 13:37', stage: 'hold', since: '2026-09-23 09:15', heldFrom: 'vendor', lines: [{ design: 'HGS-10392', qty: 36 }] },
-    { no: 1040, buyer: 'sam', placed: '2026-09-14 08:55', stage: 'production', since: '2026-09-24 10:10', lines: [{ design: 'HGS-10401', qty: 6 }] },
-    { no: 1041, buyer: 'megan', placed: '2026-09-16 17:20', stage: 'production', since: '2026-09-25 13:40', lines: [{ design: 'HGS-10417', qty: 144 }] },
-    { no: 1042, buyer: 'alex', placed: '2026-09-18 11:06', stage: 'production', since: '2026-09-26 09:30', lines: [{ design: 'HGS-10423', qty: 48 }] },
-    { no: 1043, buyer: 'riley', placed: '2026-09-22 14:51', stage: 'vendor', since: '2026-09-25 08:45', lines: [{ design: 'HGS-10424', qty: 12 }] },
-    { no: 1044, buyer: 'sam', placed: '2026-09-24 16:18', stage: 'received', since: '2026-09-24 16:18', lines: [{ design: 'HGS-10426', qty: 48 }] },
-    { no: 1045, buyer: 'dana', placed: '2026-09-25 10:12', stage: 'vendor', since: '2026-09-26 15:20', lines: [{ design: 'HGS-10428', qty: 6 }] },
-    { no: 1046, buyer: 'riley', placed: '2026-09-27 11:03', stage: 'received', since: '2026-09-27 11:03', lines: [{ design: 'HGS-10433', qty: 72 }, { design: 'HGS-10434', qty: 12 }] },
-    { no: 1047, buyer: 'alex', placed: '2026-09-27 15:40', stage: 'received', since: '2026-09-27 15:40', lines: [{ design: 'HGS-10431', qty: 24 }] },
-    { no: 1048, buyer: 'dana', placed: '2026-09-28 16:52', stage: 'received', since: '2026-09-28 16:52', lines: [{ design: 'HGS-10437', qty: 6 }] },
-    { no: 1049, buyer: 'megan', placed: '2026-09-29 09:14', stage: 'received', since: '2026-09-29 09:14', lines: [{ design: 'HGS-10442', qty: 24 }] }
+    { no: 1036, buyer: 'alex', placed: '2026-09-05 10:22', needBy: '2026-10-16', stage: 'shipped', since: '2026-09-15 14:02', lines: [{ design: 'HGS-10377', qty: 12 }] },
+    { no: 1037, buyer: 'megan', placed: '2026-09-07 09:48', needBy: '2026-10-17', stage: 'shipped', since: '2026-09-17 11:30', lines: [{ design: 'HGS-10381', qty: 24 }] },
+    { no: 1038, buyer: 'riley', placed: '2026-09-09 15:03', needBy: '2026-10-23', stage: 'shipped', since: '2026-09-19 16:45', lines: [{ design: 'HGS-10386', qty: 12 }] },
+    { no: 1039, buyer: 'dana', placed: '2026-09-11 13:37', needBy: '2026-10-22', stage: 'hold', since: '2026-09-23 09:15', heldFrom: 'vendor', lines: [{ design: 'HGS-10392', qty: 36 }] },
+    { no: 1040, buyer: 'sam', placed: '2026-09-14 08:55', needBy: '2026-10-24', stage: 'production', since: '2026-09-24 10:10', lines: [{ design: 'HGS-10401', qty: 6 }] },
+    { no: 1041, buyer: 'megan', placed: '2026-09-16 17:20', needBy: '2026-11-02', stage: 'production', since: '2026-09-25 13:40', lines: [{ design: 'HGS-10417', qty: 144 }] },
+    { no: 1042, buyer: 'alex', placed: '2026-09-18 11:06', needBy: '2026-10-30', stage: 'production', since: '2026-09-26 09:30', lines: [{ design: 'HGS-10423', qty: 48 }] },
+    { no: 1043, buyer: 'riley', placed: '2026-09-22 14:51', needBy: '2026-11-05', stage: 'vendor', since: '2026-09-25 08:45', lines: [{ design: 'HGS-10424', qty: 12 }] },
+    { no: 1044, buyer: 'sam', placed: '2026-09-24 16:18', needBy: '2026-11-07', stage: 'received', since: '2026-09-24 16:18', lines: [{ design: 'HGS-10426', qty: 48 }] },
+    { no: 1045, buyer: 'dana', placed: '2026-09-25 10:12', needBy: '2026-11-13', stage: 'vendor', since: '2026-09-26 15:20', lines: [{ design: 'HGS-10428', qty: 6 }] },
+    { no: 1046, buyer: 'riley', placed: '2026-09-27 11:03', needBy: '2026-11-14', stage: 'received', since: '2026-09-27 11:03', lines: [{ design: 'HGS-10433', qty: 72 }, { design: 'HGS-10434', qty: 12 }] },
+    { no: 1047, buyer: 'alex', placed: '2026-09-27 15:40', needBy: '2026-11-06', stage: 'received', since: '2026-09-27 15:40', lines: [{ design: 'HGS-10431', qty: 24 }] },
+    { no: 1048, buyer: 'dana', placed: '2026-09-28 16:52', needBy: '2026-11-09', stage: 'received', since: '2026-09-28 16:52', lines: [{ design: 'HGS-10437', qty: 6 }] },
+    { no: 1049, buyer: 'megan', placed: '2026-09-29 09:14', needBy: '2026-11-20', stage: 'received', since: '2026-09-29 09:14', lines: [{ design: 'HGS-10442', qty: 24 }] }
   ];
 
   function designTotal(order, code) { return order.lines.reduce(function (s, l) { return s + (l.design === code ? l.qty : 0); }, 0); }
@@ -113,6 +115,11 @@
   function day(s) { var t = typeof s === 'string' ? at(s) : s; return MONTHS[t.getMonth()] + ' ' + t.getDate(); }
   // Shopify's style: "Today at 9:14 am", "Yesterday at 4:52 pm", "Sep 27 at 11:03 am".
   function when(s) { var t = typeof s === 'string' ? at(s) : s, n = dayDiff(t); return (n === 0 ? 'Today' : n === 1 ? 'Yesterday' : day(t)) + ' at ' + time(t); }
+  // The buyer's need-by date (C-17) with its weekday, as the buyer's account writes it: "Fri, Nov 6" ("Fri, Nov 6, 2026" withYear).
+  function needBy(o, withYear) {
+    var opt = { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }; if (withYear) opt.year = 'numeric';
+    return new Date(o.needBy + 'T00:00:00Z').toLocaleDateString('en-US', opt);
+  }
   // How long ago, in the unit a person would use: "2 hours", "3 days".
   function age(s) {
     var mins = Math.round((NOW - at(s)) / 6e4);
@@ -317,7 +324,8 @@
   var APP_PAGES = [
     { id: 'board', label: 'Production board', href: 'board.html' },
     { id: 'buyers', label: 'Buyers', href: 'buyers.html' },
-    { id: 'scorecard', label: 'Scorecard', href: 'scorecard.html' }
+    { id: 'scorecard', label: 'Scorecard', href: 'scorecard.html' },
+    { id: 'prices', label: 'Prices', href: 'prices.html' }
   ];
   function frame(pageId) {
     var page = document.getElementById('page');
@@ -376,7 +384,7 @@
 
   var api = {
     PRODUCTS: PRODUCTS, BUYERS: BUYERS, LOGOS: LOGOS, DESIGNS: DESIGNS, ORDERS: ORDERS, STAGES: STAGES, NOW: NOW, at: at, tierFor: tierFor, count: count, money: money, when: when, age: age,
-    day: day, esc: esc, styleName: styleName, productName: productName, thumb: thumb, icon: icon, badge: badge, frame: frame,
+    day: day, needBy: needBy, esc: esc, styleName: styleName, productName: productName, thumb: thumb, icon: icon, badge: badge, frame: frame,
     ROUTE: ROUTE, NOTES: NOTES, stageTrail: stageTrail, specs: specs, picture: picture, artworkFile: artworkFile,
     RENDERS: RENDERS, PATCH_SIZES: PATCH_SIZES, COLOR_LIMITS: COLOR_LIMITS, LOGO_COLORS: LOGO_COLORS, FONT_FILES: FONT_FILES,
     FONT_NAMES: FONT_NAMES, INK_NAMES: INK_NAMES, INKS: INKS, patchArt: patchArt, ballPrint: ballPrint

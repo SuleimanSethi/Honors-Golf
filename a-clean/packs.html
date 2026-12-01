@@ -27,20 +27,22 @@
       <ul class="hdr-rows">
        <li><a class="hdr-row" href="hat.html" data-preview="hat"><span class="hdr-name">Hats</span><span class="hdr-note">Four styles, with your patch or embroidery</span></a></li>
        <li><a class="hdr-row" href="./" data-preview="ball"><span class="hdr-name">Golf balls</span><span class="hdr-note">Titleist or Callaway, by the dozen</span></a></li>
-       <li><a class="hdr-row" href="accessory.html" data-preview="tumbler"><span class="hdr-name">Tumblers</span><span class="hdr-note">Brawn &amp; Fox, Stanley or Corkcicle, laser-engraved</span></a></li>
-       <li><a class="hdr-row" href="apparel.html" data-preview="polo"><span class="hdr-name">Apparel</span><span class="hdr-note">Brand polos with your logo, priced by quote</span></a></li>
+       <li><a class="hdr-row" href="accessory.html" data-preview="tumbler"><span class="hdr-name">Drinkware</span><span class="hdr-note">Brawn &amp; Fox, printed in full color</span></a></li>
+       <li><a class="hdr-row" href="shop.html?c=apparel" data-nav="apparel" data-preview="polo"><span class="hdr-name">Apparel</span><span class="hdr-note">Straight Down polos, vests and quarter-zips, priced by quote</span></a></li>
        <li><a class="hdr-row" href="shop.html?c=towels" data-nav="towels" data-preview="towel"><span class="hdr-name">Towels</span><span class="hdr-note">Golf towels with your logo</span></a></li>
        <li><a class="hdr-row" href="shop.html?c=caddy-kit" data-nav="caddy-kit" data-preview="caddy-kit"><span class="hdr-name">Caddy Kit</span><span class="hdr-note">Bag essentials with your logo</span></a></li>
+       <li><a class="hdr-row" href="shop.html?c=gear" data-nav="gear" data-preview="gear"><span class="hdr-name">Gear</span><span class="hdr-note">Pinned speakers and rangefinders, Grooveit club brushes</span></a></li>
        <li><a class="hdr-row" href="packs.html" aria-current="page" data-packs-link data-preview="packs"><span class="hdr-name">Event packs</span><span class="hdr-note">A ready-made mix for every player in the field</span></a></li>
       </ul>
       <p class="hdr-foot"><a href="shop.html" data-nav="all">Shop all products</a><a href="home.html#custom">How custom orders work</a></p>
       <a class="hdr-stage" href="hat.html" data-preview-stage aria-hidden="true" tabindex="-1">
        <img data-preview-img="hat" src="img/hat-origin-001.webp" alt="" style="--z:1">
        <img data-preview-img="ball" src="../shared/ball-titleist.webp" alt="" style="--z:1">
-       <img data-preview-img="tumbler" src="img/tumbler-brawn-and-fox-white-tile.webp" alt="" style="--z:1">
-       <img data-preview-img="polo" src="img/polo-white-yourlogo.webp" alt="" style="--z:1">
+       <img data-preview-img="tumbler" src="img/tumbler-brawn-and-fox-20oz-steel-tile.webp" alt="" style="--z:1">
+       <img data-preview-img="polo" src="img/sd-sullivan-polo-herb-tile.webp" alt="" style="--z:1">
        <img data-preview-img="towel" src="img/towel-bf-white-tile.webp" alt="" style="--z:1">
        <img data-preview-img="caddy-kit" src="img/caddy-bf-white-tile.webp" alt="" style="--z:1">
+       <img data-preview-img="gear" src="img/gear-dart-2-black.webp" alt="" style="--z:1">
        <img data-preview-img="packs" src="img/event-pack-items.webp" alt="" style="--z:1">
       </a>
      </div>
@@ -57,15 +59,17 @@
 </header>
 
 <main id="main">
-  <!-- Event packs (UI-16, PK-1, D-125): sample mixes for Chuck to react to; contents and prices are examples (OQ-18).
-       How a pack is designed and ordered is settled once Chuck has seen them, so each pack asks rather than checks out. -->
+  <!-- Event packs (UI-16; task 27.2; PK-1, D-202, D-246, D-262, D-263): eight packs by price per player, small to big,
+       and build-your-own. What each holds is ours, an example for Chuck (OQ-18); the buyer picks only between products at
+       the same price. A pack costs its price per player (D-262), whatever its products add up to; build-your-own adds up
+       its products (cart.js). Start building opens the one-page walk-through (pack.html). -->
   <section class="wrap packs-intro" aria-labelledby="packs-title">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="home.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Event packs</span></nav>
     <div class="packs-head">
       <div>
         <h1 id="packs-title">Event packs</h1>
-        <p class="lede">Choose a package, send your logo, and we&rsquo;ll deliver premium goods for every player in the field.</p>
-        <span class="review-note">Sample packs for Chuck: contents and prices are examples</span>
+        <p class="lede">Eight packs, from $50 to $250 per player. Choose one, add your logo, and design each product for every player in the field.</p>
+        <span class="review-note">Sample packs for Chuck: what goes in each pack is an example</span>
       </div>
       <div class="players">
         <label class="label" for="players">Players in your field</label>
@@ -79,44 +83,116 @@
     </div>
   </section>
   <section class="wrap packs-grid" aria-label="Packs">
-    <article class="pack" data-pack="essentials" aria-labelledby="pack-essentials">
-      <div class="pack-stage" aria-hidden="true"><img class="pack-item is-balls" src="img/pack-ball.webp" alt=""><img class="pack-item is-towel" src="img/pack-towel.webp" alt=""></div>
+    <article class="pack" data-pack="first-tee" aria-labelledby="pack-first-tee">
+      <div class="pack-stage" aria-hidden="true"><img class="pack-item is-balls" src="img/pack-ball.webp" alt=""><img class="pack-item is-tumbler" src="img/pack-tumbler.webp" alt=""></div>
       <div class="pack-body">
-        <h2 id="pack-essentials">The Essentials</h2>
-        <p class="pack-sub">Golf balls and a towel for every player.</p>
+        <h2 id="pack-first-tee">The First Tee</h2>
+        <p class="pack-sub">Golf balls and a tumbler for every player.</p>
         <p class="pack-per">Per player</p>
-        <ul class="pack-items"><li><img src="img/pack-ball.webp" alt=""><span class="pack-item-name">1 dozen golf balls</span><span class="pack-item-note">Titleist or Callaway</span></li><li><img src="img/pack-towel.webp" alt=""><span class="pack-item-name">1 golf towel</span><span class="pack-item-note">Brawn &amp; Fox</span></li></ul>
+        <ul class="pack-items"><li><img src="img/pack-ball.webp" alt=""><span class="pack-item-name">1 dozen golf balls</span><span class="pack-item-note">Titleist TruFeel</span></li><li><img src="img/pack-tumbler.webp" alt=""><span class="pack-item-name">1 tumbler</span><span class="pack-item-note">Brawn &amp; Fox, 20 oz</span></li></ul>
         <div class="pack-price"><span class="pack-each" data-pack-each>$0</span><span class="pack-unit">per player</span></div>
         <p class="pack-total" data-pack-total></p>
-        <a class="btn btn-primary pack-cta" href="contact.html" data-pack-cta>Ask about this pack</a>
+        <a class="btn btn-primary pack-cta" href="pack.html?pack=first-tee" data-pack-cta>Start building</a>
+      </div>
+    </article>
+    <article class="pack" data-pack="turn" aria-labelledby="pack-turn">
+      <div class="pack-stage" aria-hidden="true"><img class="pack-item is-hat" src="img/pack-hat.webp" alt=""><img class="pack-item is-balls" src="img/pack-ball.webp" alt=""><img class="pack-item is-towel" src="img/pack-towel.webp" alt=""></div>
+      <div class="pack-body">
+        <h2 id="pack-turn">The Turn</h2>
+        <p class="pack-sub">A hat, golf balls and a towel for every player.</p>
+        <p class="pack-per">Per player</p>
+        <ul class="pack-items"><li><img src="img/pack-hat.webp" alt=""><span class="pack-item-name">1 hat</span><span class="pack-item-note">The Origin, The Local or The Axis</span></li><li><img src="img/pack-ball.webp" alt=""><span class="pack-item-name">1 dozen golf balls</span><span class="pack-item-note">Titleist TruFeel</span></li><li><img src="img/pack-towel.webp" alt=""><span class="pack-item-name">1 golf towel</span><span class="pack-item-note">The MagnaTowel or the caddy towel</span></li></ul>
+        <div class="pack-price"><span class="pack-each" data-pack-each>$0</span><span class="pack-unit">per player</span></div>
+        <p class="pack-total" data-pack-total></p>
+        <a class="btn btn-primary pack-cta" href="pack.html?pack=turn" data-pack-cta>Start building</a>
+      </div>
+    </article>
+    <article class="pack" data-pack="looper" aria-labelledby="pack-looper">
+      <div class="pack-stage" aria-hidden="true"><img class="pack-item is-hat" src="img/pack-hat.webp" alt=""><img class="pack-item is-balls" src="img/pack-ball.webp" alt=""><img class="pack-item is-towel" src="img/pack-towel.webp" alt=""><img class="pack-item is-caddy" src="img/pack-caddy.webp" alt=""></div>
+      <div class="pack-body">
+        <h2 id="pack-looper">The Looper</h2>
+        <p class="pack-sub">The Turn, with a caddy kit.</p>
+        <p class="pack-per">Per player</p>
+        <ul class="pack-items"><li><img src="img/pack-hat.webp" alt=""><span class="pack-item-name">1 hat</span><span class="pack-item-note">The Origin, The Local or The Axis</span></li><li><img src="img/pack-ball.webp" alt=""><span class="pack-item-name">1 dozen golf balls</span><span class="pack-item-note">Titleist TruFeel</span></li><li><img src="img/pack-towel.webp" alt=""><span class="pack-item-name">1 golf towel</span><span class="pack-item-note">The MagnaTowel or the caddy towel</span></li><li><img src="img/pack-caddy.webp" alt=""><span class="pack-item-name">1 caddy kit</span><span class="pack-item-note">Brawn &amp; Fox hard zip case</span></li></ul>
+        <div class="pack-price"><span class="pack-each" data-pack-each>$0</span><span class="pack-unit">per player</span></div>
+        <p class="pack-total" data-pack-total></p>
+        <a class="btn btn-primary pack-cta" href="pack.html?pack=looper" data-pack-cta>Start building</a>
+      </div>
+    </article>
+    <article class="pack" data-pack="member" aria-labelledby="pack-member">
+      <div class="pack-stage" aria-hidden="true"><img class="pack-item is-hat" src="img/pack-hat.webp" alt=""><img class="pack-item is-balls" src="img/pack-ball.webp" alt=""><img class="pack-item is-towel" src="img/pack-towel.webp" alt=""><img class="pack-item is-tumbler" src="img/pack-tumbler.webp" alt=""></div>
+      <div class="pack-body">
+        <h2 id="pack-member">The Member</h2>
+        <p class="pack-sub">A hat, golf balls, a towel and a big tumbler for every player.</p>
+        <p class="pack-per">Per player</p>
+        <ul class="pack-items"><li><img src="img/pack-hat.webp" alt=""><span class="pack-item-name">1 hat</span><span class="pack-item-note">The Origin, The Local or The Axis</span></li><li><img src="img/pack-ball.webp" alt=""><span class="pack-item-name">1 dozen golf balls</span><span class="pack-item-note">Titleist Pro V1 or Callaway Chrome Soft</span></li><li><img src="img/pack-towel.webp" alt=""><span class="pack-item-name">1 golf towel</span><span class="pack-item-note">The MagnaTowel or the caddy towel</span></li><li><img src="img/pack-tumbler.webp" alt=""><span class="pack-item-name">1 tumbler</span><span class="pack-item-note">Brawn &amp; Fox, 30 oz</span></li></ul>
+        <div class="pack-price"><span class="pack-each" data-pack-each>$0</span><span class="pack-unit">per player</span></div>
+        <p class="pack-total" data-pack-total></p>
+        <a class="btn btn-primary pack-cta" href="pack.html?pack=member" data-pack-cta>Start building</a>
+      </div>
+    </article>
+    <article class="pack" data-pack="honor" aria-labelledby="pack-honor">
+      <div class="pack-stage" aria-hidden="true"><img class="pack-item is-hat" src="img/pack-hat.webp" alt=""><img class="pack-item is-balls" src="img/pack-ball.webp" alt=""><img class="pack-item is-towel" src="img/pack-towel.webp" alt=""><img class="pack-item is-tumbler" src="img/pack-tumbler.webp" alt=""><img class="pack-item is-brush" src="img/gear-minig-black-thumb.webp" alt=""></div>
+      <div class="pack-body">
+        <h2 id="pack-honor">The Honor</h2>
+        <p class="pack-sub">The Member, with a club brush.</p>
+        <p class="pack-per">Per player</p>
+        <ul class="pack-items"><li><img src="img/pack-hat.webp" alt=""><span class="pack-item-name">1 hat</span><span class="pack-item-note">The Origin, The Local or The Axis</span></li><li><img src="img/pack-ball.webp" alt=""><span class="pack-item-name">1 dozen golf balls</span><span class="pack-item-note">Titleist Pro V1 or Callaway Chrome Soft</span></li><li><img src="img/pack-towel.webp" alt=""><span class="pack-item-name">1 golf towel</span><span class="pack-item-note">The MagnaTowel or the caddy towel</span></li><li><img src="img/pack-tumbler.webp" alt=""><span class="pack-item-name">1 tumbler</span><span class="pack-item-note">Brawn &amp; Fox, 30 oz</span></li><li><img src="img/gear-minig-black-thumb.webp" alt=""><span class="pack-item-name">1 club brush</span><span class="pack-item-note">Grooveit miniG, plastic</span></li></ul>
+        <div class="pack-price"><span class="pack-each" data-pack-each>$0</span><span class="pack-unit">per player</span></div>
+        <p class="pack-total" data-pack-total></p>
+        <a class="btn btn-primary pack-cta" href="pack.html?pack=honor" data-pack-cta>Start building</a>
+      </div>
+    </article>
+    <article class="pack" data-pack="founder" aria-labelledby="pack-founder">
+      <div class="pack-stage" aria-hidden="true"><img class="pack-item is-hat" src="img/pack-hat.webp" alt=""><img class="pack-item is-balls" src="img/pack-ball.webp" alt=""><img class="pack-item is-dart" src="img/gear-dart-2-black-thumb.webp" alt=""><img class="pack-item is-caddy" src="img/pack-caddy.webp" alt=""></div>
+      <div class="pack-body">
+        <h2 id="pack-founder">The Founder</h2>
+        <p class="pack-sub">A hat, golf balls, a speaker and a caddy kit for every player.</p>
+        <p class="pack-per">Per player</p>
+        <ul class="pack-items"><li><img src="img/pack-hat.webp" alt=""><span class="pack-item-name">1 hat</span><span class="pack-item-note">The Origin, The Local or The Axis</span></li><li><img src="img/pack-ball.webp" alt=""><span class="pack-item-name">1 dozen golf balls</span><span class="pack-item-note">Titleist Pro V1 or Callaway Chrome Soft</span></li><li><img src="img/gear-dart-2-black-thumb.webp" alt=""><span class="pack-item-name">1 speaker</span><span class="pack-item-note">Pinned Dart 2.0</span></li><li><img src="img/pack-caddy.webp" alt=""><span class="pack-item-name">1 caddy kit</span><span class="pack-item-note">Brawn &amp; Fox hard zip case</span></li></ul>
+        <div class="pack-price"><span class="pack-each" data-pack-each>$0</span><span class="pack-unit">per player</span></div>
+        <p class="pack-total" data-pack-total></p>
+        <a class="btn btn-primary pack-cta" href="pack.html?pack=founder" data-pack-cta>Start building</a>
       </div>
     </article>
     <article class="pack" data-pack="clubhouse" aria-labelledby="pack-clubhouse">
-      <div class="pack-stage" aria-hidden="true"><img class="pack-item is-hat" src="img/pack-hat.webp" alt=""><img class="pack-item is-balls" src="img/pack-ball.webp" alt=""><img class="pack-item is-towel" src="img/pack-towel.webp" alt=""></div>
+      <div class="pack-stage" aria-hidden="true"><img class="pack-item is-hat" src="img/pack-hat.webp" alt=""><img class="pack-item is-balls" src="img/pack-ball.webp" alt=""><img class="pack-item is-stick" src="img/gear-sound-stick-black-front-thumb.webp" alt=""><img class="pack-item is-caddy" src="img/pack-caddy.webp" alt=""></div>
       <div class="pack-body">
         <h2 id="pack-clubhouse">The Clubhouse</h2>
-        <p class="pack-sub">A hat, golf balls and a towel for every player.</p>
+        <p class="pack-sub">A hat, golf balls, a bigger speaker and a caddy kit.</p>
         <p class="pack-per">Per player</p>
-        <ul class="pack-items"><li><img src="img/pack-hat.webp" alt=""><span class="pack-item-name">1 hat</span><span class="pack-item-note">Any of our four styles</span></li><li><img src="img/pack-ball.webp" alt=""><span class="pack-item-name">1 dozen golf balls</span><span class="pack-item-note">Titleist or Callaway</span></li><li><img src="img/pack-towel.webp" alt=""><span class="pack-item-name">1 golf towel</span><span class="pack-item-note">Brawn &amp; Fox</span></li></ul>
+        <ul class="pack-items"><li><img src="img/pack-hat.webp" alt=""><span class="pack-item-name">1 hat</span><span class="pack-item-note">The Origin, The Local or The Axis</span></li><li><img src="img/pack-ball.webp" alt=""><span class="pack-item-name">1 dozen golf balls</span><span class="pack-item-note">Titleist TruFeel</span></li><li><img src="img/gear-sound-stick-black-front-thumb.webp" alt=""><span class="pack-item-name">1 speaker</span><span class="pack-item-note">Pinned Sound Stick</span></li><li><img src="img/pack-caddy.webp" alt=""><span class="pack-item-name">1 caddy kit</span><span class="pack-item-note">Brawn &amp; Fox hard zip case</span></li></ul>
         <div class="pack-price"><span class="pack-each" data-pack-each>$0</span><span class="pack-unit">per player</span></div>
         <p class="pack-total" data-pack-total></p>
-        <a class="btn btn-primary pack-cta" href="contact.html" data-pack-cta>Ask about this pack</a>
+        <a class="btn btn-primary pack-cta" href="pack.html?pack=clubhouse" data-pack-cta>Start building</a>
       </div>
     </article>
-    <article class="pack" data-pack="full-bag" aria-labelledby="pack-full-bag">
-      <div class="pack-stage" aria-hidden="true"><img class="pack-item is-hat" src="img/pack-hat.webp" alt=""><img class="pack-item is-balls" src="img/pack-ball.webp" alt=""><img class="pack-item is-tumbler" src="img/pack-tumbler.webp" alt=""><img class="pack-item is-towel" src="img/pack-towel.webp" alt=""><img class="pack-item is-caddy" src="img/pack-caddy.webp" alt=""></div>
+    <article class="pack" data-pack="eagle" aria-labelledby="pack-eagle">
+      <div class="pack-stage" aria-hidden="true"><img class="pack-item is-hat" src="img/pack-hat.webp" alt=""><img class="pack-item is-balls" src="img/pack-ball.webp" alt=""><img class="pack-item is-stick" src="img/gear-sound-stick-black-front-thumb.webp" alt=""><img class="pack-item is-caddy" src="img/pack-caddy.webp" alt=""><img class="pack-item is-towel" src="img/pack-towel.webp" alt=""></div>
       <div class="pack-body">
-        <h2 id="pack-full-bag">The Full Bag</h2>
+        <h2 id="pack-eagle">The Eagle</h2>
         <p class="pack-sub">Everything a player carries, with your logo on each piece.</p>
         <p class="pack-per">Per player</p>
-        <ul class="pack-items"><li><img src="img/pack-hat.webp" alt=""><span class="pack-item-name">1 hat</span><span class="pack-item-note">Any of our four styles</span></li><li><img src="img/pack-ball.webp" alt=""><span class="pack-item-name">1 dozen golf balls</span><span class="pack-item-note">Titleist or Callaway</span></li><li><img src="img/pack-tumbler.webp" alt=""><span class="pack-item-name">1 tumbler</span><span class="pack-item-note">Brawn &amp; Fox, Stanley or Corkcicle</span></li><li><img src="img/pack-towel.webp" alt=""><span class="pack-item-name">1 golf towel</span><span class="pack-item-note">Brawn &amp; Fox</span></li><li><img src="img/pack-caddy.webp" alt=""><span class="pack-item-name">1 caddy kit</span><span class="pack-item-note">Brawn &amp; Fox</span></li></ul>
+        <ul class="pack-items"><li><img src="img/pack-hat.webp" alt=""><span class="pack-item-name">1 hat</span><span class="pack-item-note">The Origin, The Local or The Axis</span></li><li><img src="img/pack-ball.webp" alt=""><span class="pack-item-name">1 dozen golf balls</span><span class="pack-item-note">Titleist Pro V1 or Callaway Chrome Soft</span></li><li><img src="img/gear-sound-stick-black-front-thumb.webp" alt=""><span class="pack-item-name">1 speaker</span><span class="pack-item-note">Pinned Sound Stick</span></li><li><img src="img/pack-caddy.webp" alt=""><span class="pack-item-name">1 caddy kit</span><span class="pack-item-note">Brawn &amp; Fox hard zip case</span></li><li><img src="img/pack-towel.webp" alt=""><span class="pack-item-name">1 golf towel</span><span class="pack-item-note">The MagnaTowel or the caddy towel</span></li></ul>
         <div class="pack-price"><span class="pack-each" data-pack-each>$0</span><span class="pack-unit">per player</span></div>
         <p class="pack-total" data-pack-total></p>
-        <a class="btn btn-primary pack-cta" href="contact.html" data-pack-cta>Ask about this pack</a>
+        <a class="btn btn-primary pack-cta" href="pack.html?pack=eagle" data-pack-cta>Start building</a>
+      </div>
+    </article>
+    <article class="pack pack-own" data-pack="own" aria-labelledby="pack-own">
+      <div class="pack-stage pack-picks" aria-hidden="true"><span class="pack-pick"><img class="pack-item is-hat" src="img/pack-hat.webp" alt=""></span><span class="pack-pick"><img class="pack-item is-balls" src="img/pack-ball.webp" alt=""></span><span class="pack-pick"><img class="pack-item is-towel" src="img/pack-towel.webp" alt=""></span><span class="pack-pick"><img class="pack-item is-tumbler" src="img/pack-tumbler.webp" alt=""></span><span class="pack-pick"><img class="pack-item is-caddy" src="img/pack-caddy.webp" alt=""></span><span class="pack-pick"><img class="pack-item is-stick" src="img/gear-sound-stick-black-front-thumb.webp" alt=""></span><span class="pack-pick"><img class="pack-item is-dart" src="img/gear-dart-2-black-thumb.webp" alt=""></span><span class="pack-pick"><img class="pack-item is-prism" src="img/gear-prism-plus-black-thumb.webp" alt=""></span><span class="pack-pick"><img class="pack-item is-groove" src="img/gear-grooveit-brush-black-thumb.webp" alt=""></span><span class="pack-pick"><img class="pack-item is-brush" src="img/gear-minig-black-thumb.webp" alt=""></span></div>
+      <div class="pack-body">
+        <h2 id="pack-own">Build your own pack</h2>
+        <p class="pack-sub">Choose the products yourself, one of each for every player.</p>
+        <p class="pack-per">Pick from</p>
+        <ul class="pack-items"><li><img src="img/pack-hat.webp" alt=""><span class="pack-item-name">Hats</span><span class="pack-item-note">Any of our four styles</span></li><li><img src="img/pack-ball.webp" alt=""><span class="pack-item-name">Golf balls</span><span class="pack-item-note">Titleist or Callaway, by the dozen</span></li><li><img src="img/pack-towel.webp" alt=""><span class="pack-item-name">Towels</span><span class="pack-item-note">The MagnaTowel and the caddy towel</span></li><li><img src="img/pack-tumbler.webp" alt=""><span class="pack-item-name">Tumblers and water bottles</span><span class="pack-item-note">Brawn &amp; Fox</span></li><li><img src="img/pack-caddy.webp" alt=""><span class="pack-item-name">Caddy kits and caddy straps</span><span class="pack-item-note">Brawn &amp; Fox</span></li><li><img src="img/gear-sound-stick-black-front-thumb.webp" alt=""><span class="pack-item-name">Speakers and a rangefinder</span><span class="pack-item-note">Pinned</span></li><li><img src="img/gear-minig-black-thumb.webp" alt=""><span class="pack-item-name">Club brushes</span><span class="pack-item-note">Grooveit</span></li></ul>
+        <div class="pack-price"><span class="pack-each" data-pack-each>$0</span><span class="pack-unit">per player</span></div>
+        <p class="pack-total" data-pack-total></p>
+        <a class="btn btn-primary pack-cta" href="pack.html?pack=own" data-pack-cta>Start building</a>
       </div>
     </article>
   </section>
-  <p class="wrap packs-note">Your logo goes on every item in the pack. Prices per player follow the same price breaks as each product, so they drop as your field grows.</p>
+  <p class="wrap packs-note">Your logo goes on every product in the pack, and you design each one in turn. A pack costs its price per player, whichever of its choices you pick; an extra you add on a product, such as a hat&rsquo;s second logo spot or a tumbler&rsquo;s second side, adds its own small charge. Build your own is priced by the products you pick. Orders from $2,500 get 2.5% off, from $5,000 5% off and from $10,000 7.5% off, and the totals include it.</p>
 </main>
 
 <footer class="footer">
@@ -126,14 +202,15 @@
       <p>Custom golf goods for events and companies.</p>
       <p class="placeholder">[Contact email and phone from Chuck]</p>
     </div>
-    <nav aria-label="Shop"><h2>Shop</h2><a href="shop.html?c=hats">Hats</a><a href="shop.html?c=balls">Golf balls</a><a href="shop.html?c=tumblers">Tumblers</a><a href="shop.html?c=apparel">Apparel</a><a href="shop.html?c=towels">Towels</a><a href="shop.html?c=caddy-kit">Caddy Kit</a><a href="packs.html" data-packs-link>Event packs</a></nav>
-    <nav aria-label="Custom orders"><h2>Custom orders</h2><a href="home.html#custom">How it works</a><a href="home.html#custom">Try your logo</a><a href="./">Price breaks</a><a href="#" data-request-link>Request a product</a></nav>
+    <nav aria-label="Shop"><h2>Shop</h2><a href="shop.html?c=hats">Hats</a><a href="shop.html?c=balls">Golf balls</a><a href="shop.html?c=tumblers">Drinkware</a><a href="shop.html?c=apparel">Apparel</a><a href="shop.html?c=towels">Towels</a><a href="shop.html?c=caddy-kit">Caddy Kit</a><a href="shop.html?c=gear">Gear</a><a href="packs.html" data-packs-link>Event packs</a></nav>
+    <nav aria-label="Custom orders"><h2>Custom orders</h2><a href="home.html#custom">How it works</a><a href="home.html#custom">Try your logo</a><a href="home.html#faq-title">Order discounts</a><a href="request.html" data-request-link>Request a product</a></nav>
     <nav aria-label="Help"><h2>Help</h2><a href="shipping.html">Shipping and Returns</a><a href="contact.html">Contact</a><a href="home.html#faq-title">Common questions</a></nav>
     <nav aria-label="Company"><h2>Company</h2><a href="about.html">About</a><a href="#">Privacy policy</a><a href="#">Terms</a></nav>
   </div>
-  <div class="wrap"><div class="footer-base"><span>&copy; 2026 Honors Golf Supply</span><span>Prices shown are examples.</span></div></div>
+  <div class="wrap"><div class="footer-base"><span>&copy; 2026 Honors Golf Supply</span></div></div>
 </footer>
 <script src="../shared/cart.js"></script>
+<script src="../shared/pack-flow.js"></script>
 <script src="packs.js"></script>
 <script src="header.js"></script>
 </body>

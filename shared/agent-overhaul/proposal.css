@@ -1,0 +1,46 @@
+/* The proposal page (a-clean/proposal.html): look A. A plain sheet on the Stage grey, like a letter from the store:
+   the event as the title, each design with its picture, the numbers set right, the total, then when. */
+.proposal-page { background: #F2F2F5; }
+.prop { max-width: 1000px; margin: 0 auto; padding: 36px 24px 72px; color: #12342A; }
+.prop-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 20px; }
+.prop-lede { margin: 0; font-size: 16px; color: #3E524A; }
+.prop-btns { display: flex; gap: 10px; }
+.prop-copied { flex-basis: 100%; margin: 0; font-size: 14px; color: #1F4A36; font-weight: 600; }
+.prop-sheet { background: #fff; border-radius: 20px; padding: 48px 56px 40px; box-shadow: 0 1px 2px rgba(18, 52, 42, .05); }
+.prop-empty { margin: 0; font-size: 16px; color: #3E524A; }
+.prop-head { display: flex; align-items: center; gap: 24px; padding-bottom: 28px; border-bottom: 1px solid #E2E5E9; }
+.prop-logo { width: 76px; height: 76px; flex: none; border-radius: 14px; border: 1px solid #E2E5E9; padding: 8px; background: #fff; }
+.prop-title h1 { margin: 0 0 6px; font-size: 34px; line-height: 1.12; font-weight: 800; letter-spacing: -0.01em; }
+.prop-title p { margin: 0; font-size: 17px; color: #3E524A; }
+.prop-items { list-style: none; margin: 0; padding: 0; }
+.prop-item { display: grid; grid-template-columns: 168px 1fr auto; gap: 28px; align-items: center; padding: 26px 0; border-bottom: 1px solid #E2E5E9; }
+.prop-pic { margin: 0; width: 168px; height: 168px; border-radius: 14px; background: #F2F2F5; display: grid; place-items: center; overflow: hidden; }
+.prop-pic img { width: 100%; height: 100%; object-fit: contain; }
+.prop-what h2 { margin: 0; font-size: 20px; font-weight: 700; }
+.prop-kind { margin: 2px 0 12px; font-size: 14.5px; color: #5E6B66; }
+.prop-what dl { margin: 0; display: grid; gap: 4px; }
+.prop-what dl div { display: grid; grid-template-columns: 84px 1fr; gap: 12px; font-size: 14.5px; }
+.prop-what dt { color: #5E6B66; }
+.prop-what dd { margin: 0; font-weight: 600; }
+.prop-num { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; min-width: 140px; }
+.prop-qty { font-size: 15px; font-weight: 600; }
+.prop-each { font-size: 14px; color: #5E6B66; }
+.prop-num strong { font-size: 20px; font-weight: 700; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.prop-sum { margin: 22px 0 0 auto; max-width: 360px; display: grid; gap: 8px; }
+.prop-sum div { display: flex; justify-content: space-between; gap: 24px; font-size: 15.5px; }
+.prop-sum dt { color: #3E524A; }
+.prop-sum dd { margin: 0; font-variant-numeric: tabular-nums; }
+.prop-sum .prop-total { padding-top: 10px; margin-top: 4px; border-top: 1px solid #12342A; font-size: 20px; font-weight: 800; }
+.prop-sum .prop-total dt { color: #12342A; }
+.prop-when { margin-top: 32px; padding: 20px 24px; background: #F2F2F5; border-radius: 14px; }
+.prop-when h2 { margin: 0 0 4px; font-size: 16px; font-weight: 700; }
+.prop-when p { margin: 0; font-size: 15.5px; line-height: 1.55; max-width: 70ch; }
+.prop-note { margin: 22px 0 0; font-size: 13.5px; color: #5E6B66; }
+@media print {
+  @page { margin: 14mm; }
+  .proposal-page { background: #fff; }
+  .proposal-page header.hdr, .proposal-page .footer, .proposal-page .review-switch, .prop-actions, .hx, .hx-review { display: none !important; }
+  .prop { padding: 0; max-width: none; }
+  .prop-sheet { padding: 0; box-shadow: none; border-radius: 0; }
+  .prop-item { break-inside: avoid; }
+}

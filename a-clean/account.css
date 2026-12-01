@@ -334,3 +334,24 @@ body.acct .review-switch a[aria-current="true"] { background: #fff; color: #111;
 .acct .od-code a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
 .acct .od-desc { margin-top: 6px; font-size: 14px; line-height: 1.45; color: var(--muted); }
 .acct .od-qty { margin-top: 10px; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---- The need-by date (C-17): the date the buyer asked for, set beside the hole's flag, worded as their ask, not a
+   promise (Honors confirms it, D-123) ---- */
+.acct .lane-need { margin-top: 2px; font-size: 14px; color: var(--muted); }
+.acct .od-need { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.acct .od-need-note { margin-top: 8px; font-size: 14px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+
+/* ---- A new buyer with nothing saved (review state ?state=empty; C-10): how to start, then the products standing on the
+   account's own grey shelf, each a link to start from ---- */
+.acct .empty-how { max-width: 40em; font-size: 16px; line-height: 1.45; text-wrap: pretty; }
+.acct .gallery-lede + .acct-empty, .acct .gallery-lede + .lg-new[hidden] + .acct-empty { margin-top: -16px; }   /* what shows here, then how to start, read as one short note */
+.acct .empty-shelf {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 24px 0 0; padding: 22px 20px 20px; list-style: none;
+  background: var(--stage); border-radius: var(--radius-l);
+}
+.acct .empty-link { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 6px 4px 10px; border-radius: var(--radius-m); color: var(--ink); text-decoration: none; }
+.acct .empty-pic { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1; }
+.acct .empty-pic img { width: 100%; height: 100%; object-fit: cover; }   /* square pictures fit as they are; the towel's wide one keeps its middle */
+.acct .empty-name { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.acct .empty-link:hover .empty-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.acct .empty-all { margin-top: 16px; }

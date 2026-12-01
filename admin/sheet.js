@@ -113,6 +113,7 @@
     '<header class="sheet-head"><div class="wordmark"><strong>Honors</strong><span>GOLF SUPPLY</span></div>' +
       '<div class="sheet-title"><h1>Production sheet</h1><p>Order #' + o.no + '</p></div></header>' +
     '<dl class="facts"><div><dt>Club</dt><dd>' + esc(club) + '</dd></div><div><dt>Paid</dt><dd>' + longDate(o.placed) + '</dd></div>' +
+      '<div><dt>Needed by</dt><dd>' + A.needBy(o, true) + '</dd></div>' +
       '<div><dt>' + (o.designs.length > 1 ? 'Designs' : 'Design') + '</dt><dd>' + o.designs.join(', ') + '</dd></div><div><dt>Items</dt><dd>' + items + '</dd></div></dl>' +
     o.designs.map(design).join('') +
     '<footer class="sheet-foot"><span>Honors Golf Supply. Questions about this order: <span class="placeholder">[Chuck’s email]</span></span><span>Printed ' + longDate(A.NOW) + '</span></footer>';

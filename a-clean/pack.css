@@ -1,0 +1,149 @@
+/* Event packs, the walk-through's own screens (UI-16 second version, task 27.1; D-182): the start, the chooser before
+   each product's page and the summary. Built from the designers' and the cart's own parts (style.css): the grey stage
+   and panel blocks on the start, Shop all's tiles on the chooser, the cart's lines and summary on the summary, and the
+   designers' bottom bar for the one next step. The pack bar is pack-flow.css. */
+.pk-page:has(.pk-foot:not([hidden])) { padding-bottom: 80px; }   /* the footer scrolls clear of the bottom bar */
+.pk-page .pk-head { margin-top: 18px; }
+.pk-page .pk-head h1 { margin: 0; font-size: 40px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+.pk-page .pk-head .lede { max-width: 620px; margin: 10px 0 0; font-size: 17px; color: var(--muted); }
+.pk-page .players-short { color: var(--danger, #A1361F); }
+.pk-page .pk-example { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
+
+/* The bottom bar's one next step (a link styled as the designers' button). */
+.pk-page .pk-go { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.pk-page .pk-go.is-off { opacity: 0.5; cursor: not-allowed; }
+.pk-page .pk-foot .actions { align-items: center; gap: 16px; }
+.pk-page .pk-foot-hint { margin: 0; font-size: 13px; color: var(--muted); }
+
+/* ---- The start: the logo on the grey stage, the pack in the panel ---- */
+.pk-page .pk-intro { padding-bottom: 72px; }
+.pk-page .pk-panel .crumbs { padding-top: 0; }
+.pk-page .pk-logo-stage { flex-direction: column; }
+.pk-page .pk-logo-art { width: min(46cqw, 52cqh); aspect-ratio: 1; display: flex; align-items: center; justify-content: center; }
+.pk-page .pk-logo-art img, .pk-page .pk-logo-art svg { max-width: 100%; max-height: 100%; object-fit: contain; }
+.pk-page .file-thumb svg { width: 44px; height: 44px; }
+.pk-page .file-thumb img { object-fit: contain; }
+.pk-page .pk-players { display: flex; align-items: center; gap: 16px; }
+.pk-page .pk-players .stepper { display: inline-flex; }
+.pk-page .pk-players input { width: 76px; height: 44px; text-align: center; font: 700 20px/1 inherit; font-family: inherit; font-variant-numeric: tabular-nums; border: 0; background: transparent; color: var(--ink); }
+
+/* What's in the pack, in the order it's designed (numbered: it is a sequence). Build-your-own's picks share the rows. */
+.pk-page .pk-plan, .pk-page .pk-picks { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.pk-page .pk-plan li, .pk-page .pk-pick {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; column-gap: 14px;
+  padding: 10px 14px 10px 10px; border: 1px solid var(--field-line); border-radius: var(--radius-m); background: var(--surface);
+}
+.pk-page .pk-plan-img { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; background: var(--stage); border-radius: var(--radius-s); }
+.pk-page .pk-plan-img img { width: 44px; height: 44px; object-fit: contain; }
+.pk-page .pk-plan-text { display: flex; flex-direction: column; min-width: 0; }
+.pk-page .pk-plan-name { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.pk-page .pk-plan-n { width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--control-line); font-size: 12px; color: var(--muted); }
+.pk-page .pk-plan-note { font-size: 13px; color: var(--muted); }
+.pk-page .pk-plan-price { font-size: 14px; font-weight: 600; text-align: right; white-space: nowrap; }
+.pk-page .pk-pick { width: 100%; grid-template-columns: 56px minmax(0, 1fr) auto 24px; text-align: left; font: inherit; color: var(--ink); cursor: pointer; }
+.pk-page .pk-pick:hover { border-color: var(--control-line); }
+.pk-page .pk-pick[aria-checked="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.pk-page .pk-box { width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; border-radius: 6px; border: 1.5px solid var(--control-line); color: transparent; }
+.pk-page .pk-pick[aria-checked="true"] .pk-box { background: var(--accent); border-color: var(--accent); color: var(--on-dark); }
+
+/* ---- The chooser: Shop all's tiles; the picked one ringed in Forest with a tick ---- */
+.pk-page .pk-choose { padding-bottom: 72px; }
+.pk-page .pk-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px 20px; margin: 24px 0 0; padding: 0; list-style: none; }
+.pk-page .pk-opt { display: flex; flex-direction: column; min-width: 0; }
+.pk-page .pk-opt-pick { display: flex; flex-direction: column; align-items: stretch; gap: 3px; padding: 0; border: 0; background: transparent; color: var(--ink); text-align: left; font: inherit; cursor: pointer; border-radius: var(--radius-m); }
+/* Wider than tall, so each tile's name and price show above the bottom bar on the owner's screen (1440 x 680). */
+.pk-page .pk-opt-img { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 10; margin-bottom: 12px; overflow: hidden; border-radius: var(--radius-m); background: var(--stage); }
+.pk-page .pk-opt-img img { width: 100%; height: 100%; object-fit: contain; }
+/* The B2B store's hat photos (D-135) are shown whole, never cropped: the square photo stands in the middle of the stage. */
+.pk-page .pk-opt-img.is-photo img { width: auto; height: 100%; aspect-ratio: 1; object-fit: cover; }
+.pk-page .pk-opt-img.is-ball img { width: 70%; height: 70%; }
+.pk-page .pk-opt-img::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px transparent; transition: box-shadow 0.15s; pointer-events: none; }
+.pk-page .pk-opt-pick:hover .pk-opt-img::after { box-shadow: inset 0 0 0 1px var(--control-line); }
+.pk-page .is-picked .pk-opt-img::after { box-shadow: inset 0 0 0 2px var(--accent); }
+.pk-page .pk-opt-tick { position: absolute; top: 12px; right: 12px; width: 28px; height: 28px; display: none; align-items: center; justify-content: center; border-radius: 50%; background: var(--accent); color: var(--on-dark); }
+.pk-page .is-picked .pk-opt-tick { display: inline-flex; }
+.pk-page .pk-opt-name { font-size: 18px; font-weight: 700; letter-spacing: -0.015em; }
+.pk-page .pk-opt-kind { font-size: 14px; color: var(--muted); }
+.pk-page .pk-opt-price { margin-top: 2px; font-size: 16px; font-weight: 600; }
+.pk-page .pk-opt-cw { margin: 10px 0 0; font-size: 13px; font-weight: 600; }
+.pk-page .pk-sw { display: flex; flex-wrap: wrap; gap: 2px; margin: 4px 0 0 -4px; }
+.pk-page .sw { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; padding: 0; background: transparent; border: 0; border-radius: 50%; cursor: pointer; }
+.pk-page .sw span { width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.16); }
+.pk-page .sw[aria-pressed="true"] span { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.16), 0 0 0 2px var(--surface), 0 0 0 3.5px var(--ink); }
+
+/* ---- The summary: the cart's lines and its summary box ---- */
+.pk-page .pk-sum { padding-bottom: 96px; }
+.pk-page .pk-sum-layout { margin-top: 36px; }
+.pk-page .pk-line .line-unit { margin-top: -6px; }
+.pk-page .pk-todo-img { padding: 14%; box-sizing: border-box; opacity: 0.6; }
+.pk-page .pk-summary { gap: 14px; }
+.pk-page .pk-sum-h { font-size: 17px; font-weight: 600; }
+.pk-page .pk-summary .pk-players { flex-direction: column; align-items: flex-start; gap: 6px; margin-bottom: 8px; }
+.pk-page .pk-summary .sum-row:not(.sum-total) .sum-value { font-size: 17px; font-weight: 600; }
+.pk-page .pk-summary .btn-block { margin-top: 0; }
+.pk-page .pk-summary .sum-total { padding-top: 12px; margin-bottom: 6px; border-top: 1px solid var(--line); }
+.pk-page .pk-sum-note { margin: 2px 0 0; }
+
+@media (max-width: 1100px) { .pk-page .pk-options { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---- The one page (third try): the steps on the left, the current step on the right, both filling the window under
+   the header (--hdr, measured by pack.js). The right side is wide enough (about 1,100 px at 1440) for the designers'
+   two columns; pack-flow.css keeps them two columns when embedded. ---- */
+.pkf-page .pkf { --rail-pad: max(24px, calc((100vw - 1280px) / 2 + 32px)); display: grid; grid-template-columns: calc(var(--rail-pad) + 248px) minmax(0, 1fr); min-height: calc(100svh - var(--hdr, 80px)); }
+.pkf-page .pkf-rail {
+  position: sticky; top: var(--hdr, 80px); align-self: start; height: calc(100svh - var(--hdr, 80px)); overflow-y: auto; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: flex-start; padding: 20px 24px 24px var(--rail-pad); border-right: 1px solid var(--line);
+}
+.pkf-page .pkf-rail .crumbs { padding-top: 0; }
+.pkf-page .pkf-rail h1 { margin: 10px 0 0; font-size: 26px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; }
+.pkf-page .pkf-for { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
+.pkf-page .pkf-price { display: flex; flex-direction: column; gap: 2px; margin: 14px 0 0; padding: 10px 12px; align-self: stretch; border-radius: var(--radius-s); background: var(--accent-soft); }
+.pkf-page .pkf-each { font-size: 17px; font-weight: 700; letter-spacing: -0.015em; }
+.pkf-page .pkf-total { font-size: 13px; color: var(--muted); line-height: 1.35; }
+.pkf-page .pkf-total:empty { display: none; }
+/* The steps: a numbered line (it is a sequence); done steps tick and say what was picked; any done step opens again. */
+.pkf-page .pkf-steps { list-style: none; margin: 16px 0 12px; padding: 0; align-self: stretch; }
+.pkf-page .pkf-step { position: relative; }
+.pkf-page .pkf-step:not(:last-child)::after { content: ""; position: absolute; left: 13px; top: 34px; bottom: -2px; width: 2px; border-radius: 1px; background: var(--fill); }
+.pkf-page .pkf-step.is-done:not(:last-child)::after { background: color-mix(in srgb, var(--accent) 45%, white); }
+.pkf-page .pkf-step > button[data-rail] { display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; align-items: start; width: 100%; padding: 4px 0 8px; text-align: left; background: none; border: 0; color: var(--ink); font: inherit; cursor: pointer; }
+.pkf-page .pkf-step > button[data-rail]:disabled { cursor: default; }
+.pkf-page .pkf-step:not(.is-done):not(.is-current) .pkf-step-name { color: var(--muted); }
+.pkf-page .pkf-mark { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--field-line); background: var(--surface); font-size: 12px; font-weight: 700; color: var(--muted); }
+.pkf-page .pkf-mark.is-on { border-color: var(--accent); background: var(--accent); color: var(--on-dark); }
+.pkf-page .pkf-mark.is-done { border-color: var(--accent); color: var(--accent); }
+.pkf-page .pkf-step-text { display: flex; flex-direction: column; min-width: 0; padding-top: 3px; }
+.pkf-page .pkf-step-name { font-size: 15px; font-weight: 600; line-height: 1.35; }
+.pkf-page .is-current .pkf-step-name { font-weight: 700; }
+.pkf-page .pkf-step-pick { font-size: 13px; line-height: 1.35; color: var(--muted); overflow-wrap: anywhere; }
+.pkf-page .pkf-step > button[data-rail]:not(:disabled):hover .pkf-step-name { text-decoration: underline; text-underline-offset: 3px; }
+.pkf-page .pkf-change { display: block; min-height: 28px; margin: -6px 0 4px 32px; padding: 0 8px; font-size: 13px; text-align: left; }
+.pkf-page .pkf-rail .review-note { margin-top: auto; }
+
+/* The right side: a step of this page's own, with its bar at the bottom; or a designer in its frame. */
+.pkf-page .pkf-work { display: flex; flex-direction: column; min-width: 0; min-height: calc(100svh - var(--hdr, 80px)); }
+.pkf-page .pkf-pane { flex: 1; }
+.pkf-page .pkf-pane .wrap, .pkf-page .pkf-pane .page { max-width: none; }
+.pkf-page .pkf-pane .page { padding: 24px 32px 40px; }
+.pkf-page .pkf-pane .pk-choose, .pkf-page .pkf-pane .pk-sum { padding-top: 24px; padding-bottom: 40px; }
+.pkf-page .pkf-pane .pk-head { margin-top: 0; }
+.pkf-page .pkf-h { margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; }
+.pkf-page .pkf-h3 { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+.pkf-page .pk-panel { gap: 32px; }
+@media (min-width: 761px) { body.pkf-page.look-a .pkf-pane .studio { height: clamp(320px, calc(100svh - var(--hdr, 80px) - 175px), 600px); } }
+.pkf-page .pkf-pane .studio-col { top: calc(var(--hdr, 80px) + 24px); }
+.pkf-page .pkf-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 24px; }
+.pkf-page .pkf-bar { position: sticky; bottom: 0; z-index: 5; background: rgba(255, 255, 255, 0.92); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-top: 1px solid var(--line); }
+.pkf-page .pkf-bar-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 32px; }
+.pkf-page .pkf-bar .actions { align-items: center; gap: 16px; }
+.pkf-page .pkf-frame { position: sticky; top: var(--hdr, 80px); height: calc(100svh - var(--hdr, 80px)); background: var(--surface); }
+.pkf-page .pkf-iframe { display: block; width: 100%; height: 100%; border: 0; }
+.pkf-page .pkf-frame.is-loading .pkf-iframe { visibility: hidden; }
+.pkf-page .pkf-loading { display: none; position: absolute; inset: 24px 32px 105px; margin: 0; align-items: center; justify-content: center; border-radius: var(--radius-l); background: var(--stage); color: var(--muted); font-size: 15px; }
+.pkf-page .pkf-frame.is-loading .pkf-loading { display: flex; }
+/* The summary's pictures and Edit design are buttons here (they open the designer on this page). */
+.pkf-page .pk-line button.line-thumb { width: 100%; padding: 0; border: 0; cursor: pointer; font: inherit; }
+.pkf-page .pk-sum .line-name { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.pkf-page .pk-sum-layout { grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; }
+/* One of the eight packs (D-262): a product in the pack's price says so where its own price would be. */
+.pkf-page .pk-sum .line-total.is-in { font-size: 15px; font-weight: 600; color: var(--muted); }

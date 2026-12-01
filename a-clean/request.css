@@ -1,0 +1,36 @@
+/* Request a product (UI-09, C-15, D-124), designed with the frontend-design plugin. Request a quote's split, stage and
+   form (body class "contact quote request", so pages.css's Contact and quote rules apply as they are); this file holds
+   only what the page adds. No logo upload (the owner, 2026-11-24). On the grey stage the request is read back on one
+   white sheet, the way we'll read it: what they're looking for in large type, then how many and the date. Its rows are
+   there from the start, with a dash until filled in, so the stage never sits empty.
+   Type scale (px), as the quote page's: 48 title, 24 what they asked for, 21 stage and group headings, 18 fields,
+   16 values and notes, 14 labels and hints. */
+
+/* The stage: the request on a white sheet */
+.request .req-sheet { margin: 20px 0 0; padding: 4px 28px; border-radius: var(--radius-m); background: #fff; }
+.request .req-sheet div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 18px 0; }
+.request .req-sheet div + div { border-top: 1px solid var(--line); }
+.request .req-sheet dt { font-size: 14px; font-weight: 600; color: var(--muted); }
+.request .req-sheet dd { margin: 0; font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.request .req-sheet .req-what-row { display: flex; flex-direction: column; gap: 8px; padding: 24px 0 22px; }
+.request .req-sheet .req-what { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden;
+  font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; text-wrap: pretty; }
+.request .req-sheet .is-empty { font-weight: 400; color: var(--muted); }
+.request .req-sheet .req-what.is-empty { font-size: 16px; letter-spacing: 0; line-height: 1.5; }
+
+/* The form: what they need first, then who they are */
+.request .req-pair { align-items: start; }
+.request .need-field { max-width: none; }
+.request .field textarea#what { min-height: 112px; }
+.request .req-you { display: flex; flex-direction: column; gap: 28px; padding-top: 36px; border-top: 1px solid var(--line); }
+.request .req-group { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+.request .sent-summary dt { white-space: nowrap; }
+.request .sent-summary div:not(:has(~ div:not([hidden]))) { border-bottom: 0; }   /* the last row shown, when Phone or For is left out */
+
+@media (max-width: 1100px) {
+  .request .quote-split { grid-template-columns: minmax(0, 1fr); }
+  .request .req-stage { order: 2; }
+  .request .quote-designs-inner { position: static; max-height: none; padding: 48px 24px; }
+  .request .contact-side { padding: 0 24px 64px; }
+  .request .req-sheet { max-width: 480px; }
+}

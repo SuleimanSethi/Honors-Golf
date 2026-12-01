@@ -1,5 +1,6 @@
-/* Event packs (UI-16, PK-1, D-125): the players count, then a card per sample pack with its products on the grey stage,
-   what each player gets, the price per player and the order's total. The header, footer and type come from style.css. */
+/* Event packs (UI-16, PK-1, D-125; second version D-182; eight packs D-246, D-263): the players count, then a card per
+   pack (the eight, three to a row, and build-your-own) with its products on the grey stage, what each player gets, the
+   price per player and the order's total. The header, footer and type come from style.css. */
 .packs .packs-intro { padding-top: 28px; }
 .packs .packs-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-top: 18px; }
 .packs .packs-head h1 { margin: 0; font-size: 48px; letter-spacing: -0.02em; }
@@ -19,8 +20,27 @@
 .packs .pack-item.is-tumbler { height: calc(62% * var(--k, 1)); }
 .packs .pack-item.is-hat { height: calc(46% * var(--k, 1)); }
 .packs .pack-item.is-balls { height: calc(24% * var(--k, 1)); }
-/* Five products: smaller, closer together, so they all fit the card. */
-.packs .pack[data-pack="full-bag"] .pack-stage { --k: 0.62; gap: 6px; padding-left: 12px; padding-right: 12px; }
+/* The new products (D-183) are their Shop all tiles' square pictures, on a grey that matches the stage: each square is
+   sized so the product in it stands at its height beside the others (the Sound Stick about a tumbler's, the Dart 2.0
+   and the miniG smaller). */
+.packs .pack-item.is-stick { height: calc(70% * var(--k, 1)); }
+.packs .pack-item.is-dart { height: calc(44% * var(--k, 1)); }
+.packs .pack-item.is-brush { height: calc(40% * var(--k, 1)); }
+/* The miniG's photo has it resting on a club face cut off at the picture's edges: the face fades out under the brush. */
+.packs .pack-item.is-brush { -webkit-mask-image: linear-gradient(#000 60%, transparent 97%); mask-image: linear-gradient(#000 60%, transparent 97%); }
+/* Four products a little smaller, five smaller still and closer together, so they all fit the card. */
+.packs .pack:is([data-pack="looper"], [data-pack="member"], [data-pack="founder"], [data-pack="clubhouse"]) .pack-stage { --k: 0.78; gap: 8px; }
+.packs .pack:is([data-pack="honor"], [data-pack="eagle"]) .pack-stage { --k: 0.62; gap: 6px; padding-left: 12px; padding-right: 12px; }
+/* Build your own: ten of the products to pick from, each in its own cell, two rows standing on shared lines. */
+.packs .pack-stage.pack-picks { flex-wrap: wrap; align-content: center; align-items: flex-end; gap: 14px 16px; padding: 24px 20px; }
+.packs .pack-pick { display: flex; align-items: flex-end; justify-content: center; width: 54px; height: 76px; }
+.packs .pack-pick .pack-item { max-width: 100%; max-height: 100%; height: auto; }
+.packs .pack-pick .pack-item.is-hat { width: 54px; }
+.packs .pack-pick .pack-item.is-balls { width: 30px; }
+.packs .pack-pick .pack-item.is-towel, .packs .pack-pick .pack-item.is-tumbler, .packs .pack-pick .pack-item.is-caddy { height: 70px; width: auto; }
+/* The tiles' squares: a little larger than their cells, so each product reads at the size of its neighbours. */
+.packs .pack-pick .pack-item:is(.is-stick, .is-prism, .is-groove) { width: 76px; max-width: none; max-height: none; margin: 0 -11px -4px; }
+.packs .pack-pick .pack-item:is(.is-dart, .is-brush) { width: 58px; max-width: none; max-height: none; margin-bottom: -2px; }
 .packs .pack-body { display: flex; flex-direction: column; flex: 1; padding: 22px 24px 24px; }
 .packs .pack h2 { margin: 0; font-size: 24px; letter-spacing: -0.01em; }
 .packs .pack-sub { margin: 6px 0 16px; color: var(--muted); }

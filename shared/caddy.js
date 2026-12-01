@@ -5,9 +5,9 @@
 // design is shown on the case standing upright with its lid facing the camera straight on: Brawn & Fox's photo of each
 // color redrawn that way, with a plain lid (owner, session 15: "make it straight and vertical so it clearly shows the
 // caddy, and then add the logo there"; tools/caddy/redraw.py, img/CREDITS.md). Brawn & Fox's own photos (at an angle,
-// the fox taken out of the lid, and the open case) are beside the stage. The logo spot is centred on the lid, a
-// placeholder until Chuck says where (meeting item 9); its size and the prices are examples (OQ-3). `u` and `v` are the
-// lid's directions along and across it, in photo pixels per inch (straight on: plain right and down).
+// the fox taken out of the lid, and the open case) are beside the stage. The logo spot is centred on the lid (Chuck
+// confirmed it, D-178) and up to 80 × 80 mm (his partner's email, D-219); the prices are Chuck's (cart.js, D-181). `u`
+// and `v` are the lid's directions along and across it, in photo pixels per inch (straight on: plain right and down).
 // Printed, like the towel (A-4): the artwork shows flat with the lid's weave showing through the ink.
 (function () {
   'use strict';
@@ -24,11 +24,13 @@
     code: 'HGS-10455',                  // the next free sample design code (… polo 10453, towel 10454)
     styles: ['logo', 'text', 'monogram'],
     min: 24,
-    tiers: [{ min: 24, price: 32 }, { min: 72, price: 29 }, { min: 144, price: 27 }],   // examples, the same as cart.js
     w: 1800, h: 1200,                   // the design pictures' size in pixels
-    spot: { name: 'Logo spot', width: 3, height: 2 },   // an example, until Chuck says (meeting item 9)
+    // Chuck's size, from his partner's email (D-219): "Caddy kit 80 mm tall 80 mm wide", 3.15 in square; `mm` is how the
+    // page states it, `width` and `height` are in inches.
+    spot: { name: 'Logo spot', mm: [80, 80], width: 80 / 25.4, height: 80 / 25.4 },
     // Each color: its design picture, the spot's centre on it (x, y) and the lid's directions there, along it (u) and
-    // across it (v), in pixels per inch (printed by tools/caddy/make.py, the case taken as 4.5 in wide); `light` cases
+    // across it (v), in pixels per inch (printed by tools/caddy/make.py, the case taken as 4.5 in wide; at that scale the
+    // 80 mm square sits inside the lid in every color, about 0.5 in from its zip either side); `light` cases
     // take Pine for text and monograms unless the buyer picks another ink, the others white. `views`: Brawn & Fox's own
     // photos, shown beside the stage (the open case is the same for every color).
     colors: {
@@ -305,7 +307,8 @@
     g.clearRect(0, 0, canvas.width, canvas.height);
     var m = drawPrint(g, state, { s: 1, x: 0, y: 0 });
     outline(g, state, 0.4, { s: 1, x: 0, y: 0, d: 1 });
-    st.querySelector('[data-app-chip]').textContent = 'Dashed line: the logo spot, up to ' + A.spot.width + ' × ' + A.spot.height + ' in';
+    st.querySelector('[data-app-chip]').textContent = 'Dashed line: the logo spot, up to ' + A.spot.mm[0] + ' × ' + A.spot.mm[1] + ' mm (' +
+      A.spot.width.toFixed(2) + ' × ' + A.spot.height.toFixed(2) + ' in)';
     canvas.setAttribute('aria-label', 'Preview of your caddy kit: ' + describe(state));
     var close = st.querySelector('[data-app-closeup]');
     if (close) {
@@ -405,9 +408,9 @@
     product: A.product, name: A.name, noun: A.noun, page: A.page,
     keep: ['logoSize', 'ink'],
     colors: A.colors,
-    tiers: A.tiers,
+    line: { product: A.product },   // priced from cart.js (Chuck's price, D-181)
     min: A.min,
-    minPx: 300,   // about 100 pixels per inch across the 3-inch spot
+    minPx: Math.round(A.spot.width * 100),   // 315: about 100 pixels per inch across the spot's 3.15 in (80 mm) width
     nextLabel: { 1: 'Next: quantity', 2: 'Next: quantity' },
     unit: {
       count: function (n) { return n + (n === 1 ? ' caddy kit' : ' caddy kits'); },

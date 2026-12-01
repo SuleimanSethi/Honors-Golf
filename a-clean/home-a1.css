@@ -1,0 +1,235 @@
+/* Home page refinement, agent 1 (task 43.1, owner's notes 1 to 3, 2026-11-30): the first screen and Shop the range.
+   On top of home.css (look A "Light"): the first screen's lettering, the range's three variations, the goods that react
+   to hover, and the Event packs card that steps through the eight packs (home-a1.js).
+   Sizes follow the window (clamp, svh) so a section reads as one screen at 1440 x 680 below the 80 px header. */
+
+/* ---------- 1. First screen: Chuck's two lines, set as a lockup on the photo ---------- */
+.la .la-hero::before {    /* a soft shade where the words sit, so they read on the brightest morning light */
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(70% 78% at 14% 96%, rgba(var(--la-shade), 0.46) 0%, rgba(var(--la-shade), 0.16) 52%, rgba(var(--la-shade), 0) 78%);
+}
+.la .la-hero { height: clamp(560px, calc(100svh - 80px), 1040px); }   /* the whole first screen, up to a 1080 p window */
+.la .a1-hero-copy { z-index: 2; bottom: clamp(44px, 9svh, 96px); }
+.la .a1-hero-copy h1 {
+  max-width: none; font-size: clamp(60px, 6.2vw, 104px); font-weight: 520; letter-spacing: -0.048em; line-height: 0.92;
+  font-feature-settings: "ss01", "kern"; text-shadow: 0 2px 34px rgba(8, 26, 19, 0.22);
+}
+.la .a1-line { display: block; overflow: clip; padding: 0 0.06em 0.1em 0; margin-bottom: -0.1em; }
+.la .a1-line > span { display: inline-block; }
+.la .a1-hero-copy .a1-hero-second {
+  max-width: 24em; margin-top: clamp(18px, 3svh, 28px); font-size: clamp(19px, 1.62vw, 26px); font-weight: 400;
+  line-height: 1.32; letter-spacing: -0.014em; color: rgba(255, 255, 255, 0.9); text-shadow: 0 1px 18px rgba(8, 26, 19, 0.3);
+}
+.la .a1-hero-actions { gap: 14px; margin-top: clamp(24px, 4.4svh, 40px); }
+.la .a1-hero-actions .la-btn { height: clamp(50px, 7.4svh, 58px); padding: 0 clamp(24px, 2vw, 32px); font-size: clamp(15.5px, 1.15vw, 17px); letter-spacing: -0.01em; }
+.la .a1-hero-actions .la-btn-light { box-shadow: 0 10px 30px -14px rgba(8, 26, 19, 0.55); }
+.la .a1-btn-glass {
+  background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+}
+.la .a1-btn-glass:hover { background: rgba(255, 255, 255, 0.22); border-color: #fff; }
+/* the one load sequence: the two lines rise out of their own baseline, then Chuck's second line and the buttons */
+@media (prefers-reduced-motion: no-preference) {
+  .la .a1-line > span { animation: a1-rise 1.15s var(--la-ease) 0.2s both; }
+  .la .a1-line + .a1-line > span { animation-delay: 0.32s; }
+  .la .a1-hero-second { animation: a1-up 1s var(--la-ease) 0.62s both; }
+  .la .a1-hero-actions { animation: a1-up 1s var(--la-ease) 0.78s both; }
+}
+@keyframes a1-rise { from { transform: translateY(108%); } to { transform: none; } }
+@keyframes a1-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 2. Shop the range: calm at rest (owner, second round: "Declutter both"). At rest a card or a closed panel
+   shows only its goods, its name and its price; what it is, how it's decorated and the minimum show on hover or when a
+   panel opens. No chips, rings or rules: the goods and their motion carry the detail. ---------- */
+.la .a1-range { padding-top: clamp(56px, 9svh, 104px); --a1-fit: clamp(420px, calc(100svh - 80px - 150px), 660px); }
+.la .a1-head { align-items: baseline; margin-bottom: clamp(20px, 3.2svh, 32px); }
+
+/* the goods on a stage: placed by home-a1.js in stage units (--u, from the stage's size) */
+.la .a1-stage { position: absolute; left: 0; right: 0; }
+.la .a1-pc { position: absolute; left: var(--x); bottom: var(--b); z-index: var(--z, 1); width: calc(var(--w) * var(--u, 6px)); translate: -50% 0; rotate: var(--r, 0deg); pointer-events: none; }
+.la .a1-pc img { display: block; width: 100%; height: auto; filter: drop-shadow(0 10px 12px rgba(18, 30, 26, 0.08)); transform: translate(calc(var(--mx, 0) * 5px), calc(var(--my, 0) * 3px)); transition: transform 0.6s var(--la-ease), opacity 0.6s var(--la-ease); }
+.la .a1-pc::after {    /* the contact shadow */
+  content: ""; position: absolute; left: 50%; bottom: -4px; z-index: -1; width: 84%; height: 12px; translate: -50% 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(14, 30, 24, 0.3), rgba(14, 30, 24, 0.08) 62%, transparent); filter: blur(2.5px);
+}
+.la .a1-pc.is-hang::after { width: 46%; }
+.la .a1-pc.is-ball::after { width: 70%; bottom: 2%; }
+.la .a1-pc.is-ball img { clip-path: circle(47.1% at 49.7% 47%); transform-origin: 49.7% 47%; }   /* the ball without its own shadow, so it can roll */
+/* an AI studio picture, its backdrop lifted to white: multiplied onto the card's own studio light, so its edges vanish */
+.la .a1-pc.is-photo { mix-blend-mode: multiply; }
+.la .a1-pc.is-photo::after { display: none; }
+.la .a1-pc.is-photo img { filter: none; -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent 100%); mask-image: radial-gradient(closest-side, #000 78%, transparent 100%); }
+.la .a1-pc.is-fill { left: 0; right: 0; top: 0; bottom: 0; width: auto; translate: none; }
+.la .a1-pc.is-fill > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; -webkit-mask-image: none; mask-image: none; }
+/* two pictures in one place: the second shows on hover or focus (the hats' other colorways, the caddy kit opened) */
+.la .a1-swap > .a1-b { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; opacity: 0; }
+.la .a1-pc.is-fill > .a1-b { height: 100%; }
+.la .a1-open > .a1-b { left: 50%; width: 196%; max-width: none; translate: -50% 0; transform: scale(0.86); transform-origin: 50% 100%; }
+.la .a1-hov:hover .a1-swap > .a1-b, .la .a1-hov:focus-visible .a1-swap > .a1-b { opacity: 1; }
+.la .a1-hov:hover .a1-swap > .a1-a, .la .a1-hov:focus-visible .a1-swap > .a1-a { opacity: 0; }
+.la .a1-hov:hover .a1-open > .a1-a { transform: scaleX(0.4) translateY(-4%); }
+.la .a1-hov:hover .a1-open > .a1-b, .la .a1-hov:focus-visible .a1-open > .a1-b { transform: none; }
+
+/* the goods react to the pointer (desktop, fine pointer, motion allowed: html.la-motion); each moves as a whole, with its shadow */
+.la .a1-hov .a1-pc { transition: transform 0.75s var(--la-ease); transform-origin: 50% 100%; }
+.la .a1-m-swing-l, .la .a1-m-swing-r { transform-origin: 50% 0; }
+html.la-motion .a1-hov:hover .a1-m-roll-l { transform: translateX(-30%); }
+html.la-motion .a1-hov:hover .a1-m-roll-l img { transform: rotate(-70deg); transition-duration: 0.9s; }
+html.la-motion .a1-hov:hover .a1-m-roll-r { transform: translateX(16%); transition-delay: 0.05s; }
+html.la-motion .a1-hov:hover .a1-m-roll-r img { transform: rotate(48deg); transition-duration: 0.9s; transition-delay: 0.05s; }
+html.la-motion .a1-hov:hover .a1-m-part-l { transform: translateX(-16%) rotate(-4deg); }
+html.la-motion .a1-hov:hover .a1-m-part-r { transform: translateX(18%) rotate(4deg); transition-delay: 0.06s; }
+html.la-motion .a1-hov:hover .a1-m-lift { transform: translateY(-7%) scale(1.04); transition-delay: 0.03s; }
+html.la-motion .a1-hov:hover .a1-m-fan-l { transform: translateX(-14%) rotate(-6deg); }
+html.la-motion .a1-hov:hover .a1-m-fan-r { transform: translateX(14%) rotate(6deg); transition-delay: 0.06s; }
+html.la-motion .a1-hov:hover .a1-m-swing-l { transform: translateX(-10%) rotate(-8deg); }
+html.la-motion .a1-hov:hover .a1-m-swing-r { transform: translateX(10%) rotate(6deg); transition-delay: 0.07s; }
+html.la-motion .a1-hov:hover .a1-m-tilt { transform: translateY(-8%) rotate(-7deg); }
+html.la-motion .a1-hov:hover .a1-m-bob1 { transform: translateY(-10%); transition-delay: 0.05s; }
+html.la-motion .a1-hov:hover .a1-m-bob2 { transform: translateY(-14%) rotate(3deg); transition-delay: 0.1s; }
+html.la-motion .a1-hov:hover .a1-m-bob3 { transform: translateY(-9%) rotate(-12deg); transition-delay: 0.15s; }
+
+/* ---------- Variation 1: the studio cards, all eight on one screen ---------- */
+.la .a1-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 16px; height: var(--a1-fit); }
+.la .a1-card { position: relative; display: block; min-width: 0; color: var(--hs-ink); text-decoration: none; border-radius: 22px; }
+.la .a1-card.is-hats, .la .a1-card.is-packs { grid-column: span 2; }
+.la .a1-card-media {
+  position: absolute; inset: 0; display: block; overflow: hidden; isolation: isolate; border-radius: inherit; background: var(--la-studio);
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.6s var(--la-ease), box-shadow 0.6s var(--la-ease);
+}
+.la .a1-card.is-tilting .a1-card-media { transition: transform 0.14s linear, box-shadow 0.6s var(--la-ease); }
+.la .a1-card-top { position: absolute; top: 20px; left: 22px; right: 22px; z-index: 4; display: flex; flex-direction: column; gap: 2px; }
+.la .a1-card-name { font-size: clamp(17px, 1.35vw, 20px); font-weight: 600; letter-spacing: -0.018em; line-height: 1.2; }
+.la .a1-card-from { font-size: 14px; color: var(--la-muted); font-variant-numeric: tabular-nums; }
+.la .a1-card .a1-stage { top: 68px; bottom: 12px; }
+.la .a1-card.is-hats .a1-stage { top: 40px; bottom: 0; }
+.la .a1-card.is-hats .a1-pc.is-fill { left: 3%; right: 3%; }
+.la .a1-card.is-hats .a1-pc.is-fill > img { object-position: 50% 68%; }
+.la .a1-card-more {    /* the details: under the goods, which lift out of the way on hover */
+  position: absolute; left: 22px; right: 18px; bottom: 16px; z-index: 5; display: flex; flex-direction: column; gap: 2px; pointer-events: none;
+  opacity: 0; translate: 0 6px; transition: opacity 0.35s ease 0.08s, translate 0.45s var(--la-ease) 0.08s;
+}
+.la .a1-card-line { font-size: 13px; line-height: 1.35; color: var(--hs-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.la .a1-card-facts { font-size: 12px; line-height: 1.35; color: var(--la-meta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.la .a1-card .a1-stage { transition: transform 0.6s var(--la-ease); }
+.la .a1-card:hover .a1-stage, .la .a1-card:focus-visible .a1-stage { transform: translateY(-34px); }
+.la .a1-card:hover .a1-card-more, .la .a1-card:focus-visible .a1-card-more { opacity: 1; translate: 0 0; }
+/* the wide Hats card: the details at the top right, the hats stay where they are */
+.la .a1-card.is-hats:hover .a1-stage, .la .a1-card.is-hats:focus-visible .a1-stage { transform: none; }
+.la .a1-card.is-hats .a1-card-more { top: 20px; bottom: auto; left: auto; right: 22px; width: 54%; align-items: flex-end; text-align: right; }
+.la .a1-card.is-hats .a1-card-line { white-space: normal; }
+.la .a1-card:hover .a1-card-media { box-shadow: 0 26px 46px -28px rgba(14, 34, 27, 0.32); }
+.la .a1-card:focus-visible { outline: 3px solid var(--la-forest); outline-offset: 3px; }
+
+/* ---------- The Event packs card: steps through the eight packs ---------- */
+.la .a1-pk { position: absolute; inset: 0; display: grid; color: var(--hs-ink); }
+.la .a1-pk-title { font-size: clamp(17px, 1.35vw, 20px); font-weight: 600; letter-spacing: -0.018em; line-height: 1.2; }
+.la .a1-pk-now { margin-top: 2px; font-size: 14px; color: var(--la-muted); font-variant-numeric: tabular-nums; }
+.la .a1-pk-name { display: block; margin-top: 12px; font-size: 15.5px; font-weight: 600; color: var(--hs-ink); }
+.la .a1-pk-line { max-width: 24em; margin-top: 6px; font-size: 13.5px; line-height: 1.4; color: var(--la-muted); }
+.la .a1-pk-nav { display: flex; align-items: center; gap: 6px; }
+.la .a1-round {
+  display: grid; place-items: center; flex: none; width: 34px; height: 34px; padding: 0; color: var(--hs-ink);
+  background: rgba(255, 255, 255, 0.85); border: 0; border-radius: 50%; box-shadow: 0 1px 3px rgba(14, 34, 27, 0.12); cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.la .a1-round:hover { background: var(--la-forest); color: #fff; }
+.la .a1-round:focus-visible { outline: 3px solid var(--la-forest); outline-offset: 2px; }
+.la .a1-pk-count { margin-left: 6px; font-size: 12.5px; color: var(--la-meta); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.la .a1-pk-go {
+  font-size: 14px; font-weight: 600; color: var(--la-forest); white-space: nowrap; text-decoration: underline;
+  text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: rgba(31, 74, 54, 0.35);
+}
+.la .a1-pk-go:hover { text-decoration-color: currentColor; }
+.la .a1-pk-go:focus-visible { outline: 3px solid var(--la-forest); outline-offset: 3px; border-radius: 4px; }
+.la .a1-pk-stage { position: relative; }
+.la .a1-set { position: absolute; inset: 8% 3% 6% 0; }
+.la .a1-set.is-out .a1-pc { opacity: 0; transform: translateY(8px); transition: opacity 0.18s ease, transform 0.18s ease; }
+.la .a1-set.is-dealt .a1-pc { animation: a1-deal 0.62s var(--la-ease) both; animation-delay: calc(var(--i, 0) * 55ms); }
+@keyframes a1-deal { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+/* in a card: the pack's name and price beside its goods; what's in it and the link to start it show on hover or focus */
+.la .a1-pk.is-card { grid-template-columns: minmax(0, 34%) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; padding: 20px 22px 16px; }
+.la .a1-pk.is-card .a1-pk-text { grid-column: 1; grid-row: 1; }
+.la .a1-pk.is-card .a1-pk-stage { grid-column: 2; grid-row: 1 / 3; margin: -20px -22px -16px 0; }
+.la .a1-pk.is-card .a1-pk-nav { grid-column: 1; grid-row: 2; }
+.la .a1-pk.is-card .a1-pk-line, .la .a1-pk.is-card .a1-pk-go { opacity: 0; transition: opacity 0.35s ease; }
+.la .a1-pk.is-card .a1-pk-go { position: absolute; right: 22px; top: 20px; z-index: 6; }
+.la .a1-pk.is-card .a1-set { inset: 16% 0 7% -6%; }
+.la .a1-pk.is-card .a1-pc { width: calc(var(--w) * var(--u, 6px) * 1.18); }
+.la .a1-card.is-packs:hover .a1-pk-line, .la .a1-card.is-packs:focus-within .a1-pk-line,
+.la .a1-card.is-packs:hover .a1-pk-go, .la .a1-card.is-packs:focus-within .a1-pk-go { opacity: 1; }
+
+/* ---------- Variation 2: eight panels, one open ---------- */
+.la .a1-acc { display: flex; gap: 10px; height: var(--a1-fit); }
+.la .a1-acc-panel {
+  position: relative; flex: 0 0 clamp(62px, 5vw, 84px); min-width: 0; overflow: hidden; border-radius: 22px; isolation: isolate;
+  background: #F3F5F4; transition: flex-grow 0.7s var(--la-ease), flex-basis 0.7s var(--la-ease), background-color 0.3s ease;
+}
+.la .a1-acc-panel.is-open { flex: 1 1 0; }
+.la .a1-acc-panel:not(.is-open):hover { background: #ECF0EE; }
+.la .a1-acc-tab {
+  position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  padding: 0 0 22px; color: var(--hs-ink); background: none; border: 0; border-radius: inherit; cursor: pointer; font: inherit; transition: opacity 0.3s ease;
+}
+.la .a1-acc-tab:focus-visible { outline: 3px solid var(--la-forest); outline-offset: -3px; }
+.la .a1-acc-name { writing-mode: vertical-rl; rotate: 180deg; font-size: clamp(16px, 1.3vw, 19px); font-weight: 600; letter-spacing: -0.012em; white-space: nowrap; }
+.la .a1-acc-panel.is-open .a1-acc-tab { opacity: 0; pointer-events: none; }
+.la .a1-acc-peek { position: absolute; left: 50%; top: 40%; width: 68%; translate: -50% -50%; transition: transform 0.5s var(--la-ease); }
+.la .a1-acc-peek img { display: block; width: 100%; height: auto; max-height: 128px; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(18, 30, 26, 0.1)); }
+.la .a1-acc-peek.is-photo { width: 150%; mix-blend-mode: multiply; }
+.la .a1-acc-peek.is-photo img { filter: none; -webkit-mask-image: radial-gradient(closest-side, #000 74%, transparent 100%); mask-image: radial-gradient(closest-side, #000 74%, transparent 100%); }
+.la .a1-acc-peek.is-ball img { clip-path: circle(47.1% at 49.7% 47%); }
+html.la-motion .a1-acc-panel:not(.is-open):hover .a1-acc-peek { transform: translateY(-6px) scale(1.05); }
+.la .a1-acc-body {
+  position: absolute; inset: 0 auto 0 0; width: 100%; min-width: 520px; opacity: 0; visibility: hidden; background: var(--la-studio); isolation: isolate;
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+}
+.la .a1-acc-panel.is-open .a1-acc-body { opacity: 1; visibility: visible; transition: opacity 0.5s ease 0.22s, visibility 0s, transform 0.6s var(--la-ease); }
+.la .a1-acc-panel.is-tilting .a1-acc-body { transition: opacity 0.5s ease, transform 0.14s linear; }
+.la .a1-acc-text { position: absolute; top: 28px; left: 32px; right: 32px; z-index: 4; }
+.la .a1-acc-title { font-size: clamp(26px, 2.1vw, 32px); font-weight: 600; letter-spacing: -0.026em; color: var(--hs-ink); text-decoration: none; }
+.la .a1-acc-title:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.la .a1-acc-line { max-width: 30em; margin-top: 8px; font-size: 15px; line-height: 1.45; color: var(--la-muted); }
+.la .a1-acc-body .a1-stage { top: 26%; bottom: 84px; }
+.la .a1-acc-panel .a1-pc.is-fill { top: auto; bottom: 0; aspect-ratio: 1.9; }   /* a fixed shape: only empty backdrop is ever cropped */
+.la .a1-acc-foot { position: absolute; left: 32px; right: 32px; bottom: 26px; z-index: 4; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.la .a1-acc-price { display: flex; flex-direction: column; font-size: 15px; color: var(--la-muted); font-variant-numeric: tabular-nums; }
+.la .a1-acc-price strong { font-weight: 650; color: var(--hs-ink); }
+.la .a1-acc-price small { margin-top: 3px; font-size: 13px; color: var(--la-meta); }
+/* the open panel's "Shop ..." as a sleek button (owner, 2026-12-01: "Can that be like a sleek button?"): a small Forest
+   pill with an arrow that moves on hover, the same button for the packs panel's "Start ..." */
+.la .a1-acc-go, .la .a1-pk.is-panel .a1-pk-go {
+  display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 18px 0 20px; border-radius: 999px;
+  background: var(--la-forest); color: #fff; font-size: 14px; font-weight: 600; letter-spacing: 0.005em; white-space: nowrap;
+  text-decoration: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 18px -10px rgba(16, 40, 29, 0.7);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+.la .a1-acc-go::after, .la .a1-pk.is-panel .a1-pk-go::after {
+  content: ""; width: 14px; height: 14px; flex: none; background: currentColor; transition: transform 0.25s var(--la-ease);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 4l4 4-4 4' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M9 4l4 4-4 4' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.la .a1-acc-go:hover, .la .a1-pk.is-panel .a1-pk-go:hover { background: var(--la-pine); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 22px -10px rgba(16, 40, 29, 0.8); }
+.la .a1-acc-go:hover::after, .la .a1-pk.is-panel .a1-pk-go:hover::after { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) { .la .a1-acc-go::after, .la .a1-pk.is-panel .a1-pk-go::after { transition: none; } }
+.la .a1-acc-go:focus-visible, .la .a1-acc-title:focus-visible { outline: 3px solid var(--la-forest); outline-offset: 3px; border-radius: 4px; }
+/* the packs panel: the stepper, tall */
+.la .a1-pk.is-panel { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr) auto; padding: 28px 32px 24px; }
+.la .a1-pk.is-panel .a1-pk-text { grid-column: 1 / 3; }
+.la .a1-pk.is-panel .a1-pk-title { font-size: clamp(26px, 2.1vw, 32px); letter-spacing: -0.026em; }
+.la .a1-pk.is-panel .a1-pk-stage { grid-column: 1 / 3; grid-row: 2; margin: 0 -32px; }
+.la .a1-pk.is-panel .a1-pk-nav { grid-column: 1; grid-row: 3; }
+.la .a1-pk.is-panel .a1-pk-go { grid-column: 2; grid-row: 3; align-self: center; font-size: 15px; }
+.la .a1-pk.is-panel .a1-set { inset: 2% 4% 4% 2%; }
+
+/* ---------- reduced motion and narrower windows ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .la .a1-acc-panel, .la .a1-acc-body { transition: none; }
+}
+@media (max-width: 1100px) {
+  .la .a1-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; height: auto; grid-auto-rows: 260px; }
+}
+
+/* The header lies over the first screen's photo, as on brawnandfox.com (owner, 2026-11-30, D-292; main session): the photo
+   starts under the 80 px bar, and the bar is a soft dark wash over it until the page scrolls on (header.css, body.la). */
+.la .la-hero { margin-top: -80px; height: clamp(640px, 100svh, 1120px); }

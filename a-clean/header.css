@@ -28,8 +28,10 @@
   border-radius: 999px; background: var(--fill); opacity: 0; transition: opacity 0.15s ease;
 }
 .look-a .hdr-item[data-menu] .hdr-trigger::before { right: -8px; }
-.look-a .hdr-trigger:hover::before, .look-a .hdr-item.is-open .hdr-trigger::before { opacity: 1; }
-.look-a .hdr-link { font-size: 16px; font-weight: 500; line-height: 16px; letter-spacing: -0.005em; color: var(--ink); text-decoration: none; }
+.look-a .hdr-trigger:hover::before, .look-a .hdr-item.is-open .hdr-trigger::before { opacity: 0; }   /* version 1: no pill; the word underlines instead */
+.look-a .hdr-link { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 9px; text-decoration-color: transparent; transition: text-decoration-color 0.15s ease; }
+.look-a .hdr-trigger:hover .hdr-link, .look-a .hdr-item.is-open .hdr-link { text-decoration-color: var(--accent); }
+.look-a .hdr-link { font-size: 16px; font-weight: 550; line-height: 16px; letter-spacing: -0.005em; color: var(--ink); text-decoration: none; }
 .look-a .hdr-link[aria-current="page"] { font-weight: 650; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; text-decoration-color: var(--accent); }
 .look-a .hdr-toggle {
   position: relative; display: inline-flex; align-items: center; justify-content: center;
@@ -47,8 +49,8 @@
   position: absolute; top: calc(100% + 9px); left: var(--side); right: var(--side); z-index: 5;   /* 8px below the hairline (100% ends inside the border) */
   display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto; column-gap: 40px;
   padding: 24px 24px 24px 36px;
-  color: var(--ink); background: #fff; border-radius: var(--radius-l);
-  box-shadow: 0 0 0 1px rgba(18, 52, 42, 0.08), 0 30px 70px -24px rgba(18, 52, 42, 0.35);
+  color: var(--ink); background: #fff; border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(18, 52, 42, 0.10), 0 24px 48px -28px rgba(18, 52, 42, 0.30);
   opacity: 0; visibility: hidden; transform: translateY(-6px);
   transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s linear 0.16s;
 }
@@ -57,7 +59,7 @@
 .look-a .hdr-rows { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .look-a .hdr-row {
   display: flex; flex-direction: column; gap: 2px; padding: 11px 16px; margin: 0 -16px;
-  border-radius: 14px; color: var(--ink); text-decoration: none; transition: background 0.15s ease;
+  border-radius: 8px; color: var(--ink); text-decoration: none; transition: background 0.15s ease;
 }
 .look-a .hdr-row.is-active { background: var(--fill); }
 .look-a .hdr-name { font-size: 19px; font-weight: 600; letter-spacing: -0.012em; line-height: 1.2; }
@@ -72,7 +74,7 @@
 .look-a .hdr-foot a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .look-a .hdr-stage {
   position: relative; grid-column: 2; grid-row: 1 / span 2; display: block; overflow: hidden;
-  border-radius: 20px; background: var(--stage);
+  border-radius: 10px; background: var(--stage);
 }
 .look-a .hdr-stage img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
@@ -88,11 +90,11 @@
 .look-a .hdr-search input {
   width: 196px; height: 40px; padding: 0 16px 0 40px;
   font: 500 15px/1 inherit; font-family: inherit; color: var(--ink);
-  background: var(--fill); border: 1px solid transparent; border-radius: 999px;
+  background: #fff; border: 1px solid #D5DDD8; border-radius: 999px;
   -webkit-appearance: none; appearance: none; transition: background 0.15s ease, border-color 0.15s ease;
 }
 .look-a .hdr-search input::placeholder { color: var(--muted); opacity: 1; }
-.look-a .hdr-search input:hover { background: #E9EDEC; }
+.look-a .hdr-search input:hover { border-color: #AEBBB4; }
 .look-a .hdr-search input:focus { background: #fff; border-color: var(--control-line); outline: none; }
 .look-a .hdr-search input:focus-visible { outline: 3px solid color-mix(in srgb, var(--focus) 55%, transparent); outline-offset: 2px; }
 .look-a .hdr-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
@@ -116,3 +118,77 @@
   .look-a .hdr-logo { margin-right: 0; }
   .look-a .hdr-actions { margin-left: 0; }
 }
+
+/* Footer, look A "Light": the page ends on the deep green of round 1's version 2 (the owner liked it). Same markup and
+   links; the word mark is type, not the logo (the logo stays on light grounds only). */
+.look-a .footer { margin-top: 0; padding: 72px 0 32px; border-top: 0; background: #0A2019; color: #fff; }
+.look-a .footer .brand { color: #fff; font-size: 22px; font-weight: 650; letter-spacing: -0.025em; }
+.look-a .footer-brand p, .look-a .footer .placeholder { color: #B3C1B8; font-size: 15px; }
+.look-a .footer nav { gap: 12px; }
+.look-a .footer nav h2 { margin-bottom: 6px; font-size: 14px; font-weight: 600; color: #fff; }
+.look-a .footer nav a { font-size: 15px; color: #B3C1B8; }
+.look-a .footer nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.look-a .footer a:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.8); outline-offset: 3px; }
+.look-a .footer-base { margin-top: 64px; border-top: 1px solid rgba(255, 255, 255, 0.12); color: #8FA096; }
+
+/* ---------- Home page only (owner, 2026-11-30): the header is dark over the first screen and light below it, as on
+   brawnandfox.com. Dark is the default here; home-a3.js adds .is-light once the first screen has scrolled up under the
+   bar. The logo is the same file drawn exactly white (the owner's pick: "White version on dark"). The Shop menu keeps
+   opening light. Other pages keep today's light header. ---------- */
+body.la .hdr { transition: top 0.2s ease, padding-top 0.2s ease, background-color 0.35s ease, border-color 0.35s ease; }
+body.la .hdr:not(.is-light) { background: rgba(14, 42, 33, 0.94); border-bottom-color: rgba(255, 255, 255, 0.1); }
+body.la .hdr .hdr-logo img { transition: height 0.2s ease, filter 0.35s ease; }
+body.la .hdr:not(.is-light) .hdr-logo img { filter: brightness(0) invert(1); }
+body.la .hdr .hdr-link, body.la .hdr .hdr-toggle, body.la .hdr .icon-btn, body.la .hdr .cart-link {
+  transition: color 0.35s ease, background-color 0.15s ease, text-decoration-color 0.15s ease;
+}
+body.la .hdr:not(.is-light) .hdr-link { color: #fff; }
+body.la .hdr:not(.is-light) .hdr-trigger:hover .hdr-link, body.la .hdr:not(.is-light) .hdr-item.is-open .hdr-link { text-decoration-color: #fff; }
+body.la .hdr:not(.is-light) .hdr-toggle { color: rgba(255, 255, 255, 0.78); }
+body.la .hdr:not(.is-light) .hdr-item.is-open .hdr-toggle { color: #fff; }
+body.la .hdr:not(.is-light) .icon-btn, body.la .hdr:not(.is-light) .cart-link { color: #fff; }
+body.la .hdr:not(.is-light) .icon-btn:hover, body.la .hdr:not(.is-light) .cart-link:hover { background: rgba(255, 255, 255, 0.12); }
+body.la .hdr:not(.is-light) .cart-count { background: #fff; color: #12342A; }
+body.la .hdr:not(.is-light) .hdr-search svg { color: rgba(255, 255, 255, 0.74); }
+body.la .hdr:not(.is-light) .hdr-search input { color: #fff; background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.26); }
+body.la .hdr:not(.is-light) .hdr-search input::placeholder { color: rgba(255, 255, 255, 0.72); }
+body.la .hdr:not(.is-light) .hdr-search input:hover { border-color: rgba(255, 255, 255, 0.5); }
+body.la .hdr:not(.is-light) .hdr-search input:focus { color: var(--ink); background: #fff; border-color: #fff; }
+body.la .hdr:not(.is-light) .hdr-search:focus-within svg { color: var(--muted); }
+body.la .hdr:not(.is-light) a:focus-visible, body.la .hdr:not(.is-light) button:focus-visible { outline-color: #fff; }
+body.la .hdr .hdr-search input { transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease; }
+@media (prefers-reduced-motion: reduce) {
+  body.la .hdr, body.la .hdr .hdr-logo img, body.la .hdr .hdr-link, body.la .hdr .icon-btn, body.la .hdr .cart-link, body.la .hdr .hdr-search input { transition: none; }
+}
+
+/* ---------- Footer (UI-01; the owner's pick, 2026-11-30: "Pine, with a bag tag"; refinement round, agent 3). On every
+   page: <footer class="footer ft"> holding the .ft-tag block. The rules above stay for the pages not yet updated. ---------- */
+.look-a .footer.ft { margin-top: 0; padding: 0; border: 0; background: none; color: inherit; }
+.look-a .ft-tag { position: relative; overflow: hidden; padding: clamp(64px, 10svh, 88px) 0 30px; background: #0A2019; color: #fff; }
+.look-a .ft-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) repeat(4, minmax(0, 1fr)); gap: 32px; }
+.look-a .ft nav { display: flex; flex-direction: column; gap: 11px; }
+.look-a .ft nav h2 { margin: 0 0 6px; font-size: 14px; font-weight: 650; line-height: 1.3; letter-spacing: 0; color: #fff; }
+.look-a .ft nav a { font-size: 15px; line-height: 1.35; color: #B3C1B8; text-decoration: none; transition: color 0.15s ease; }
+.look-a .ft nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.look-a .ft a:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.85); outline-offset: 3px; }
+.look-a .ft-brand p { max-width: 22em; margin-top: 14px; font-size: 15px; line-height: 1.5; color: #B3C1B8; }
+.look-a .ft-brand p:first-of-type { margin-top: 26px; }
+.look-a .ft-base { display: flex; justify-content: space-between; gap: 24px; margin-top: clamp(40px, 7svh, 64px); padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.14); font-size: 13px; color: #93A79B; }
+.look-a .ft-legal { display: flex; gap: 24px; }
+.look-a .ft-soon { cursor: help; }   /* Privacy policy and Terms: Shopify's own pages (SH-7, SH-8), linked when the store exists */
+/* the logo on a white bag tag, as drawn; it swings a little under the pointer */
+.look-a .ft-tagcard {
+  position: relative; display: inline-flex; align-items: center; padding: 20px 26px 20px 50px; border-radius: 14px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F1F4F2 100%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 22px 34px -20px rgba(0, 0, 0, 0.7);
+  transform: rotate(-4deg); transform-origin: 22px 50%; transition: transform 0.9s cubic-bezier(.3, 1.6, .4, 1);
+}
+.look-a .ft-tagcard img { display: block; width: auto; height: 40px; }
+.look-a .ft-tagcard:hover { transform: rotate(1.5deg); }
+.look-a .ft-hole { position: absolute; top: 50%; left: 17px; width: 15px; height: 15px; margin-top: -7.5px; border-radius: 50%; background: #0A2019; box-shadow: 0 0 0 2.5px #C3CEC8, inset 0 2px 3px rgba(0, 0, 0, 0.5); }
+.look-a .ft-strap { position: absolute; left: 4px; bottom: calc(50% - 3px); width: 26px; height: 58px; border: 3px solid #5E7D6C; border-bottom-color: transparent; border-radius: 14px 14px 0 0; transform: rotate(-14deg); transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: reduce) { .look-a .ft-tagcard { transition: none; } }
+@media (max-width: 1000px) { .look-a .ft-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Over the first screen's photo the dark header is a wash, not a solid bar (main session, D-292). */
+body.la .hdr:not(.is-light) { background: linear-gradient(rgba(10, 30, 22, 0.6) 0%, rgba(10, 30, 22, 0.34) 58%, rgba(10, 30, 22, 0) 100%); border-bottom-width: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }

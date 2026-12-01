@@ -91,3 +91,39 @@
 
 /* Review bar: a divider before this page's own views (review only). */
 .look-a.app .review-switch .review-sep { width: 1px; margin: 6px 4px; background: rgba(255, 255, 255, 0.28); }
+
+/* Straight Down's worn photos beside the stage (D-176, D-203; as the hat and towel pages', D-148): a column of thumbnails
+   left of the stage, your design first, then the garment worn, front and back (apparel.js). A photo covers the stage,
+   shown whole and plain, with its own note; the close-up, the chip and the sides switch step aside. Scoped to the polo
+   page's stage (.garment-studio) because the towel pages load this file too. */
+.look-a .garment-real, .look-a .garment-studio .photo-chip { display: none; }
+.look-a .garment-studio.is-real .garment-real {
+  display: block; position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%;
+  object-fit: contain; padding: 24px 24px 64px; box-sizing: border-box; border-radius: inherit; background: var(--stage);
+}
+.look-a .garment-studio.is-real .photo-chip {
+  display: inline-flex; position: absolute; top: 20px; left: 20px; z-index: 3; margin: 0; padding: 6px 12px;
+  background: rgba(255, 255, 255, 0.82); border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--muted);
+}
+.look-a .garment-studio.is-real .stage-chip, .look-a .garment-studio.is-real .closeup, .look-a .garment-studio.is-real .view-seg { display: none; }
+.look-a .garment-studio .studio-status { z-index: 3; }
+.look-a .garment-views { display: flex; gap: 10px; margin-top: 12px; }
+.look-a .garment-views[hidden] { display: none; }
+.look-a .garment-view {
+  position: relative; width: 68px; height: 68px; padding: 0; overflow: hidden;
+  background: var(--stage); border: 2px solid transparent; border-radius: var(--radius-s); cursor: pointer;
+}
+.look-a .garment-view img { width: 100%; height: 100%; object-fit: cover; }
+.look-a .garment-view[data-garment-view="design"] img { object-fit: contain; }
+.look-a .garment-view:hover { border-color: var(--line); }
+.look-a .garment-view[aria-pressed="true"] { border-color: var(--accent); }
+.look-a .garment-view .view-tag {
+  position: absolute; left: 4px; right: 4px; bottom: 4px; padding: 2px 0; border-radius: 6px;
+  background: rgba(255, 255, 255, 0.88); color: var(--ink); font-size: 11px; font-weight: 600; text-align: center;
+}
+/* Desktop: the thumbnails stand in a column left of the stage, so the stage keeps its height above the bottom bar. */
+@media (min-width: 761px) {
+  .look-a .studio-col.has-shots { display: grid; grid-template-columns: 68px minmax(0, 1fr); gap: 12px; align-items: start; }
+  .look-a .studio-col.has-shots .garment-views { order: -1; flex-direction: column; margin-top: 0; }
+  .look-a .studio-col.has-shots .studio-note { grid-column: 2; }
+}

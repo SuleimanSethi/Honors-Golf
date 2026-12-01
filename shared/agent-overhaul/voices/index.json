@@ -1,0 +1,22 @@
+[
+  {
+    "id": "eleven-george",
+    "name": "Eleven v4: George"
+  },
+  {
+    "id": "eleven-matilda",
+    "name": "Eleven v4: Matilda"
+  },
+  {
+    "id": "gpt-cedar",
+    "name": "GPT: Cedar"
+  },
+  {
+    "id": "gemini-charon",
+    "name": "Gemini 3.8: Charon"
+  },
+  {
+    "id": "mai-grant",
+    "name": "Microsoft MAI 2.1: Grant"
+  }
+]

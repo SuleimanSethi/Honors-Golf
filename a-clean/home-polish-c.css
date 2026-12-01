@@ -1,0 +1,32 @@
+/* Home page polish, agent C: points 8, 9 (Shop the range pictures, Event packs peek and the verb Build). Every rule gated by html.pl-N (round 9, 2026-12-01). */
+
+/* ---------- 8 (pl-8): Shop the range's pictures ----------
+   The collapsed Hats tab shows the whole hat inside its tab (it was 108 px wide in a 72 px tab, cut at both edges by
+   a round fade). The photo's white ground still melts into the tab (multiply); a cut along the hat's outline drops
+   the edges of the neighbouring hats in the photo (a grey brim at its left, a green one at its right) and nothing of
+   the navy hat. The Event packs tab shows the pack's own goods (home-polish-c.js sets the picture). */
+html.pl-8 .a1-acc-panel.is-hats .a1-acc-tab { background-color: inherit; }   /* the tab is its own layer: multiply needs the panel's grey in it */
+html.pl-8 .a1-acc-panel.is-hats .a1-acc-peek.is-photo { width: 93%; }
+html.pl-8 .a1-acc-panel.is-hats .a1-acc-peek.is-photo img {
+  -webkit-mask-image: none; mask-image: none;
+  clip-path: polygon(0 79%, 7.5% 79%, 19.5% 63%, 19.5% 0, 95% 0, 95% 70%, 90.8% 73%, 90.8% 100%, 0 100%);
+}
+html.pl-8 .a1-acc-panel.is-packs .a1-acc-peek { width: 92%; }
+
+/* ---------- 9 (pl-9): Event packs ----------
+   (a) The card waiting on the right shows its own set, smaller and in lower light, under its name and price, where the
+   window shows it (before, only its words column showed: a blank slab); its goods start at the name's left edge
+   and end before the window's edge (home-polish-c.js measures --pl9-g, where its goods start in % of the set's width,
+   and --pl9-s, its scale: 0.6, or less for a wide set). Moving on, the set grows back into its place
+   as the card takes the main place. (b) One verb, Build: the words are home-polish-c.js's and home-a1.js's. */
+html.pl-9 .r3-card .a4-set {
+  transform-origin: 0 100%;
+  transition: transform .8s var(--a4-ease), opacity .8s var(--a4-ease);
+}
+html.pl-9 .r3-card:is([data-at="next"], [data-at="after"], [data-at="later"]) .a4-set {   /* its goods start under the name */
+  transform: translate(calc(clamp(28px, 2.8vw, 42px) - var(--r3-ci) - var(--pl9-g, 24) * var(--pl9-s, .5) * 1%), -6%) scale(var(--pl9-s, .5));
+  opacity: .58;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.pl-9 .r3-card .a4-set { transition: none; }
+}

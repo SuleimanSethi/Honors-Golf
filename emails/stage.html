@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage-change emails | Honors Golf Supply</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap">
+<link rel="stylesheet" href="stage.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<!-- UI-45 (C-P1b, D-127): the emails buyers get when their order moves to a stage they see (D-31). Ours, not Shopify's
+     own emails (D-88). A preview page: one email at a time in a plain inbox frame. Nothing is sent. -->
+<body class="pv">
+<header class="pv-bar">
+  <div class="pv-intro">
+    <h1 class="pv-title">Stage-change emails</h1>
+    <p class="pv-note">A preview of the email a buyer gets when their order moves to Received, In production or Shipped. Nothing is sent from this page. Chuck's own stages, Sent to vendor and On hold, send no email.</p>
+  </div>
+  <div class="pv-switches">
+    <div class="pv-switch">
+      <span class="pv-switch-label" id="sw-stage">Stage</span>
+      <div class="seg" role="group" aria-labelledby="sw-stage" data-switch="stage">
+        <button type="button" class="seg-btn" data-value="received">Received</button>
+        <button type="button" class="seg-btn" data-value="production">In production</button>
+        <button type="button" class="seg-btn" data-value="shipped">Shipped</button>
+      </div>
+    </div>
+    <div class="pv-switch">
+      <span class="pv-switch-label" id="sw-buyer">Buyer</span>
+      <div class="seg" role="group" aria-labelledby="sw-buyer" data-switch="buyer">
+        <button type="button" class="seg-btn" data-value="signed-in">Signed-in buyer</button>
+        <button type="button" class="seg-btn" data-value="guest">Guest</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="pv-main">
+  <article class="mailwin" aria-label="Email preview">
+    <header class="mailwin-head">
+      <h2 class="mailwin-subject" data-subject></h2>
+      <div class="mailwin-from">
+        <span class="mailwin-avatar" aria-hidden="true">H</span>
+        <div>
+          <p class="mailwin-sender"><strong data-sender-name></strong> <span class="mailwin-addr" data-sender-addr></span></p>
+          <p class="mailwin-to">To: <span data-to></span></p>
+        </div>
+      </div>
+    </header>
+    <div class="mailwin-body">
+      <div class="em" data-email></div>
+    </div>
+  </article>
+  <p class="pv-link-note" data-link-note></p>
+</main>
+
+<script src="stage.js"></script>
+</body>
+</html>

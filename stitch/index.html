@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stitch-file test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF; --ink:#12342A; --accent:#1F4A36; --muted:#4B655D; --fill:#F3F5F4; --line:#D0D7D5; --soft:#EFF2F1;
+  --cap:#23314A;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Figtree,-apple-system,"Helvetica Neue",sans-serif}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.page{display:grid;grid-template-columns:230px 1fr 300px;gap:28px;max-width:1400px;margin:0 auto;padding:22px 28px;height:100vh;min-height:600px}
+
+/* the rail */
+.rail{display:flex;flex-direction:column;gap:6px;min-height:0}
+.rail h1{font-size:20px;font-weight:700;margin:0 0 2px;letter-spacing:-.01em}
+.rail .lede{font-size:13px;color:var(--muted);margin:0 0 12px}
+.pick{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid transparent;background:none;border-radius:10px;padding:8px;cursor:pointer}
+.pick:hover{background:var(--fill)}
+.pick[aria-current="true"]{background:var(--soft);border-color:var(--line)}
+.pick .th{flex:none;width:46px;height:46px;border-radius:8px;background:var(--cap) center/82% no-repeat}
+.pick b{display:block;font-weight:600;font-size:14px}
+.pick span{display:block;font-size:12.5px;color:var(--muted)}
+.rail .ref{margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
+.rail .ref p{font-size:12px;color:var(--muted);margin:0 0 6px}
+
+/* the stage: the stitched look on cap fabric */
+.stage{position:relative;min-height:0;border-radius:18px;background-color:var(--cap);
+  background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,rgba(0,0,0,.035) 2px 4px);
+  display:grid;place-items:center;overflow:hidden;transition:background-color .25s}
+.stage img{max-width:78%;max-height:74%;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.caps{position:absolute;left:16px;bottom:14px;display:flex;gap:6px;align-items:center;background:rgba(255,255,255,.92);padding:6px 10px 6px 12px;border-radius:99px}
+.caps small{font-size:12px;color:var(--muted);margin-right:4px}
+.sw{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.18);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--accent)}
+.scale{position:absolute;right:16px;bottom:14px;font-size:12px;color:var(--muted);background:rgba(255,255,255,.92);padding:6px 12px;border-radius:99px}
+
+/* the facts */
+.facts{display:flex;flex-direction:column;min-height:0;overflow:auto}
+.facts h2{font-size:22px;font-weight:700;margin:2px 0 4px;letter-spacing:-.01em}
+.facts .what{margin:0 0 14px;color:var(--muted)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 16px;font-size:14px}
+dt{color:var(--muted)} dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.logo{display:flex;gap:12px;align-items:center;background:var(--fill);border-radius:12px;padding:10px;margin-bottom:14px}
+.logo img{width:64px;height:64px;object-fit:contain;background:#BFC6C4;border-radius:8px;padding:4px}
+.logo p{margin:0;font-size:13px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin:0 0 14px}
+.dl{display:flex;gap:8px;flex-wrap:wrap}
+.dl a{display:inline-flex;flex-direction:column;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:120px}
+.dl a:hover{border-color:var(--accent);background:var(--soft)}
+.dl a b{font-size:14px} .dl a span{font-size:12px;color:var(--muted)}
+.dl a.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.dl a.primary span{color:rgba(255,255,255,.8)}
+.dl a.primary:hover{background:var(--ink)}
+
+@media (max-width:1000px){
+  .page{grid-template-columns:1fr;height:auto}
+  .rail{flex-direction:row;flex-wrap:wrap}.rail h1,.rail .lede{width:100%}.rail .ref{margin:0;border:0;padding:0}
+  .stage{height:62vh}
+}
+@media (prefers-reduced-motion:reduce){.stage{transition:none}}
+</style>
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<div class="page">
+  <nav class="rail" aria-label="Test files">
+    <h1>Stitch-file test</h1>
+    <p class="lede">Three logos made into stitch files for Chuck's Melco, ready for him to stitch on a hat.</p>
+    <div id="tests"></div>
+    <div class="ref"><p>For comparison, a file Chuck's team made:</p><div id="ref"></div></div>
+  </nav>
+  <main class="stage" id="stage" aria-live="polite">
+    <img id="stitched" alt="">
+    <div class="caps" role="group" aria-label="Cap color"><small>Cap</small><span id="swatches"></span></div>
+    <div class="scale" id="scale"></div>
+  </main>
+  <aside class="facts">
+    <h2 id="name"></h2>
+    <p class="what" id="what"></p>
+    <dl id="dl"></dl>
+    <div class="logo"><img id="logo" alt="The logo it was made from"><p id="logoNote"></p></div>
+    <p class="note" id="note"></p>
+    <div class="dl" id="files"></div>
+  </aside>
+</div>
+<script>
+const R = 'results/final/';
+const TESTS = [
+  {id:'test1-cleveland', name:'Cleveland "CG"', short:'One thread, satin', cap:'#23314A',
+   what:'One thread. Smooth curved strokes in satin, the stitch used for lettering.',
+   size:'1.57 × 1.61 in', stitches:'1,340', threads:'1 (white)', trims:'2', kinds:'Satin',
+   logoNote:'Made from the cleaned-up Cleveland Golf logo. The ™ was left out: at this size it is too small to stitch.'},
+  {id:'test2-oakmont', name:'Oakmont "CO"', short:'Two threads, satin', cap:'#F4F4F1',
+   what:'Two threads, so one thread change. Strokes that cross each other, each laid as its own satin column.',
+   size:'1.97 × 1.91 in', stitches:'2,402', threads:'2 (green, brown)', trims:'6', kinds:'Satin',
+   logoNote:'Made from the cleaned-up Oakmont logo. The ® was left out: too small to stitch.'},
+  {id:'test3-bandon', name:'Bandon Dunes', short:'One thread, fill and satin', cap:'#23314A',
+   what:'One thread. Large solid shapes in filled stitches with a layer underneath, and one satin curve.',
+   size:'2.61 × 1.71 in', stitches:'2,252', threads:'1 (white)', trims:'4', kinds:'Fill and satin',
+   logoNote:'Made from the cleaned-up Bandon Dunes logo. The bird\'s eye is about 1 mm, too small to show in thread.'},
+];
+const REF = {id:'chuck-946172', name:'Chuck\'s file "WBT"', short:'946172.ofm, for comparison', cap:'#F4F4F1',
+   what:'The example Chuck sent on 10 Nov, read from his .ofm file and drawn the same way as the tests.',
+   size:'3.00 × 1.20 in', stitches:'3,637', threads:'—', trims:'—', kinds:'Satin',
+   logoNote:'Melco\'s own preview, stored inside his file.', ref:true};
+const CAPS = [['White','#F4F4F1'],['Navy','#23314A'],['Black','#1D1E20'],['Khaki','#C9B99A'],['Forest','#1F4A36']];
+
+let current = TESTS[0], capPick = null;
+try { capPick = localStorage.getItem('stitch-cap'); } catch (e) {}
+
+function pickButton(t){
+  const b = document.createElement('button');
+  b.className = 'pick'; b.type = 'button';
+  b.innerHTML = '<span class="th"></span><span><b></b><span></span></span>';
+  b.querySelector('.th').style.backgroundImage = 'url(' + R + t.id + '-stitched.png)';
+  b.querySelector('.th').style.backgroundColor = t.cap;
+  b.querySelector('b').textContent = t.name;
+  b.querySelector('span > span').textContent = t.short;
+  b.addEventListener('click', () => show(t));
+  t.btn = b; return b;
+}
+TESTS.forEach(t => document.getElementById('tests').appendChild(pickButton(t)));
+document.getElementById('ref').appendChild(pickButton(REF));
+
+const sw = document.getElementById('swatches');
+CAPS.forEach(([label, hex]) => {
+  const b = document.createElement('button');
+  b.className = 'sw'; b.type = 'button'; b.title = label; b.setAttribute('aria-label', label + ' cap');
+  b.style.background = hex; b.dataset.hex = hex;
+  b.addEventListener('click', () => { capPick = hex; try { localStorage.setItem('stitch-cap', hex); } catch (e) {} setCap(hex); });
+  sw.appendChild(b);
+});
+function setCap(hex){
+  document.documentElement.style.setProperty('--cap', hex);
+  sw.querySelectorAll('.sw').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.hex === hex)));
+}
+
+function show(t){
+  current = t;
+  [...TESTS, REF].forEach(x => x.btn.setAttribute('aria-current', String(x === t)));
+  const img = document.getElementById('stitched');
+  img.src = R + t.id + '-stitched.png'; img.alt = 'Stitched look of ' + t.name;
+  setCap(capPick || t.cap);
+  document.getElementById('scale').textContent = t.size + ' on the hat';
+  document.getElementById('name').textContent = t.name;
+  document.getElementById('what').textContent = t.what;
+  const rows = [['Size', t.size], ['Stitches', t.stitches], ['Threads', t.threads], ['Thread cuts', t.trims], ['Stitch kinds', t.kinds]];
+  document.getElementById('dl').innerHTML = rows.map(r => '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>').join('');
+  document.getElementById('logo').src = R + t.id + '-logo.png';
+  document.getElementById('logoNote').textContent = t.logoNote;
+  const files = document.getElementById('files'), note = document.getElementById('note');
+  if (t.ref) {
+    note.textContent = 'His file is Melco\'s own .ofm. Our files are .exp (Melco\'s stitch format) and .dst; Melco\'s machines open both.';
+    files.innerHTML = '';
+  } else {
+    note.textContent = 'Each test comes in both formats Melco\'s machines open. The .exp is Melco\'s own and keeps the thread cuts exactly; the .dst is the standard every machine reads.';
+    files.innerHTML = '<a class="primary" href="' + R + t.id + '.exp" download><b>Download .exp</b><span>Melco\'s own format</span></a>' +
+                      '<a href="' + R + t.id + '.dst" download><b>Download .dst</b><span>Tajima, the standard</span></a>';
+  }
+}
+const all = [...TESTS, REF];
+show(all.find(t => location.hash === '#' + t.id) || TESTS[0]);
+all.forEach(t => t.btn.addEventListener('click', () => history.replaceState(null, '', '#' + t.id)));
+</script>
+</body>
+</html>

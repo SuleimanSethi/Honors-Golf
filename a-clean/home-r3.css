@@ -1,0 +1,218 @@
+/* Home page, round 3, agent 3 (task 43.1): Featured picks (section 3) and Event packs (section 4).
+   Featured picks: the same studio shelf, a size up (owner, 2026-12-01: "make the section a little bigger"): wider
+   places, a taller stage, larger products and words; still one screen at 1440 x 680 below the 80 px header.
+   Event packs: design 2, the set with the pack beside it (the owner's pick), in three variations, each a plainer way
+   to step through the eight packs (owner, 2026-12-01: the switcher "is not very prominent"). home-a4.css keeps the set,
+   the labels, the info and the preview; home-a4.js draws them. Round 4 adds variation 4, a card per pack coming in from
+   the right (owner, 2026-12-01), run by home-r3.js. Look A's inks, Figtree. */
+
+/* ---------- 3. Featured picks: a size up ---------- */
+.xb .a4-feat.r3-feat {
+  --a4-stage: clamp(264px, calc(100svh - 356px), 440px);
+  --a4-pad: clamp(6px, 1.4svh, 18px);
+}
+.xb .r3-feat .b-head { margin-bottom: clamp(10px, 1.6svh, 26px); }
+.xb .r3-feat .b-feat-item { flex-basis: clamp(276px, 22.4vw, 420px); padding-right: clamp(20px, 1.8vw, 30px); }
+.xb .r3-feat .b-feat-stage .p { height: calc(var(--h, 60) * .96%); bottom: 5.5%; }
+.xb .r3-feat .b-feat-stage .p::after { bottom: -8px; height: 18px; }
+.xb .r3-feat .b-feat-name { font-size: 18px; }
+.xb .r3-feat .b-feat-kind { margin-top: 3px; font-size: 14px; }
+.xb .r3-feat .a4-buy { margin-top: 9px; }
+.xb .r3-feat .b-feat-price { font-size: 16px; }
+.xb .r3-feat .a4-buy .b-dots i { width: 13px; height: 13px; }
+.xb .r3-feat .b-feat-foot { margin-top: clamp(2px, 1svh, 14px); }
+
+/* ---------- 4. Event packs: shared ---------- */
+.la .r3-packs { --r3-info: clamp(286px, 24vw, 352px); --r3-ring: rgba(18, 52, 42, .14); }
+.la .r3-packs.la-section { --a4-h: clamp(400px, calc(100svh - 232px), 640px); }
+.la .r3-v .a4-stage { grid-template-columns: minmax(0, 1fr) var(--r3-info); }
+.la .r3-v .a4-info { padding-left: 20px; }
+.la .r3-packs :focus-visible { outline: 3px solid color-mix(in srgb, var(--a4-forest) 60%, transparent); outline-offset: 3px; }
+.la .r3-packs button { -webkit-tap-highlight-color: transparent; }
+
+/* ---------- variation 2: large arrows on the set's edges, each naming the pack on that side ----------
+   The products keep to the middle of the set; the arrows have the two edges to themselves. */
+.la .r3-edges { --r3-gut: clamp(112px, 9vw, 150px); }
+.la .r3-edges .a4-floor { left: var(--r3-gut); right: var(--r3-gut); }
+.la .r3-edges .a4-info { padding-left: 12px; }
+.la .r3-at { margin: 0 0 12px; font-size: 14px; font-weight: 500; color: var(--a4-meta); font-variant-numeric: tabular-nums; }
+.la .r3-edge {
+  position: absolute; top: 48%; z-index: 9; display: flex; flex-direction: column; align-items: center; width: var(--r3-gut);
+  padding: 0; font: inherit; color: var(--a4-ink); background: none; border: 0; cursor: pointer; translate: 0 -50%;
+}
+.la .r3-edge.is-prev { left: 0; }
+.la .r3-edge.is-next { right: 0; }
+.la .r3-edge-btn {
+  display: flex; align-items: center; justify-content: center; width: clamp(58px, 4.6vw, 70px); aspect-ratio: 1; margin-bottom: 12px;
+  color: var(--a4-ink); background: #fff; border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--r3-ring), 0 16px 30px -18px rgba(14, 30, 24, .5);
+  transition: background-color .25s ease, color .25s ease, box-shadow .25s ease;
+}
+.la .r3-edge-btn svg { transition: translate .35s var(--a4-ease); }
+.la .r3-edge-name { font-size: 15px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; white-space: nowrap; }
+.la .r3-edge-price { margin-top: 2px; font-size: 13.5px; color: var(--a4-muted); font-variant-numeric: tabular-nums; }
+.la .r3-edge:hover .r3-edge-btn { color: #fff; background: var(--a4-ink); box-shadow: 0 0 0 1px var(--a4-ink), 0 18px 32px -18px rgba(14, 30, 24, .6); }
+.la .r3-edge.is-prev:hover svg { translate: -2px 0; }
+.la .r3-edge.is-next:hover svg { translate: 2px 0; }
+.la .r3-edge:focus-visible { outline: 0; }
+.la .r3-edge:focus-visible .r3-edge-btn { outline: 3px solid color-mix(in srgb, var(--a4-forest) 60%, transparent); outline-offset: 3px; }
+.la .r3-edge:active .r3-edge-btn { transform: scale(.96); }
+
+/* ---------- variation 1: the eight sets in small pictures under the stage, each with its name and price ---------- */
+.la .r3-thumbs { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: clamp(10px, 1.8svh, 18px); }
+.la .r3-thumbs .a4-name { margin-top: auto; }   /* the name stays with its price, low beside the set */
+.la .r3-thumbs .a4-info .a4-price { margin-top: clamp(12px, 2svh, 18px); }
+.la .r3-strip { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(8px, .9vw, 14px); }
+.la .r3-tile {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 8px; row-gap: 7px; min-width: 0;
+  padding: 0; font: inherit; text-align: left; color: var(--a4-meta); background: none; border: 0; cursor: pointer;
+}
+.la .r3-mini {
+  position: relative; grid-column: 1 / -1; display: block; height: clamp(56px, 9.4svh, 92px); overflow: hidden;
+  border-radius: 12px; background: radial-gradient(130% 100% at 50% 12%, #FBFBFC 0%, #F1F2F4 48%, #E3E5E9 100%);
+  box-shadow: inset 0 0 0 1px rgba(18, 52, 42, .06); transition: box-shadow .3s ease;
+}
+.la .r3-mini-floor { position: absolute; inset: 0; }
+.la .r3-mini .a4-p { height: min(calc(var(--h) * 1.42), 84%); }
+.la .r3-mini .a4-p img { filter: none; }
+.la .r3-mini .a4-p::after { bottom: -2px; height: 5px; filter: blur(1px); }
+.la .r3-tile-name { min-width: 0; overflow: hidden; font-size: 13.5px; font-weight: 600; letter-spacing: -.005em; white-space: nowrap; text-overflow: ellipsis; transition: color .25s ease; }
+.la .r3-tile-price { font-size: 13px; font-variant-numeric: tabular-nums; }
+.la .r3-tile:hover .r3-mini { box-shadow: inset 0 0 0 1px rgba(18, 52, 42, .32); }
+.la .r3-tile:hover .r3-tile-name, .la .r3-tile[aria-pressed="true"] .r3-tile-name { color: var(--a4-ink); }
+.la .r3-tile[aria-pressed="true"] .r3-mini { box-shadow: inset 0 0 0 2px var(--a4-forest); }
+.la .r3-tile[aria-pressed="true"] .r3-tile-price { color: var(--a4-forest); font-weight: 600; }
+.la .r3-tile:focus-visible { outline: 0; }
+.la .r3-tile:focus-visible .r3-mini { outline: 3px solid color-mix(in srgb, var(--a4-forest) 60%, transparent); outline-offset: 2px; }
+
+/* ---------- variation 3: a large pack number over an eight-step track ---------- */
+.la .r3-dial {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "num btns" "track track";
+  align-items: end; row-gap: clamp(12px, 2svh, 18px); margin-bottom: clamp(18px, 3.4svh, 30px);
+}
+.la .r3-num { grid-area: num; display: flex; align-items: baseline; gap: 10px; margin: 0; line-height: .78; }
+.la .r3-num span {
+  display: inline-block; font-size: clamp(78px, calc(24px + 8.6svh), 116px); font-weight: 300; letter-spacing: -.055em;
+  color: var(--a4-forest); font-variant-numeric: tabular-nums;
+}
+.la .r3-num small { font-size: 15px; font-weight: 500; color: var(--a4-meta); }
+.la .r3-dial-btns { grid-area: btns; display: flex; gap: 8px; padding-bottom: 2px; }
+.la .r3-dial-btn {
+  display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; color: var(--a4-ink);
+  background: #fff; border: 0; border-radius: 50%; box-shadow: 0 0 0 1px var(--r3-ring), 0 10px 22px -16px rgba(14, 30, 24, .5); cursor: pointer;
+  transition: background-color .25s ease, color .25s ease;
+}
+.la .r3-dial-btn:hover { color: #fff; background: var(--a4-ink); }
+.la .r3-track { grid-area: track; position: relative; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.la .r3-mark { position: relative; height: 26px; padding: 0; background: none; border: 0; cursor: pointer; }
+.la .r3-mark::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px;
+  background: rgba(18, 52, 42, .2); transition: background-color .3s ease, height .3s var(--a4-ease), margin .3s var(--a4-ease);
+}
+.la .r3-mark:hover::before { background: rgba(18, 52, 42, .34); }
+.la .r3-mark[aria-pressed="true"]::before { height: 6px; margin-top: -3px; background: var(--a4-forest); }
+.la .r3-mark:focus-visible { outline-offset: 0; border-radius: 4px; }
+.la .r3-tip {
+  position: absolute; left: 50%; top: calc(100% + 4px); z-index: 3; padding: 6px 10px; translate: -50% 0;
+  font-size: 12.5px; font-weight: 600; line-height: 1.2; white-space: nowrap; color: #fff; background: var(--a4-ink); border-radius: 8px;
+  opacity: 0; pointer-events: none; transition: opacity .18s ease;
+}
+.la .r3-mark:nth-child(-n+2) .r3-tip { left: 0; translate: none; }
+.la .r3-mark:nth-child(n+7) .r3-tip { left: auto; right: 0; translate: none; }
+.la .r3-mark:hover .r3-tip, .la .r3-mark:focus-visible .r3-tip { opacity: 1; }
+
+/* motion: the large number turns over (from below going up the ladder, from above coming down) */
+@media (prefers-reduced-motion: no-preference) {
+  .la .r3-num span.is-turning { animation: r3-turn .55s var(--a4-ease) both; }
+}
+@keyframes r3-turn { from { opacity: 0; transform: translateY(calc(var(--from, 1) * .32em)); } to { opacity: 1; transform: none; } }
+
+/* ---------- variation 4 (round 4): cards from the right ----------
+   A card per pack. The pack on show fills the main place, lifted in full light; the next waits on its right, set back
+   (smaller, in lower light, in the main card's shadow) and running off the window's edge; the rest wait beyond it, and
+   the cards already seen step back out to the left. home-r3.js sets each card's place (data-at) and --r3-vw. */
+.la .r3-cards {
+  --r3-vw: 100vw;                                                              /* the window without its scrollbar */
+  --r3-col: calc(min(var(--r3-vw), var(--la-max)) - 2 * var(--la-pad));       /* the page's column (1216 px at 1440) */
+  --r3-in: calc((var(--r3-vw) - var(--r3-col)) / 2);                          /* its left edge (112 px at 1440) */
+  --r3-gap: clamp(16px, 1.5vw, 24px);
+  --r3-show: clamp(240px, 21vw, 330px);                                       /* how much of the waiting card shows */
+  --r3-cw: min(calc(var(--r3-vw) - var(--r3-in) - var(--r3-gap) - var(--r3-show)), calc(var(--r3-col) - 120px));
+  --r3-deck-h: clamp(360px, calc(100svh - 290px), 520px);
+  --r3-ci: clamp(318px, 25vw, 372px);                                         /* the words' column in a card */
+  height: auto;
+}
+.la .r3-deck {
+  position: relative; width: var(--r3-vw); height: var(--r3-deck-h); margin-left: calc((100% - var(--r3-vw)) / 2);
+  overflow-x: clip; overflow-y: visible; outline: 0; touch-action: pan-y;
+}
+.la .r3-card {
+  --x: 0px; --s: 1;
+  position: absolute; top: 0; left: var(--r3-in); z-index: 1; display: grid; grid-template-columns: var(--r3-ci) minmax(0, 1fr);
+  width: var(--r3-cw); height: 100%; overflow: hidden; isolation: isolate; border-radius: 24px;
+  /* studio light: a key light over the set, the sweep falling to a slightly darker floor */
+  background:
+    radial-gradient(46% 66% at 66% 34%, #FFFFFF 0%, rgba(255, 255, 255, 0) 74%),
+    linear-gradient(180deg, rgba(16, 34, 27, 0) 76%, rgba(16, 34, 27, .035) 100%),
+    linear-gradient(180deg, #FAFAFB 0%, #F2F3F5 54%, #E6E8EB 100%);
+  box-shadow: 0 1px 2px rgba(10, 30, 22, .04), 0 22px 40px -32px rgba(10, 30, 22, .3);
+  transform-origin: 0 50%;
+  transform: translateX(calc(var(--x) + var(--r3-drag, 0px))) scale(var(--s));
+  transition: transform .8s var(--a4-ease), opacity .5s ease, box-shadow .8s var(--a4-ease);
+}
+.la .r3-card::after {   /* lower light on a card that waits: deepest at its left, in the main card's shadow */
+  content: ""; position: absolute; inset: 0; z-index: 30; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(90deg, rgba(16, 36, 28, .1) 0%, rgba(16, 36, 28, .035) 18%, rgba(16, 36, 28, .025) 100%);
+  opacity: 1; transition: opacity .8s var(--a4-ease);
+}
+.la .r3-card[data-at="on"] {
+  z-index: 3; box-shadow: 0 1px 2px rgba(10, 30, 22, .06), 0 34px 56px -34px rgba(10, 30, 22, .42), 0 12px 24px -20px rgba(10, 30, 22, .16);
+}
+.la .r3-card[data-at="on"]::after { opacity: 0; }
+.la .r3-card[data-at="next"] { --x: calc(var(--r3-cw) + var(--r3-gap)); --s: .9; z-index: 2; cursor: pointer; }
+.la .r3-card[data-at="after"], .la .r3-card[data-at="later"] { --x: calc(var(--r3-cw) * 1.9 + var(--r3-gap) * 2); --s: .9; }
+.la .r3-card[data-at="later"], .la .r3-card[data-at="before"], .la .r3-card[data-at="gone"] { opacity: 0; pointer-events: none; }
+.la .r3-card[data-at="before"], .la .r3-card[data-at="gone"] { --x: calc(var(--r3-cw) * -.18); --s: .94; }
+.la .r3-card:not([data-at="on"]) > * { pointer-events: none; }
+@media (hover: hover) {
+  .la .r3-card[data-at="next"]:hover { --s: .915; }
+  .la .r3-card[data-at="next"]:hover::after { opacity: .55; }
+}
+
+/* the words: the name and price at the top, where the waiting card shows them; the total and the buttons below */
+.la .r3-card-info {
+  position: relative; z-index: 10; display: flex; flex-direction: column; min-width: 0;
+  padding: clamp(28px, 5svh, 46px) 4px clamp(26px, 4.6svh, 42px) clamp(28px, 2.8vw, 42px);
+}
+.la .r3-card-name { margin: 0; font-size: clamp(30px, calc(8px + 3.6svh), 42px); font-weight: 650; letter-spacing: -.035em; line-height: 1.02; }
+.la .r3-card-price { margin: clamp(10px, 1.8svh, 16px) 0 0; }
+.la .r3-card-price strong { font-size: clamp(24px, calc(4px + 3.3svh), 34px); font-weight: 600; color: var(--a4-forest); }
+.la .r3-card-more { margin-top: auto; transition: opacity .45s ease .3s; }
+.la .r3-card-more .a4-field { max-width: 22em; margin: 0 0 clamp(14px, 2.4svh, 20px); font-size: 14px; color: var(--a4-muted); text-wrap: balance; }
+.la .r3-card-more .a4-acts { flex-wrap: nowrap; }
+.la .r3-card-more .a4-acts .la-btn { padding: 0 19px; }
+.la .r3-card:not([data-at="on"]) .r3-card-more { opacity: 0; transition-delay: 0s; transition-duration: .2s; }
+
+/* the set: the card's right part; the goods a touch smaller than round 3's wider set, in the key light */
+.la .r3-card .a4-set { position: relative; inset: auto; min-width: 0; }
+.la .r3-card .a4-floor { top: 7%; }
+.la .r3-card .a4-p img { filter: drop-shadow(0 12px 14px rgba(18, 30, 26, .1)); }
+.la .r3-card .a4-p:not(.is-ball)::before {   /* the soft shadow the key light casts on the floor, behind and to the right */
+  content: ""; position: absolute; left: 50%; bottom: -9px; z-index: -2; width: 128%; height: 26px; translate: -42% 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(14, 30, 24, .13), rgba(14, 30, 24, 0)); filter: blur(5px);
+}
+.la .r3-card .a4-ann { transition: opacity .45s ease .35s; }
+.la .r3-card:not([data-at="on"]) .a4-ann { opacity: 0; transition-delay: 0s; transition-duration: .2s; }
+
+/* under the deck: where you are, and the arrows */
+.la .r3-deck-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: clamp(10px, 2svh, 18px); }
+.la .r3-deck-at { margin: 0; font-size: 15px; color: var(--a4-meta); font-variant-numeric: tabular-nums; }
+.la .r3-deck-at strong { font-weight: 650; color: var(--a4-ink); }
+.la .r3-deck-arrows { display: flex; gap: 10px; }
+
+.la .r3-deck:focus-visible .r3-card[data-at="on"] { outline: 3px solid color-mix(in srgb, var(--a4-forest) 60%, transparent); outline-offset: 4px; }
+.la .r3-cards.is-dragging .r3-deck { cursor: grabbing; user-select: none; }
+.la .r3-cards.is-dragging .r3-card { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .la .r3-card, .la .r3-card::after, .la .r3-card-more, .la .r3-card .a4-ann { transition: none; }
+}

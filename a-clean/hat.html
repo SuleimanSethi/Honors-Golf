@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="hat.css">
 <link rel="stylesheet" href="../shared/embroidery.css">
 <link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="../shared/cleanup.css">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 <meta name="robots" content="noindex, nofollow">
 </head>
@@ -28,20 +29,22 @@
       <ul class="hdr-rows">
        <li><a class="hdr-row" href="hat.html" aria-current="page" data-preview="hat"><span class="hdr-name">Hats</span><span class="hdr-note">Four styles, with your patch or embroidery</span></a></li>
        <li><a class="hdr-row" href="./" data-preview="ball"><span class="hdr-name">Golf balls</span><span class="hdr-note">Titleist or Callaway, by the dozen</span></a></li>
-       <li><a class="hdr-row" href="accessory.html" data-preview="tumbler"><span class="hdr-name">Tumblers</span><span class="hdr-note">Brawn &amp; Fox, Stanley or Corkcicle, laser-engraved</span></a></li>
-       <li><a class="hdr-row" href="apparel.html" data-preview="polo"><span class="hdr-name">Apparel</span><span class="hdr-note">Brand polos with your logo, priced by quote</span></a></li>
+       <li><a class="hdr-row" href="accessory.html" data-preview="tumbler"><span class="hdr-name">Drinkware</span><span class="hdr-note">Brawn &amp; Fox, printed in full color</span></a></li>
+       <li><a class="hdr-row" href="shop.html?c=apparel" data-nav="apparel" data-preview="polo"><span class="hdr-name">Apparel</span><span class="hdr-note">Straight Down polos, vests and quarter-zips, priced by quote</span></a></li>
        <li><a class="hdr-row" href="shop.html?c=towels" data-nav="towels" data-preview="towel"><span class="hdr-name">Towels</span><span class="hdr-note">Golf towels with your logo</span></a></li>
        <li><a class="hdr-row" href="shop.html?c=caddy-kit" data-nav="caddy-kit" data-preview="caddy-kit"><span class="hdr-name">Caddy Kit</span><span class="hdr-note">Bag essentials with your logo</span></a></li>
+       <li><a class="hdr-row" href="shop.html?c=gear" data-nav="gear" data-preview="gear"><span class="hdr-name">Gear</span><span class="hdr-note">Pinned speakers and rangefinders, Grooveit club brushes</span></a></li>
        <li><a class="hdr-row" href="packs.html" data-packs-link data-preview="packs"><span class="hdr-name">Event packs</span><span class="hdr-note">A ready-made mix for every player in the field</span></a></li>
       </ul>
       <p class="hdr-foot"><a href="shop.html" data-nav="all">Shop all products</a><a href="home.html#custom">How custom orders work</a></p>
       <a class="hdr-stage" href="hat.html" data-preview-stage aria-hidden="true" tabindex="-1">
        <img data-preview-img="hat" src="img/hat-origin-001.webp" alt="" style="--z:1">
        <img data-preview-img="ball" src="../shared/ball-titleist.webp" alt="" style="--z:1">
-       <img data-preview-img="tumbler" src="img/tumbler-brawn-and-fox-white-tile.webp" alt="" style="--z:1">
-       <img data-preview-img="polo" src="img/polo-white-yourlogo.webp" alt="" style="--z:1">
+       <img data-preview-img="tumbler" src="img/tumbler-brawn-and-fox-20oz-steel-tile.webp" alt="" style="--z:1">
+       <img data-preview-img="polo" src="img/sd-sullivan-polo-herb-tile.webp" alt="" style="--z:1">
        <img data-preview-img="towel" src="img/towel-bf-white-tile.webp" alt="" style="--z:1">
        <img data-preview-img="caddy-kit" src="img/caddy-bf-white-tile.webp" alt="" style="--z:1">
+       <img data-preview-img="gear" src="img/gear-dart-2-black.webp" alt="" style="--z:1">
        <img data-preview-img="packs" src="img/event-pack-items.webp" alt="" style="--z:1">
       </a>
      </div>
@@ -64,12 +67,14 @@
         <canvas class="hat-decor" width="2048" height="2048" data-hat-decor aria-hidden="true"></canvas>
         <div class="hat-canvas" data-hat-canvas tabindex="0" role="img" aria-label="Preview of your hat"></div>
         <img class="hat-photo" alt="" data-hat-photo>
-        <p class="photo-chip">Photo of the hat, before your decoration</p>
+        <canvas class="photo-decor" width="1200" height="1200" data-photo-decor aria-hidden="true"></canvas>
+        <p class="photo-chip" data-photo-chip>Photo of the hat</p>
         <p class="stage-chip"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/></svg><span>Preview approximates the finished <span data-deco-noun>patch</span></span></p>
         <div class="view-seg" role="group" aria-label="Views"><button type="button" data-view="front">Front</button><button type="button" data-view="side">Side</button><button type="button" data-view="back">Back</button></div>
         <p class="stage-hint"><span class="hint-ready">Drag to turn. Scroll to zoom.</span><span class="hint-loading">Loading the 3D hat&hellip;</span></p>
         <p class="notice stage-msg" data-hat-msg role="status" hidden><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18v.5"/></svg><span><strong>The 3D view couldn&rsquo;t load.</strong> Your <span data-deco-noun>patch</span> is shown on the right instead. Keep designing and order as normal.</span></p>
         <figure class="stage-patch" data-hat-patch aria-hidden="true"><canvas width="264" height="264"></canvas><figcaption>Your <span data-deco-noun>patch</span></figcaption></figure>
+        <div class="stage-spots"><figure class="stage-spot" data-hat-spot="side" aria-hidden="true" hidden><canvas width="264" height="148"></canvas><figcaption>Side</figcaption></figure><figure class="stage-spot" data-hat-spot="back" aria-hidden="true" hidden><canvas width="264" height="90"></canvas><figcaption>Back</figcaption></figure></div>
         <div class="studio-status"><span class="status-dot" data-out="status-dot"></span><span data-out="status-main">Not saved yet</span></div>
       </div>
       <div class="hat-views" role="group" aria-label="Pictures of the hat" data-hat-views hidden></div>
@@ -78,7 +83,7 @@
       <div class="panel-head">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="home.html">Home</a><span aria-hidden="true">/</span><a href="shop.html?c=hats">Hats</a><span aria-hidden="true">/</span><span aria-current="page" data-style-name>The Origin</span></nav>
         <h1 data-style-name>The Origin</h1>
-        <p class="lede" data-style-lede>A structured 5-panel rope hat in 29 colorways.</p>
+        <p class="lede" data-style-lede>A structured 5-panel rope hat in 25 colorways.</p>
         <div class="field colorway"><span class="label" id="colorway-label">Colorway: <span id="colorway-name">001 Slate / White Rope</span></span>
           <div class="swatches" role="group" aria-labelledby="colorway-label" data-colorways></div>
         </div>
@@ -116,6 +121,7 @@
     <div class="file-meta"><span class="file-name" id="file-name">pinecrest-logo.jpg</span><span class="hint" id="file-note">White background removed</span></div>
     <button type="button" class="text-btn" id="bg-toggle">Undo</button>
   </div>
+  <div class="cleanup" id="logo-cleanup" hidden></div><!-- the logo clean-up, UI-35 (shared/cleanup.js) -->
   <label class="upload-btn" for="logo-file"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span>Upload a different logo</span></label>
   <input class="visually-hidden" type="file" id="logo-file" accept=".png,.jpg,.jpeg,.svg,.pdf,image/png,image/jpeg,image/svg+xml,application/pdf">
   <span class="hint">PNG, JPG, SVG or PDF, up to 25 MB.</span>
@@ -140,6 +146,15 @@
 <div class="pane" data-pane="monogram" hidden>
   <div class="field"><label for="mono">Letters (1 to 3)</label><input id="mono" class="mono-input" type="text" maxlength="3" autocomplete="off" value="PGC"></div>
 </div>
+<!-- The lettering's width (D-255), for text and monograms embroidered on the front only (hat.js shows it). -->
+<div class="field" id="letter-size-field" hidden><span class="label" id="letter-size-label">Size: <span id="letter-size-name">Large, 4 in wide</span></span>
+  <div class="chips chips-3" role="group" aria-labelledby="letter-size-label">
+    <button type="button" class="chip letter-size" data-letter-size="small" aria-pressed="false"><span class="chip-title">Small</span><span class="chip-name">1.5 in wide</span></button>
+    <button type="button" class="chip letter-size" data-letter-size="medium" aria-pressed="false"><span class="chip-title">Medium</span><span class="chip-name">2.5 in wide</span></button>
+    <button type="button" class="chip letter-size" data-letter-size="large" aria-pressed="true"><span class="chip-title">Large</span><span class="chip-name">4 in wide</span></button>
+  </div>
+  <span class="hint" id="letter-size-hint" hidden></span>
+</div>
 </section>
 <section class="block" data-block="2" id="block-2" aria-labelledby="h-2" hidden>
 <h2 id="h-2">Your patch. <span id="details-q">Shape and colors.</span></h2>
@@ -149,6 +164,14 @@
     <button type="button" class="chip" data-shape="round" aria-pressed="true"><span class="chip-shape is-round" aria-hidden="true"></span><span class="chip-name">Round</span></button>
     <button type="button" class="chip" data-shape="square" aria-pressed="false"><span class="chip-shape is-square" aria-hidden="true"></span><span class="chip-name">Square</span></button>
     <button type="button" class="chip" data-shape="rect" aria-pressed="false"><span class="chip-shape is-rect" aria-hidden="true"></span><span class="chip-name">Rectangle</span></button>
+  </div>
+</div>
+<div class="field"><span class="label" id="size-label">Size: <span id="size-name">2 in</span></span>
+  <div class="chips patch-sizes" role="group" aria-labelledby="size-label">
+    <button type="button" class="chip patch-size" data-size="0" aria-pressed="false"><span class="chip-title">1 in</span></button>
+    <button type="button" class="chip patch-size" data-size="1" aria-pressed="false"><span class="chip-title">1.5 in</span></button>
+    <button type="button" class="chip patch-size" data-size="2" aria-pressed="false"><span class="chip-title">1.75 in</span></button>
+    <button type="button" class="chip patch-size" data-size="3" aria-pressed="true"><span class="chip-title">2 in</span></button>
   </div>
 </div>
 <div class="field"><span class="label" id="patch-label">Patch color: <span id="patch-name">Off-white</span></span>
@@ -173,7 +196,7 @@
   </div>
 </div>
 <div class="deco-group" data-deco-pane="embroidery" hidden>
-  <div class="field"><span class="label">Embroidery area</span><span class="hint" id="emb-area">Up to 4 &times; 2&frac14; in, centred on the front.</span></div>
+  <div class="field"><span class="label">Embroidery area</span><span class="hint" id="emb-area"><!-- hat.js fills in the size from AREA --></span></div>
 </div>
 <div class="lettering" id="lettering">
   <div class="field"><span class="label" id="lettering-label">Lettering</span>
@@ -201,14 +224,60 @@
      embroidered patch. -->
 <div class="emb-designer" data-embroidery-designer hidden></div>
 </section>
-<section class="block" data-block="3" id="block-3" aria-labelledby="h-3">
-<h2 id="h-3">Quantity. <span>The more you order, the less each hat costs.</span></h2>
-<div class="tiers" role="group" aria-label="Price breaks">
-  <button type="button" class="tier" data-tier="0" aria-pressed="false"><span class="tier-range">24 to 47 hats</span><span class="tier-price">$22</span><span class="tier-unit">each</span></button>
-  <button type="button" class="tier" data-tier="1" aria-pressed="true"><span class="tier-range">48 to 143 hats</span><span class="tier-price">$20</span><span class="tier-unit">each</span></button>
-  <button type="button" class="tier" data-tier="2" aria-pressed="false"><span class="tier-range">144 hats or more</span><span class="tier-price">$18</span><span class="tier-unit">each</span></button>
+<!-- More spots (D-168): embroidery on the side and over the back strap opening, after the front's details. Like Artwork
+     and the details it waits for the front's decoration (hat.js). Each spot's switch opens its own editor; hat.js fills
+     the hints (sizes and price), the lettering chips and the thread swatches. -->
+<section class="block" data-block="2" id="block-spots" aria-labelledby="h-spots" hidden>
+<h2 id="h-spots">More spots. <span>Embroidery on the side or the back.</span></h2>
+<div class="spots">
+  <div class="spot" data-spot="side">
+    <button type="button" class="spot-head" role="switch" aria-checked="false" aria-labelledby="spot-side-name" aria-describedby="spot-side-hint" data-spot-toggle>
+      <span class="spot-text"><span class="spot-name" id="spot-side-name">Side</span><span class="hint" id="spot-side-hint" data-spot-hint></span></span>
+      <span class="switch" aria-hidden="true"><span class="switch-knob"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+    </button>
+    <div class="spot-editor" data-spot-editor hidden>
+      <div class="seg" role="group" aria-label="What goes on the side">
+        <button type="button" data-spot-tab="logo" aria-pressed="true"><svg class="seg-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5L6 19.5"/></svg><span>Logo</span></button>
+        <button type="button" data-spot-tab="text" aria-pressed="false"><svg class="seg-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.5V5h14v1.5M12 5v14M9 19h6"/></svg><span>Text</span></button>
+        <button type="button" data-spot-tab="monogram" aria-pressed="false"><svg class="seg-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 15V9l3.5 4 3.5-4v6"/></svg><span>Monogram</span></button>
+      </div>
+      <p class="spot-logo" data-spot-pane="logo">Your logo (<span class="spot-logo-name" data-spot-logo-name>pinecrest-logo.jpg</span>), stitched in its own colors; a color that wouldn&rsquo;t show on this hat is stitched in <span data-spot-logo-thread>white thread</span>.</p>
+      <div class="field" data-spot-pane="text" hidden><label for="side-text">One line of text</label><input id="side-text" type="text" maxlength="20" autocomplete="off" data-spot-text><span class="hint count" data-spot-count>0 of 20 characters</span></div>
+      <div class="field" data-spot-pane="monogram" hidden><label for="side-mono">Letters (1 to 3)</label><input id="side-mono" class="mono-input" type="text" maxlength="3" autocomplete="off" data-spot-mono></div>
+      <p class="hint spot-empty" data-spot-empty hidden>Add text to include this spot. It isn&rsquo;t charged while it&rsquo;s empty.</p>
+      <div class="notice" data-spot-note role="status" hidden><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18v.5"/></svg><span>Long lines come out small on this spot, and small letters are hard to stitch cleanly. Shorter lines read better. You can still order it this way.</span></div>
+      <div class="spot-letters" data-spot-letters hidden>
+        <div class="field"><span class="label" id="side-lettering-label">Lettering</span><div class="chips" role="group" aria-labelledby="side-lettering-label" data-spot-fonts></div></div>
+        <div class="field"><span class="label" id="side-thread-label">Thread color: <span data-spot-thread-name>Forest</span></span><div class="swatches" role="group" aria-labelledby="side-thread-label" data-spot-threads></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="spot" data-spot="back">
+    <button type="button" class="spot-head" role="switch" aria-checked="false" aria-labelledby="spot-back-name" aria-describedby="spot-back-hint" data-spot-toggle>
+      <span class="spot-text"><span class="spot-name" id="spot-back-name">Back, over the strap opening</span><span class="hint" id="spot-back-hint" data-spot-hint></span></span>
+      <span class="switch" aria-hidden="true"><span class="switch-knob"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></span>
+    </button>
+    <div class="spot-editor" data-spot-editor hidden>
+      <div class="seg seg-2" role="group" aria-label="What goes over the strap opening">
+        <button type="button" data-spot-kind="arch" aria-pressed="true"><svg class="seg-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 0 1 16 0"/><path d="M9 17v-2M15 17v-2M12 17v-3"/></svg><span>Text arch</span></button>
+        <button type="button" data-spot-kind="logo" aria-pressed="false"><svg class="seg-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5L6 19.5"/></svg><span>Logo</span></button>
+      </div>
+      <div class="field" data-spot-pane="arch"><label for="back-text">One line, curved over the opening</label><input id="back-text" type="text" maxlength="20" autocomplete="off" data-spot-text><span class="hint count" data-spot-count>0 of 20 characters</span></div>
+      <p class="spot-logo" data-spot-pane="logo" hidden>Your logo (<span class="spot-logo-name" data-spot-logo-name>pinecrest-logo.jpg</span>), stitched in its own colors; a color that wouldn&rsquo;t show on this hat is stitched in <span data-spot-logo-thread>white thread</span>.</p>
+      <p class="hint spot-empty" data-spot-empty hidden>Add text to include this spot. It isn&rsquo;t charged while it&rsquo;s empty.</p>
+      <div class="notice" data-spot-note role="status" hidden><svg class="ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18v.5"/></svg><span>Long lines come out small on this spot, and small letters are hard to stitch cleanly. Shorter lines read better. You can still order it this way.</span></div>
+      <div class="spot-letters" data-spot-letters>
+        <div class="field"><span class="label" id="back-lettering-label">Lettering</span><div class="chips" role="group" aria-labelledby="back-lettering-label" data-spot-fonts></div></div>
+        <div class="field"><span class="label" id="back-thread-label">Thread color: <span data-spot-thread-name>Forest</span></span><div class="swatches" role="group" aria-labelledby="back-thread-label" data-spot-threads></div></div>
+      </div>
+    </div>
+  </div>
 </div>
-<p class="tier-hint" data-out="tier-hint" aria-live="polite">Add 96 more hats to pay $18 each.</p>
+</section>
+<section class="block" data-block="3" id="block-3" aria-labelledby="h-3">
+<h2 id="h-3">Quantity. <span>Bigger orders get a discount on the whole order.</span></h2>
+<p class="unit-price"><span class="unit-price-value" data-out="unit-price">$22</span> <span class="unit-price-unit">each</span></p>
+<p class="tier-hint" data-out="tier-hint">Orders from $2,500 get 2.5% off, from $5,000 5% off and from $10,000 7.5% off. Your cart takes it off.</p>
 <div class="qty-row">
   <div class="qty-left">
     <div class="stepper" role="group" aria-label="Quantity in hats">
@@ -245,8 +314,11 @@
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script src="../shared/cart.js"></script>
 <script src="../shared/hat-colorways.js"></script>
+<script src="../shared/hat-photo-fit.js"></script>
 <script src="../shared/embroidery.js"></script>
 <script src="../shared/hat.js"></script>
+<script src="../shared/pack-flow.js"></script><!-- pack mode (?pack=), before designer.js; changes nothing without it -->
+<script src="../shared/cleanup.js"></script><!-- the logo clean-up (UI-35), before designer.js -->
 <script src="../shared/designer.js"></script>
 <script type="module" src="../shared/hat3d.js"></script>
 <script src="header.js"></script>

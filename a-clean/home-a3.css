@@ -1,0 +1,139 @@
+/* Home page, agent 3, refinement round 2: Common questions (9) and the closing photo band (10). The footer's rules are
+   in header.css, which every page loads. Look A's tokens (home.css, .la): Pine, Forest, Mist, Dew, studio grey.
+   The owner's notes this round: "too cluttered", "I really don't like the lines", "I didn't ask for like a box". */
+
+/* ---------- 9. Common questions: the questions on the left, no rules between them; the answer on the right ---------- */
+.la .a3-faq { --a3-pad: clamp(104px, 14svh, 152px); position: relative; scroll-margin-top: calc(104px - var(--a3-pad)); }
+.la .a3-anchor { position: absolute; top: calc(var(--a3-pad) - 24px); left: 0; width: 1px; height: 1px; scroll-margin-top: 80px; }
+.la .a3-faq h2 { font-size: clamp(40px, 3.3vw, 52px); }
+.la .a3-faq-sub { margin-top: 12px; font-size: 17px; color: var(--la-muted); }
+.la .a3-faq-sub a { color: var(--hs-ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.la .a3-faq-sub a:hover { text-decoration-thickness: 2px; }
+.la .a3-faq .placeholder { color: var(--la-meta); }
+
+.la .a3-qs { padding: var(--a3-pad) 0; }
+.la .a3-qs-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(48px, 6vw, 112px); align-items: center; }
+.la .a3-qs-list { position: relative; display: flex; flex-direction: column; gap: clamp(0px, 0.3svh, 4px); margin-top: clamp(28px, 5svh, 48px); }
+.la .a3-qs-list [role="tab"] {
+  display: block; width: 100%; margin: 0; padding: clamp(7px, 1.1svh, 11px) 8px clamp(7px, 1.1svh, 11px) 34px;
+  font: 450 clamp(16px, 1.15vw, 18px)/1.35 inherit; font-family: inherit; text-align: left; letter-spacing: -0.01em;
+  color: var(--la-meta); background: none; border: 0; border-radius: 10px; transition: color 0.25s ease;
+}
+.la .a3-qs-list [role="tab"]:hover { color: var(--hs-ink); }
+.la .a3-qs-list [role="tab"][aria-selected="true"] { color: var(--hs-ink); font-weight: 600; }
+.la .a3-qs-list [role="tab"]:focus-visible { outline: 2px solid var(--la-forest); outline-offset: 2px; }
+/* the one marker: a real golf ball that rolls up or down to the open question */
+.la .a3-ball {
+  position: absolute; top: 0; left: 4px; z-index: 1; width: 18px; height: 18px; pointer-events: none;
+  transform: translate3d(0, var(--by, 0px), 0); transition: transform 0.7s cubic-bezier(.3, .8, .25, 1);
+  filter: drop-shadow(0 2px 1.5px rgba(10, 30, 22, 0.25));
+}
+.la .a3-ball img { display: block; width: 100%; height: 100%; transform: rotate(var(--br, 0deg)) scale(1.12); transition: transform 0.7s cubic-bezier(.3, .8, .25, 1); }
+.la .a3-ball.is-instant, .la .a3-ball.is-instant img { transition: none; }
+
+.la .a3-qs-stage { position: relative; display: grid; min-height: 0; }
+.la .a3-panel {
+  grid-area: 1 / 1; display: flex; flex-direction: column; min-height: 0;
+  visibility: hidden; opacity: 0; transform: translate3d(0, 10px, 0);
+  transition: opacity 0.3s ease, transform 0.45s var(--la-ease), visibility 0s linear 0.3s;
+}
+.la .a3-panel.is-shown { visibility: visible; opacity: 1; transform: none; transition: opacity 0.45s ease 0.1s, transform 0.6s var(--la-ease) 0.1s, visibility 0s; }
+.la .a3-ans h3 { color: var(--hs-ink); }
+.la .a3-ans p { color: var(--la-muted); }
+
+/* 1. the answer with one simple picture, on studio grey */
+.la .a3-qs-pic .a3-qs-stage { height: clamp(400px, calc(100svh - 230px), 580px); overflow: hidden; border-radius: 28px; background: var(--la-studio); }
+.la .a3-qs-pic .a3-panel { justify-content: space-between; }
+.la .a3-qs-pic .a3-ans { padding: 0 clamp(32px, 3.4vw, 52px) clamp(30px, 4.6svh, 48px); }
+.la .a3-qs-pic .a3-ans h3 { font-size: clamp(22px, 1.8vw, 28px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.la .a3-qs-pic .a3-ans p { max-width: 36em; margin-top: 10px; font-size: 16.5px; line-height: 1.6; }
+
+/* 2. the answer in large type, words only */
+.la .a3-qs-type .a3-ans { max-width: 30em; }
+.la .a3-qs-type .a3-ans h3 { font-size: clamp(34px, 3vw, 46px); font-weight: 500; letter-spacing: -0.032em; line-height: 1.1; text-wrap: balance; }
+.la .a3-qs-type .a3-ans p { max-width: 30em; margin-top: 20px; font-size: clamp(18px, 1.35vw, 20px); line-height: 1.6; }
+
+/* the pictures: one simple object each, no captions */
+.la .a3-fig { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 36px 36px 8px; }
+.la .a3-tray {
+  display: grid; grid-template-columns: repeat(8, clamp(26px, 2.5vw, 40px)); gap: clamp(6px, 0.6vw, 10px); padding: clamp(12px, 1.2vw, 18px);
+  border-radius: 16px; background: linear-gradient(#FFFFFF, #F4F6F5); box-shadow: 0 26px 40px -28px rgba(12, 28, 21, 0.45);
+}
+.la .a3-tray img { width: 100%; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(0 3px 2px rgba(12, 28, 21, 0.18)); }
+.la .a3-tiers { display: flex; align-items: flex-end; gap: 12px; height: clamp(130px, 22svh, 210px); }
+.la .a3-tiers span {
+  display: flex; flex-direction: column; gap: 4px; width: clamp(80px, 7vw, 108px); height: var(--h); padding: 12px 14px;
+  border-radius: 12px 12px 4px 4px; background: #fff; box-shadow: 0 16px 28px -20px rgba(12, 28, 21, 0.4);
+}
+.la .a3-tiers b { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; color: var(--hs-ink); font-variant-numeric: tabular-nums; }
+.la .a3-tiers small { font-size: 12px; color: var(--la-meta); }
+.la .a3-tiers span:last-child { background: var(--la-forest); }
+.la .a3-tiers span:last-child b { color: #fff; }
+.la .a3-tiers span:last-child small { color: rgba(255, 255, 255, 0.72); }
+.la .a3-sheet {
+  display: flex; flex-direction: column; gap: 10px; width: clamp(250px, 21vw, 300px); padding: 18px 20px; transform: rotate(-2deg);
+  border-radius: 12px; background: #fff; box-shadow: 0 24px 40px -24px rgba(12, 28, 21, 0.4); font-size: 13.5px; color: var(--hs-ink); font-variant-numeric: tabular-nums;
+}
+.la .a3-sheet b { font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+.la .a3-sheet > span:not(.a3-sheet-pay) { display: flex; justify-content: space-between; gap: 14px; }
+.la .a3-sheet em { font-style: normal; }
+.la .a3-sheet em + em { color: var(--la-muted); }
+.la .a3-sheet-pay { display: flex; align-items: center; justify-content: center; height: 38px; margin-top: 6px; border-radius: 999px; background: var(--la-forest); color: #fff; font-weight: 600; }
+.la .a3-cal { width: clamp(240px, 20vw, 280px); padding: 16px 18px 18px; border-radius: 14px; background: #fff; box-shadow: 0 24px 40px -24px rgba(12, 28, 21, 0.4); }
+.la .a3-cal b { display: block; margin-bottom: 10px; font-size: 16px; font-weight: 600; color: var(--hs-ink); }
+.la .a3-cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px 4px; }
+.la .a3-cal-days i { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1; font-style: normal; font-size: 12px; color: var(--la-muted); font-variant-numeric: tabular-nums; border-radius: 50%; }
+.la .a3-cal-days .is-need { background: var(--la-forest); color: #fff; font-weight: 700; }
+.la .a3-cal-days .is-need svg { position: absolute; left: 86%; bottom: 34%; width: 15px; height: 27px; color: var(--hs-ink); }
+.la .a3-files { display: flex; gap: 16px; }
+.la .a3-files span {
+  position: relative; display: flex; align-items: flex-end; justify-content: center; width: clamp(62px, 5.4vw, 78px); aspect-ratio: 4 / 5; padding-bottom: 12px;
+  border-radius: 8px 18px 8px 8px; background: #fff; box-shadow: 0 18px 30px -20px rgba(12, 28, 21, 0.4);
+  font-size: 13px; font-weight: 700; letter-spacing: 0.02em; color: var(--hs-ink);
+}
+.la .a3-files span::before { content: ""; position: absolute; top: 0; right: 0; width: 18px; height: 18px; border-radius: 0 18px 0 6px; background: var(--la-dew); }
+.la .a3-files span:nth-child(odd) { transform: rotate(-4deg) translateY(4px); }
+.la .a3-files span:nth-child(even) { transform: rotate(3deg); }
+.la .a3-patch { display: block; width: clamp(190px, 17vw, 250px); aspect-ratio: 1; object-fit: cover; border-radius: 20px; box-shadow: 0 24px 40px -26px rgba(12, 28, 21, 0.5); }
+.la .a3-track { display: flex; align-items: center; }
+.la .a3-track span { position: relative; padding: 10px 16px; border-radius: 999px; background: #fff; font-size: 13.5px; font-weight: 600; color: var(--la-meta); box-shadow: 0 12px 22px -14px rgba(12, 28, 21, 0.35); }
+.la .a3-track span + span { margin-left: 34px; }
+.la .a3-track span + span::before { content: ""; position: absolute; right: 100%; top: 50%; width: 34px; border-top: 1.5px dashed rgba(18, 52, 42, 0.26); }
+.la .a3-track .is-done { color: var(--hs-ink); }
+.la .a3-track .is-now { background: var(--la-forest); color: #fff; }
+.la .a3-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: min(100%, 440px); }
+.la .a3-ways span { display: flex; flex-direction: column; gap: 6px; padding: 22px; border-radius: 14px; background: #fff; box-shadow: 0 18px 30px -20px rgba(12, 28, 21, 0.4); }
+.la .a3-ways b { font-size: 16px; font-weight: 600; color: var(--hs-ink); }
+.la .a3-ways small { font-size: 13px; line-height: 1.4; color: var(--la-muted); }
+.la .a3-ways span:last-child { background: var(--la-forest); }
+.la .a3-ways span:last-child b { color: #fff; }
+.la .a3-ways span:last-child small { color: rgba(255, 255, 255, 0.72); }
+
+/* ---------- 10. Closing band: one layout (a full-width photo, the words on the left), five photos ---------- */
+.la .a3-close { position: relative; }
+.la .a3-cl { position: relative; overflow: hidden; height: clamp(460px, calc(100svh - 120px), 720px); background: #1A2219; color: #fff; }
+.la .a3-cl-media { position: absolute; inset: -10% 0; transform: translate3d(0, var(--py, 0px), 0); will-change: transform; }
+.la .a3-cl-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--op, 50% 50%); }
+.la .a3-cl::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to right, rgba(var(--la-shade), var(--sh1, 0.66)) 0%, rgba(var(--la-shade), var(--sh2, 0.36)) 38%, rgba(var(--la-shade), 0) 64%),
+    linear-gradient(to top, rgba(var(--la-shade), 0.32), rgba(var(--la-shade), 0) 42%);
+}
+.la .a3-cl-copy { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; height: 100%; }
+.la .a3-cl h2 { max-width: 8.6em; font-size: clamp(44px, 4.1vw, 64px); line-height: 1.04; color: #fff; }
+.la .a3-cl p { max-width: 24em; margin-top: 16px; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.5; color: rgba(255, 255, 255, 0.88); }
+.la .a3-cl .la-actions { margin-top: clamp(24px, 3.6svh, 32px); }
+.la .a3-cl-haze { --op: 80% 40%; --sh1: 0.7; --sh2: 0.42; }
+.la .a3-cl-last { --op: 62% 40%; --sh1: 0.5; --sh2: 0.22; }
+.la .a3-cl-pond { --op: 80% 45%; --sh1: 0.66; --sh2: 0.38; }
+.la .a3-cl-sun { --op: 70% 50%; --sh1: 0.74; --sh2: 0.46; }
+.la .a3-cl-approach { --op: 70% 55%; --sh1: 0.52; --sh2: 0.22; }
+
+@media (prefers-reduced-motion: reduce) {
+  .la .a3-cl-media { transform: none; }
+  .la .a3-ball, .la .a3-ball img, .la .a3-panel, .la .a3-panel.is-shown { transition: none; }
+}
+@media (max-width: 1000px) {
+  .la .a3-qs-grid { grid-template-columns: minmax(0, 1fr); }
+}

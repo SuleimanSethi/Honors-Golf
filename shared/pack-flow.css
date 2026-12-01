@@ -1,0 +1,82 @@
+/* Event packs, pack mode (UI-16 second version, task 27.1; D-182): the pack bar under the header and what pack mode
+   changes on a product page. Loaded only in pack mode (pack-flow.js adds it) and on pack.html; look A's tokens. */
+
+/* The pack bar: in the page's flow under the header (never over the product). Left, the pack and where the buyer is;
+   middle, the steps, the done ones showing what was designed; right, the price per player and Back. */
+.look-a .pk-bar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.look-a .pk-bar:empty { display: none; }
+.look-a .pk-bar-in {
+  max-width: 1280px; min-height: 64px; margin: 0 auto; padding: 10px 32px; box-sizing: border-box;
+  display: grid; grid-template-columns: minmax(180px, 1fr) auto minmax(180px, 1fr); align-items: center; gap: 24px;
+}
+.look-a .pk-where { display: flex; flex-direction: column; margin: 0; line-height: 1.25; }
+.look-a .pk-name { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+.look-a .pk-at { font-size: 13px; color: var(--muted); }
+
+.look-a .pk-trail { display: flex; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.look-a .pk-trail li { display: flex; align-items: center; gap: 6px; }
+.look-a .pk-trail li + li::before { content: ""; width: 14px; height: 1px; margin-right: 2px; background: var(--field-line); }
+.look-a .pk-chip {
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px 0 4px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; white-space: nowrap;
+}
+.look-a .pk-dot {
+  position: relative; width: 28px; height: 28px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%; border: 1px solid var(--control-line); font-size: 12px; font-weight: 700; color: var(--muted); background: var(--surface);
+}
+/* Where the buyer is: the one Forest piece of the bar. */
+.look-a .pk-trail .is-current .pk-chip { padding-right: 14px; background: var(--accent); color: var(--on-dark); font-weight: 700; }
+.look-a .pk-trail .is-current .pk-dot { border: 0; color: var(--accent); }
+/* Done: the product as designed, with a tick. */
+.look-a .pk-trail .is-done .pk-chip { color: var(--ink); background: var(--accent-soft); }
+.look-a .pk-trail .is-done .pk-chip:hover { background: #E2E8E6; }
+.look-a .pk-trail .is-done .pk-dot { border: 0; background: var(--stage); }
+.look-a .pk-trail .is-done .pk-dot img { width: 26px; height: 26px; border-radius: 50%; object-fit: contain; }
+.look-a .pk-check { position: absolute; right: -3px; bottom: -3px; width: 14px; height: 14px; padding: 1px; box-sizing: border-box; border-radius: 50%; background: var(--accent); color: var(--on-dark); box-shadow: 0 0 0 2px var(--surface); }
+
+.look-a .pk-side { display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
+.look-a .pk-price { display: flex; flex-direction: column; align-items: flex-end; margin: 0; font-size: 13px; color: var(--muted); line-height: 1.25; }
+.look-a .pk-price strong { color: var(--ink); font-size: 15px; }
+.look-a .pk-price .pk-players-n { font-size: 12px; }
+.look-a .pk-back { display: inline-flex; align-items: center; height: 40px; padding: 0 18px; font-size: 14px; text-decoration: none; }
+
+/* A product page in pack mode: the preview still fits between the header, the pack bar and the bottom bar
+   (style.css's 215px, plus the bar's 65px). */
+@media (min-width: 761px) {
+  body.in-pack.look-a .studio { height: clamp(360px, calc(100svh - 280px), 640px); }
+}
+/* The quantity is the players count: the stepper and its minimum give way to one line. */
+.look-a.in-pack #block-3 .qty-left > :not(.pk-qty) { display: none; }
+.look-a .pk-qty { margin: 0; font-size: 15px; color: var(--muted); }
+.look-a .pk-qty strong { color: var(--ink); font-size: 17px; }
+
+@media (max-width: 1100px) {
+  .look-a .pk-bar-in { grid-template-columns: 1fr auto; }
+  .look-a .pk-trail { grid-column: 1 / -1; grid-row: 2; overflow-x: auto; }
+}
+
+/* Embedded in the one-page pack (pack.html, task 27.1 third try): the designer alone, its own bottom bar with the one
+   Next button; the store's header, footer, breadcrumb, review bar, recent designs and Save design aren't shown. */
+.look-a.in-embed > header, .look-a.in-embed > .skip-link, .look-a.in-embed > .footer, .look-a.in-embed > .review-switch,
+.look-a.in-embed .panel .crumbs, .look-a.in-embed #recent-designs, .look-a.in-embed #save-design { display: none !important; }
+html:has(> body.in-embed) { overscroll-behavior: contain; }
+.look-a.in-embed .page { padding-top: 24px; padding-left: 24px; padding-right: 24px; }
+.look-a.in-embed .studio-col { top: 24px; }
+/* The frame is about 1,080 px wide: a little less margin and gap around the preview, and the two columns kept below
+   style.css's 1100 px single-column switch (the panel keeps its 460 px). The preview fills the frame's height between
+   the top and the bar (24 top + up to two lines of note + 81 bar + air). */
+@media (min-width: 761px) {
+  .look-a.in-embed .layout { grid-template-columns: minmax(0, 1fr) 460px; gap: 40px; }
+  .look-a.in-embed .studio-col { position: sticky; top: 24px; max-width: none; margin: 0; }
+  body.in-embed.look-a .studio { height: clamp(360px, calc(100svh - 170px), 640px); }
+}
+/* In the narrower frame the save status sits at the bottom right of the preview, so it doesn't run into the hat's
+   "Drag to turn" hint at the bottom left. */
+.look-a.in-embed .studio-status { left: auto; right: 20px; transform: none; }
+
+/* One of the eight packs (D-262, task 27.2): the pack's price per player stands in for the product's own, in the price
+   line and in the bottom bar (pack-flow.js adds both); the product's total gives way too, as the players count did. */
+.look-a.in-pack-price .unit-price:not(.pk-unit), .look-a.in-pack-price .bar-summary:not(.pk-bar-sum),
+.look-a.in-pack-price #block-3 .qty-row > .total, .look-a.in-pack-price #block-qty .qty-row > .total { display: none; }
+/* The caddy straps' page names its quantity block #block-qty. */
+.look-a.in-pack #block-qty .qty-left > :not(.pk-qty) { display: none; }

@@ -1,0 +1,126 @@
+/* Home page, the first screen (round 3, agent 1; round 4, agent 1, owner 2026-12-01).
+   A course from above in low sun carries the screen (photo 1, "Fairways from above"); Chuck's two lines sit in a
+   confident left column where the course is darkest, over a soft wash of the photo's own deep-green shadow, never a box.
+   Four treatments of the words in the variations switch (data-variants="hero"):
+     1 Three lines, left: round 3's variation 2, the owner's reference, kept exactly as it was;
+     2 Heavy, then light: the headline a size down, Chuck's second line large and light beneath it;
+     3 One size, two weights: both lines at one size as one statement, the headline leading by weight alone;
+     4 Two bold lines, low: two long bold lines set low on the photo, the second a step smaller, the buttons tight under.
+   In 2 to 4 the second line is a partner to the headline (owner: "the honors line is just hidden behind"), at 0.6 to 1
+   times its size instead of about 0.2, and the type is lifted off the photo by a layered shadow: a tight contact shadow
+   and a wide soft one, as type in real light. Figtree only. Sizes follow the window (clamp, vw, svh), so each reads on
+   one screen from 1280 x 720 to 1920 x 1080. One load sequence: the lines rise out of their own baselines; it replays
+   when a variation is shown (a hidden element's animation restarts when it is shown); nothing moves with reduced motion. */
+
+/* ---------- the photo and the frame ---------- */
+.la .r1-hero { margin-top: -80px; height: clamp(640px, 100svh, 1120px); }
+.la .r1-hero::before { display: none; }          /* the earlier bottom-left shade: each variation brings its own wash */
+.la .r1-hero::after {                           /* a quiet shade under the header, so the white logo reads on every photo */
+  z-index: 1;
+  background: linear-gradient(to bottom, rgba(var(--la-shade), 0.34) 0%, rgba(var(--la-shade), 0.12) 16%, rgba(var(--la-shade), 0) 28%);
+}
+.la .r1-hero > .hv-vbar:not(.hv-hero-bar) { top: 94px; }   /* the variation bar, just under the header that lies over the photo */
+
+/* ---------- shared parts ---------- */
+.la .r1-v { position: absolute; inset: 0; z-index: 2; pointer-events: none; color: #fff; }
+.la .r1-v::before { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.la .r1-copy {
+  position: absolute; left: 0; right: 0; max-width: var(--la-max); margin: 0 auto; padding: 0 var(--la-pad);
+  pointer-events: auto; text-shadow: 0 1px 26px rgba(8, 26, 19, 0.32);
+}
+.la .r1-h { font-size: 64px; font-weight: 500; line-height: 1; letter-spacing: -0.04em; font-feature-settings: "kern"; }
+.la .r1-line { display: block; overflow: clip; padding: 0 0.06em 0.12em 0; margin-bottom: -0.12em; }
+.la .r1-line > span { display: inline-block; }
+.la .r1-second { font-size: clamp(17px, 1.42vw, 23px); font-weight: 450; line-height: 1.36; letter-spacing: -0.012em; color: rgba(255, 255, 255, 0.9); }
+.la .r1-actions { display: flex; flex-wrap: wrap; gap: clamp(10px, 0.9vw, 14px); text-shadow: none; }
+.la .r1-actions .la-btn { height: clamp(48px, 7.2svh, 58px); padding: 0 clamp(22px, 1.9vw, 32px); font-size: clamp(15px, 1.1vw, 17px); letter-spacing: -0.01em; }
+.la .r1-actions .la-btn-light { box-shadow: 0 10px 30px -14px rgba(8, 26, 19, 0.6); }
+.la .r1-btn-glass {
+  background: rgba(255, 255, 255, 0.12); color: #fff; border-color: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+}
+.la .r1-btn-glass:hover { background: rgba(255, 255, 255, 0.24); border-color: #fff; }
+
+/* ---------- 1. Three lines, left (round 3's variation 2, unchanged): a heavy statement over three short lines in a
+   left column, middle height, Chuck's second line small beneath it ---------- */
+.la .r1-v1::before {
+  background:
+    linear-gradient(to right, rgba(var(--la-shade), 0.72) 0%, rgba(var(--la-shade), 0.46) 28%, rgba(var(--la-shade), 0.12) 50%, rgba(var(--la-shade), 0) 64%),
+    linear-gradient(to top, rgba(var(--la-shade), 0.3) 0%, rgba(var(--la-shade), 0) 36%);
+}
+.la .r1-v1 .r1-copy { top: 80px; bottom: 0; display: flex; flex-direction: column; justify-content: center; padding-bottom: 2svh; }
+.la .r1-v1 .r1-h { font-size: clamp(60px, 6.6vw, 116px); font-weight: 720; letter-spacing: -0.054em; line-height: 0.9; }
+.la .r1-v1 .r1-second { max-width: 17em; margin-top: clamp(20px, 3.8svh, 40px); font-weight: 500; }
+.la .r1-v1 .r1-actions { margin-top: clamp(22px, 4.2svh, 44px); }
+
+/* ---------- shared by the balanced three (2 to 4) ---------- */
+/* their washes are measured from the words' own left edge (the page's 112 px at 1440, 352 px at 1920), not the
+   screen's, so the shade stays under the words at every width */
+.la .r1-bal { --r1-x: max(var(--la-pad), 50% - var(--la-max) / 2 + var(--la-pad)); }
+.la .r1-bal .r1-copy {
+  text-shadow: 0 1px 2px rgba(6, 22, 15, 0.24), 0 4px 22px rgba(6, 22, 15, 0.3), 0 18px 64px rgba(6, 22, 15, 0.34);
+}
+.la .r1-bal .r1-h { font-feature-settings: "kern"; }
+.la .r1-bal .r1-second { color: #fff; }
+/* the lines don't clip at rest, so the soft shadow isn't cut at each line's edge; they clip at their baseline only while
+   they rise (r1-reveal, below) */
+.la .r1-bal .r1-line { overflow: visible; }
+
+/* ---------- 2. Heavy, then light: the headline in three heavy lines a size down from 1, Chuck's second line in two
+   large light lines at 0.6 of its size, one white; the contrast is weight, the balance is size ---------- */
+.la .r1-v2::before {
+  background:
+    radial-gradient(50vw 44svh at calc(var(--r1-x) + 18vw) 52%, rgba(var(--la-shade), 0.44) 0%, rgba(var(--la-shade), 0.2) 56%, rgba(var(--la-shade), 0) 100%),
+    linear-gradient(to right, rgba(var(--la-shade), 0.6) 0, rgba(var(--la-shade), 0.36) calc(var(--r1-x) + 21vw), rgba(var(--la-shade), 0.1) calc(var(--r1-x) + 43vw), rgba(var(--la-shade), 0) calc(var(--r1-x) + 58vw)),
+    linear-gradient(to top, rgba(var(--la-shade), 0.3) 0%, rgba(var(--la-shade), 0) 36%);
+}
+.la .r1-v2 .r1-copy { top: 80px; bottom: 0; display: flex; flex-direction: column; justify-content: center; padding-bottom: 2svh; }
+.la .r1-v2 .r1-h { font-size: clamp(52px, min(5vw, 10.6svh), 100px); font-weight: 740; letter-spacing: -0.052em; line-height: 0.92; }
+.la .r1-v2 .r1-second {
+  margin-top: clamp(18px, 3.6svh, 40px);
+  font-size: clamp(30px, min(3vw, 6.4svh), 60px); font-weight: 300; line-height: 1.08; letter-spacing: -0.03em;
+}
+.la .r1-v2 .r1-actions { margin-top: clamp(24px, 4.6svh, 48px); }
+
+/* ---------- 3. One size, two weights: Chuck's two lines as one stacked statement at one size, the headline heavy
+   and the second line regular, no gap between them; the weight carries the lead ---------- */
+.la .r1-v3::before {
+  background:
+    radial-gradient(50vw 46svh at calc(var(--r1-x) + 19vw) 52%, rgba(var(--la-shade), 0.46) 0%, rgba(var(--la-shade), 0.22) 56%, rgba(var(--la-shade), 0) 100%),
+    linear-gradient(to right, rgba(var(--la-shade), 0.62) 0, rgba(var(--la-shade), 0.38) calc(var(--r1-x) + 22vw), rgba(var(--la-shade), 0.1) calc(var(--r1-x) + 44vw), rgba(var(--la-shade), 0) calc(var(--r1-x) + 60vw)),
+    linear-gradient(to top, rgba(var(--la-shade), 0.3) 0%, rgba(var(--la-shade), 0) 36%);
+}
+.la .r1-v3 .r1-copy { top: 80px; bottom: 0; display: flex; flex-direction: column; justify-content: center; padding-bottom: 2svh; }
+.la .r1-v3 .r1-h, .la .r1-v3 .r1-second { font-size: clamp(40px, min(4.1vw, 8.8svh), 84px); line-height: 1; }
+.la .r1-v3 .r1-h { font-weight: 780; letter-spacing: -0.046em; }
+.la .r1-v3 .r1-second { font-weight: 380; letter-spacing: -0.036em; color: rgba(255, 255, 255, 0.94); }
+.la .r1-v3 .r1-actions { margin-top: clamp(26px, 5svh, 52px); }
+
+/* ---------- 4. Two bold lines, low: the headline in two long bold lines and Chuck's second line in two semibold lines
+   at 0.6 of its size, set low on the photo like a caption to it; the buttons tight under the pair ---------- */
+.la .r1-v4::before {
+  background:
+    radial-gradient(58vw 52svh at calc(var(--r1-x) + 22vw) 72%, rgba(var(--la-shade), 0.5) 0%, rgba(var(--la-shade), 0.24) 56%, rgba(var(--la-shade), 0) 100%),
+    linear-gradient(to right, rgba(var(--la-shade), 0.5) 0, rgba(var(--la-shade), 0.3) calc(var(--r1-x) + 26vw), rgba(var(--la-shade), 0.08) calc(var(--r1-x) + 50vw), rgba(var(--la-shade), 0) calc(var(--r1-x) + 64vw)),
+    linear-gradient(to top, rgba(var(--la-shade), 0.46) 0%, rgba(var(--la-shade), 0.16) 34%, rgba(var(--la-shade), 0) 58%);
+}
+.la .r1-v4 .r1-copy { bottom: clamp(64px, 12svh, 132px); }
+.la .r1-v4 .r1-h { font-size: clamp(48px, min(4.7vw, 10svh), 96px); font-weight: 760; letter-spacing: -0.05em; line-height: 0.95; }
+.la .r1-v4 .r1-second {
+  margin-top: clamp(12px, 2.2svh, 24px);
+  font-size: clamp(28px, min(2.8vw, 6svh), 58px); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em;
+  color: rgba(255, 255, 255, 0.94);
+}
+.la .r1-v4 .r1-actions { margin-top: clamp(18px, 3.2svh, 32px); }
+
+/* ---------- the one load sequence: each line rises out of its own baseline, then the second line and the buttons ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .la .r1-line > span { animation: r1-rise 1.15s var(--la-ease) both; animation-delay: calc(0.2s + var(--i, 0) * 0.11s); }
+  .la .r1-bal .r1-line { animation: r1-reveal 1.15s linear both; animation-delay: calc(0.2s + var(--i, 0) * 0.11s); }
+  .la .r1-v1 .r1-second { animation: r1-up 1s var(--la-ease) 0.55s both; }
+  .la .r1-actions { animation: r1-up 1s var(--la-ease) 0.72s both; }
+  .la .r1-bal .r1-actions { animation-delay: 0.78s; }
+}
+@keyframes r1-rise { from { transform: translateY(110%); } to { transform: none; } }
+@keyframes r1-reveal { from, 99% { clip-path: inset(-1em -1em 0 -1em); } to { clip-path: none; } }
+@keyframes r1-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }

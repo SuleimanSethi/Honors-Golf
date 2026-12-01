@@ -1,0 +1,162 @@
+/* Home page, refinement round 2, agent 2 (task 43.1, 2026-11-30): How it works, Your logo handled, the story band's sizing and
+   Who we outfit (the Yardage book, the owner's pick). The owner found round 1 "cluttered", "too much": so, few elements and
+   generous space; the detail comes from real product photographs, the patch on the hat, and one quiet reveal.
+   The page's lettering (Figtree) and its Forest and Pine. Desktop only (D-42); sized to read as one screen at 1440 x 680. */
+
+.la {
+  --a2-pic-h: clamp(260px, calc(100svh - 390px), 440px);   /* the photographs: 290px tall at 680, 440px at 1080 */
+  --a2-ground: linear-gradient(#E3E3E5, #D8D8DB);          /* the hat photos' own grey, for frames around cut-outs */
+}
+.la .a2-wrap { max-width: var(--la-max); margin-left: auto; margin-right: auto; padding-left: var(--la-pad); padding-right: var(--la-pad); }
+.la .a2-sec { padding-top: clamp(80px, 12svh, 128px); }
+.la .a2-head { margin-bottom: clamp(24px, 4.4svh, 44px); }
+.la .a2-sub { margin-top: 10px; max-width: 50em; font-size: 17px; line-height: 1.5; color: var(--la-muted); }
+.la .a2-num { display: inline-block; min-width: 1.6em; font-weight: 500; color: var(--la-meta); font-variant-numeric: tabular-nums; }
+
+/* ---------- a photograph in a frame: the square photo covers the frame, so a patch placed on it stays on the hat ---------- */
+.la .a2-shot { position: relative; display: block; overflow: hidden; margin: 0; border-radius: 20px; background: var(--a2-ground); container-type: size; }
+.la .a2-shot.is-studio { background: var(--la-studio); }
+.la .a2-shot.is-paper { background: #FAFAFA; box-shadow: inset 0 0 0 1px var(--la-dew); }
+.la .a2-sq { position: absolute; left: 50%; top: 50%; width: max(100cqw, 100cqh); aspect-ratio: 1; translate: -50% -50%; transition: scale 1.2s var(--la-ease); }
+.la .a2-sq > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+html.la-motion .la .a2-shot:hover .a2-sq { scale: 1.035; }
+/* a cut-out product, centered, --oh of the frame's height */
+.la .a2-obj { position: absolute; left: 50%; top: 50%; height: var(--oh, 80%); aspect-ratio: 1; translate: -50% -50%; }
+.la .a2-obj > img, .la .a2-obj > svg { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* the patch on a hat's front panel (--px, --py, --pw as shares of the photo) */
+.la .a2-patch {
+  position: absolute; left: var(--px); top: var(--py); width: var(--pw); aspect-ratio: 1; translate: -50% -50%;
+  display: grid; place-items: center; border-radius: 50%;
+  background: radial-gradient(circle closest-side, #F7F8F6 0 83%, #1F4A36 84.5% 98.5%, transparent 100%);
+  box-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.22), 0 4px 9px -3px rgba(0, 0, 0, 0.22);
+}
+.la .a2-patch::before { content: ""; position: absolute; inset: 3.6%; border-radius: 50%; border: 1px dashed rgba(255, 255, 255, 0.72); }
+.la .a2-patch::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 52%), radial-gradient(circle at 62% 78%, rgba(0, 0, 0, 0.07), rgba(0, 0, 0, 0) 58%);
+}
+.la .a2-patch img { position: relative; width: 72%; height: 72%; object-fit: contain; mix-blend-mode: multiply; }
+/* embroidery on a garment: the logo itself, multiplied into the cloth */
+.la .a2-chest { position: absolute; left: var(--px); top: var(--py); width: var(--pw); aspect-ratio: 1; translate: -50% -50%; display: flex; }
+.la .a2-chest img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; filter: contrast(1.08) saturate(0.92); }
+/* the shipping box (a cut-out) with its label */
+.la .a2-box { position: absolute; left: 50%; top: 52%; width: min(58%, 70cqh); aspect-ratio: 880 / 748; translate: -50% -50%; container-type: inline-size; filter: drop-shadow(0 18px 18px rgba(14, 30, 24, 0.2)); }
+.la .a2-box > img { display: block; width: 100%; height: 100%; }
+.la .a2-label { position: absolute; left: 30.5%; top: 36%; width: 41%; height: 29%; display: flex; flex-direction: column; justify-content: center; color: var(--hs-ink); }
+.la .a2-label small { font-size: 5.2cqi; font-weight: 600; color: var(--la-meta); }
+.la .a2-label b { font-size: 11cqi; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.la .a2-label i { display: block; width: 72%; height: 1.2cqi; margin-top: 2.6cqi; border-radius: 2px; background: rgba(18, 52, 42, 0.3); }
+.la .a2-label i + i { width: 46%; margin-top: 1.6cqi; opacity: 0.6; }
+
+/* one quiet reveal: the items rise in, one after another, the first time the section comes into view */
+html.la-motion .la [data-a2-reveal].is-waiting > * { opacity: 0; transform: translateY(18px); }
+html.la-motion .la [data-a2-reveal].is-in > * { opacity: 1; transform: none; transition: opacity 0.9s var(--la-ease), transform 1s var(--la-ease); }
+html.la-motion .la [data-a2-reveal].is-in > :nth-child(2) { transition-delay: 0.14s; }
+html.la-motion .la [data-a2-reveal].is-in > :nth-child(3) { transition-delay: 0.28s; }
+
+/* ---------- 5. How it works ---------- */
+.la .a2-h1, .la .a2-h3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; list-style: none; }
+.la .a2-h1 .a2-shot { height: var(--a2-pic-h); }
+.la .a2-h1 h3, .la .a2-h3 h3 { margin-top: 22px; font-size: 22px; font-weight: 600; letter-spacing: -0.018em; }
+.la .a2-h1 p, .la .a2-h3 p { margin-top: 8px; font-size: 15.5px; line-height: 1.5; color: var(--la-muted); }
+.la .a2-h1 p > span, .la .a2-h3 p > span, .la .a2-h2-t > span { display: block; }
+/* 2. One picture, three steps */
+.la .a2-h2 { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 64px; align-items: center; }
+.la .a2-h2-list { max-width: 34em; }
+.la .a2-h2-list { display: flex; flex-direction: column; border-top: 1px solid var(--la-dew); }
+.la .a2-h2-list button {
+  display: flex; align-items: baseline; gap: 6px; padding: 22px 4px 24px; font: inherit; text-align: left; color: var(--la-pine);
+  background: none; border: 0; border-bottom: 1px solid var(--la-dew); cursor: pointer;
+}
+.la .a2-h2-list button:focus-visible { outline: 3px solid var(--la-forest); outline-offset: 2px; border-radius: 6px; }
+.la .a2-h2-t { display: flex; flex-direction: column; gap: 6px; }
+.la .a2-h2-t b { font-size: 22px; font-weight: 600; letter-spacing: -0.018em; }
+.la .a2-h2-t > span { font-size: 15.5px; line-height: 1.5; color: var(--la-muted); }
+.la .a2-h2-list button[aria-selected="false"] { opacity: 0.45; transition: opacity 0.4s ease; }
+.la .a2-h2-list button[aria-selected="false"]:hover { opacity: 0.8; }
+.la .a2-h2-list button[aria-selected="false"] .a2-h2-t > span { display: none; }
+.la .a2-h2-stage { position: relative; height: calc(var(--a2-pic-h) + 60px); width: calc((var(--a2-pic-h) + 60px) * 1.22); }
+.la .a2-h2-pic { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.7s ease, visibility 0s linear 0.7s; }
+.la .a2-h2-pic.is-on { opacity: 1; visibility: visible; transition: opacity 0.7s ease, visibility 0s; }
+/* 3. Large numerals */
+.la .a2-h3 { gap: 0; padding-top: 8px; }
+.la .a2-h3 li { padding: 4px 32px 8px; border-left: 1px solid var(--la-dew); }
+.la .a2-h3 li:first-child { padding-left: 0; border-left: 0; }
+.la .a2-big-n { display: block; font-size: clamp(120px, 15svh, 168px); font-weight: 300; line-height: 0.9; letter-spacing: -0.05em; color: var(--hs-ink); font-variant-numeric: tabular-nums; }
+.la .a2-h3 h3 { margin-top: 26px; }
+
+/* ---------- 6. Your logo, handled (on look B's quiet grey, which the story band straddles) ---------- */
+.la .a2-logo { padding-bottom: clamp(64px, 10svh, 104px); background: #F3F4F3; }
+.la .a2-logo figure { margin: 0; }
+.la .a2-logo figcaption { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--la-muted); }
+.la .a2-logo figcaption b { margin-right: 8px; font-weight: 600; color: var(--la-pine); }
+/* 1. One hat, close up */
+.la .a2-l1 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; }
+.la .a2-l1-list { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; border-top: 1px solid rgba(18, 52, 42, 0.12); }
+.la .a2-l1-list li { display: flex; flex-direction: column; gap: 4px; padding: 20px 0 21px; border-bottom: 1px solid rgba(18, 52, 42, 0.12); }
+.la .a2-l1-list b { font-size: 19px; font-weight: 600; letter-spacing: -0.014em; }
+.la .a2-l1-list span { font-size: 15.5px; line-height: 1.5; color: var(--la-muted); }
+.la .a2-l1-pic .a2-shot { height: var(--a2-pic-h); }
+/* 2. Before and after */
+.la .a2-l2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+.la .a2-l2 .a2-shot { height: var(--a2-pic-h); }
+.la .a2-paper-img { position: absolute; left: 50%; top: 50%; height: 62%; aspect-ratio: 1; translate: -50% -50%; object-fit: contain; }
+/* 3. On the goods */
+.la .a2-l3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; list-style: none; }
+.la .a2-l3 .a2-shot { height: var(--a2-pic-h); }
+/* Try your logo: one quiet line under all three */
+.la .a2-try { display: flex; align-items: center; gap: 24px; margin-top: 24px; padding: 14px 14px 14px 26px; border-radius: 18px; background: #fff; }
+.la .a2-try-copy { flex: 1; min-width: 0; }
+.la .a2-try-copy h3 { font-size: 18px; font-weight: 600; letter-spacing: -0.014em; }
+.la .a2-try-copy p { margin-top: 2px; font-size: 14.5px; color: var(--la-muted); }
+.la .a2-upload {
+  display: inline-flex; align-items: center; gap: 9px; height: 48px; padding: 0 22px; font-size: 15px; font-weight: 600; white-space: nowrap;
+  color: #fff; background: var(--la-pine); border-radius: 999px; cursor: pointer; transition: background-color 0.2s ease;
+}
+.la .a2-upload:hover { background: var(--la-forest); }
+.la #try-file:focus-visible + .a2-upload { outline: 3px solid var(--la-forest); outline-offset: 3px; }
+
+/* ---------- 7. Story band: the draft label is gone; the band fits one screen (it was 660px tall) ---------- */
+.xb .b-story-band { min-height: clamp(460px, calc(100svh - 150px), 640px); }
+.xb .b-story-copy { padding: clamp(48px, 8svh, 88px) 0 clamp(48px, 8svh, 88px) 88px; }
+.xb .b-story-copy h2 { font-size: clamp(46px, 4vw, 58px); }
+.xb .b-story-copy .b-story-second + p { margin-top: 24px; }
+.xb .b-story-copy .b-btn { margin-top: 26px; }
+
+/* ---------- 8. Who we outfit: the Yardage book, a spread; the words on the left page, the hole drawn on the right ---------- */
+.la .a2-who { padding-bottom: 0; }
+.la .a2-yard-page {
+  position: relative; display: grid; grid-template-columns: minmax(0, 3.3fr) minmax(0, 8.7fr); gap: 40px; align-items: center;
+  padding: 36px 40px; border-radius: 26px; background: #fff; box-shadow: inset 0 0 0 1px var(--la-dew), 0 30px 50px -40px rgba(14, 34, 27, 0.35);
+}
+.la .a2-yard-page::before {   /* the spine of the book */
+  content: ""; position: absolute; top: 0; bottom: 0; left: calc(40px + (100% - 120px) * 3.3 / 12 + 20px); width: 26px; translate: -50% 0;
+  background: linear-gradient(90deg, rgba(18, 52, 42, 0), rgba(18, 52, 42, 0.06) 46%, rgba(18, 52, 42, 0.11) 50%, rgba(18, 52, 42, 0.04) 56%, rgba(18, 52, 42, 0));
+}
+.la .a2-yard-head p { margin-top: 12px; max-width: 18em; font-size: 17px; line-height: 1.5; color: var(--la-muted); }
+.la .a2-yard-hole { position: relative; }
+.la .a2-hole-draw { display: block; width: 100%; height: auto; }
+.la .a2-hole-draw pattern circle { fill: rgba(31, 74, 54, 0.13); }
+.la .a2-hole-draw .a2-rough { fill: url(#a2-rough); stroke: none; }
+.la .a2-hole-draw .a2-fairway { fill: #EEF4F0; stroke: var(--la-forest); stroke-width: 1.3; }
+.la .a2-hole-draw .a2-water { fill: #E4ECEF; stroke: #6F8C97; stroke-width: 1; }
+.la .a2-hole-draw .a2-bunker { fill: #fff; stroke: var(--la-pine); stroke-width: 1; stroke-dasharray: 2 3; }
+.la .a2-hole-draw .a2-green { fill: #DCE9E0; stroke: var(--la-pine); stroke-width: 1.4; }
+.la .a2-hole-draw .a2-tee { fill: #DCE9E0; stroke: var(--la-pine); stroke-width: 1.2; }
+.la .a2-hole-draw .a2-carry { fill: none; stroke: var(--la-forest); stroke-width: 1.4; stroke-dasharray: 1 7; stroke-linecap: round; }
+.la .a2-hole-draw .a2-marks circle { fill: #fff; stroke: rgba(18, 52, 42, 0.35); stroke-width: 1; }
+.la .a2-hole-draw .a2-yards text { font-family: Figtree, sans-serif; font-size: 9.5px; font-weight: 700; text-anchor: middle; fill: var(--la-pine); }
+.la .a2-hole-draw .a2-stickline { stroke: var(--la-pine); stroke-width: 1.8; }
+.la .a2-hole-draw .a2-flagdraw { fill: var(--la-forest); }
+.la .a2-hole-draw .a2-leaders path { fill: none; stroke: rgba(18, 52, 42, 0.45); stroke-width: 1; stroke-dasharray: 3 3; }
+.la .a2-hole-draw .a2-leaders circle { fill: var(--la-forest); }
+.la .a2-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 4px 0 0; padding: 0; list-style: none; }
+.la .a2-notes h3 { font-size: 16.5px; font-weight: 600; letter-spacing: -0.01em; }
+.la .a2-notes p { margin-top: 4px; font-size: 14px; line-height: 1.45; color: var(--la-muted); }
+
+/* ---------- nothing moves with reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .la [data-a2-reveal] > * { opacity: 1 !important; transform: none !important; }
+  .la .a2-sq { transition: none; }
+  .la .a2-h2-pic { transition: none; }
+}

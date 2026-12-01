@@ -1,0 +1,185 @@
+/* Home page, round 8, agent 5 (task 43.1, 2026-12-01): section 6, "Your branding, handled". The owner: "for your
+   branding handled lets try a parallax with 4. Also make sure the section fits in one screen right now the heading text
+   and subtext feel out of the section so maybe make some variations with adding them in the card. Make 3 - 4
+   variations"; then "also add an option for a vertical parallax and a non parallex option with a section which has all
+   three steps in a vertical order".
+   Six designs of round 7's design 4 (cards from the right): 1 the heading in the first card; 2 a green frame with the
+   words fixed on its left; 3 one card whose pictures land as prints; 4 the heading above, tight to the deck; 5 the
+   stages one under the other with a vertical parallax; 6 the stages one under the other, still.
+   Each picture is drawn in layers (.r5-l) with a depth --d: the studio wall 3 to 4, the objects 10 to 18, the labels
+   about 30. A layer moves --d x 2.4 px sideways as its card slides (--lx: 1 waiting, 0 on show, -1 gone), --d px
+   against the pointer (--mx, --my) and with the scroll (--sy, times --r5-ss); home-r5.js eases the three. Designs 1 to
+   4 fit one screen: their content is --r5-ch tall, what is left under the 64 px header and the section's top padding.
+   Page system: black and grey text (white on the green frame), 48 heading, 18 sub-line, 28 stage titles, 16 body; the
+   section's top padding var(--hs-pad), no bottom padding; one left edge at 112 px (la-wrap). Round 7's five designs
+   are in git history (b8ad6d5). */
+
+.la .r5-brand {
+  --r5-ink: var(--hs-ink, #111111);
+  --r5-body: var(--hs-body, #525252);
+  --r5-soft: var(--hs-soft, #6B6B6B);
+  --r5-ease: cubic-bezier(.65, 0, .35, 1);
+  --r5-ch: clamp(440px, calc(100svh - 64px - var(--hs-pad, 112px)), 560px);
+  padding-top: var(--hs-pad, 112px);
+  padding-bottom: 0;
+  background: #fff;
+}
+.la .r5-v[hidden] { display: none !important; }
+.la .r5-brand ol { list-style: none; margin: 0; padding: 0; }
+.la .r5-brand :is(h2, h3, p) { margin: 0; }
+
+/* ---------- type ---------- */
+.la .r5-h { font-size: 48px; font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; color: var(--r5-ink); text-wrap: balance; }
+.la .r5-sub { margin-top: 16px; max-width: 560px; font-size: 18px; font-weight: 400; line-height: 1.5; color: var(--r5-soft); text-wrap: pretty; }
+.la .r5-dt { display: flex; align-items: center; column-gap: 14px; font-size: 28px; font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; color: var(--r5-ink); }
+.la .r5-p { display: block; margin-top: 10px; max-width: 36ch; font-size: 16px; font-weight: 400; line-height: 1.6; color: var(--r5-body); }
+.la .r5-dt + .r5-p { margin-left: 44px; }
+/* a stage number in a yardage disc (Who we outfit's quiet golf touch) */
+.la .r5-disc {
+  display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1px solid currentColor;
+  font-size: 14px; font-weight: 600; line-height: 1; letter-spacing: 0; font-variant-numeric: tabular-nums;
+}
+
+/* ---------- the studio and its layers ---------- */
+.la .r5-wall {
+  position: absolute; inset: -24px; pointer-events: none;
+  background:
+    radial-gradient(60% 70% at 62% 16%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #F2F2F4 0%, #ECECEE 55%, #DDDEE1 100%);
+}
+.la .r5-l {
+  position: absolute; inset: 0; display: block; pointer-events: none;
+  transform: translate3d(calc(var(--lx, 0) * var(--d, 0) * 2.4px), 0, 0);
+  translate: calc(var(--mx, 0) * var(--d, 0) * -1px) calc((var(--my, 0) * -0.6 + var(--sy, 0) * var(--r5-ss, 0.5)) * var(--d, 0) * 1px);
+  transition: transform 1.05s var(--r5-ease);
+}
+.la .r5-wall.r5-l { inset: -24px; }
+.la [data-at="next"] { --lx: 1; }
+.la [data-at="before"] { --lx: -1; }
+.la .r5-pic { position: relative; min-width: 0; container-type: size; }
+
+/* stage 1, the upload: the photo in a white frame, the file chip in front of its lower edge */
+.la .r5-pic-up .r5-l { display: grid; place-items: center; }
+.la .r5-photo {
+  display: block; padding: 7px; border-radius: 14px; background: #fff; translate: 0 -6cqh;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 30px 50px -26px rgba(0, 0, 0, 0.38);
+}
+.la .r5-photo img { display: block; height: 60cqh; width: 48cqh; max-width: none; object-fit: cover; object-position: 50% 30%; border-radius: 8px; }
+.la .r5-chip {
+  position: relative; display: flex; align-items: center; column-gap: 14px; padding: 11px 14px 12px; border-radius: 12px; background: #fff;
+  translate: 13cqh 26cqh; white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 18px 34px -16px rgba(0, 0, 0, 0.34);
+}
+.la .r5-fname { font-size: 13px; font-weight: 600; line-height: 1.2; color: var(--r5-ink); }
+.la .r5-ok { display: inline-flex; align-items: center; column-gap: 5px; font-size: 13px; font-weight: 500; line-height: 1.2; color: var(--r5-soft); }
+.la .r5-ok svg circle { fill: var(--la-forest, #1F4A36); }
+.la .r5-ok svg path { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.la .r5-load { position: absolute; left: 14px; right: 14px; bottom: 6px; height: 2px; overflow: hidden; border-radius: 2px; background: #EBEBEB; opacity: 0; }
+.la .r5-load span { display: block; height: 100%; background: var(--la-forest, #1F4A36); transform-origin: 0 50%; }
+
+/* stage 2, the AI: the logo as it was in the photo behind, the clean redraw in front, the label where they meet */
+.la .r5-pic-ai { --w: min(42cqw, 54cqh); --h: calc(var(--w) * 0.75); }
+.la .r5-lc {
+  position: absolute; width: var(--w); height: var(--h); overflow: hidden; border-radius: 12px; border: 6px solid #fff; background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 26px 44px -24px rgba(0, 0, 0, 0.36);
+}
+.la .r5-lc img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.la .r5-lc-from { left: calc(50% - var(--w) * 0.9); top: calc(50% - var(--h) * 0.8); }
+.la .r5-lc-to { left: calc(50% - var(--w) * 0.1); top: calc(50% - var(--h) * 0.2); display: grid; place-items: center; }
+.la .r5-lc-to img { width: auto; height: 74%; object-fit: contain; }
+.la .r5-pill {
+  position: absolute; left: calc(50% - var(--w) * 0.1); top: calc(50% - var(--h) * 0.2); translate: -50% -50%;
+  padding: 9px 15px; border-radius: 999px; white-space: nowrap; font-size: 13px; font-weight: 600; line-height: 1; color: var(--r5-ink); background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.10), 0 10px 22px -8px rgba(0, 0, 0, 0.28);
+}
+
+/* stage 3, the hat: The Origin's studio photo multiplied onto the wall, so only the hat and its shadow stand on it */
+.la .r5-l-hat { mix-blend-mode: multiply; }
+.la .r5-hat {
+  position: absolute; left: 50%; top: 46%; height: 92cqh; width: auto; max-width: none; translate: -50% -50%;
+  filter: brightness(1.08) contrast(1.03);
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 66%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 66%, transparent 100%);
+}
+
+/* each stage moves once as it comes on: the photo rises, the file loads and ticks, the clean card draws in, the
+   label follows, the hat settles */
+.la .r5-run.is-playing [data-at="on"] .r5-photo { animation: r5-rise 0.8s cubic-bezier(.2, .7, .2, 1) 0.3s both; }
+.la .r5-run.is-playing [data-at="on"] .r5-chip { animation: r5-rise 0.7s cubic-bezier(.2, .7, .2, 1) 0.55s both; }
+.la .r5-run.is-playing [data-at="on"] .r5-load { animation: r5-hide 2.2s step-end both; }
+.la .r5-run.is-playing [data-at="on"] .r5-load span { animation: r5-fill 1.3s ease-in-out 0.8s both; }
+.la .r5-run.is-playing [data-at="on"] .r5-ok { animation: r5-show 0.4s ease 2.2s both; }
+.la .r5-run.is-playing [data-at="on"] .r5-lc-to img { animation: r5-draw 1.2s var(--r5-ease) 0.8s both; }
+.la .r5-run.is-playing [data-at="on"] .r5-pill { animation: r5-show 0.4s ease 1.9s both; }
+.la .r5-run.is-playing [data-at="on"] .r5-hat { animation: r5-settle 1.4s cubic-bezier(.2, .7, .2, 1) 0.2s both; }
+@keyframes r5-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes r5-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes r5-hide { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes r5-show { from { opacity: 0; } to { opacity: 1; } }
+@keyframes r5-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes r5-settle { from { transform: scale(1.05); } to { transform: none; } }
+
+/* ---------- the controls: arrows and "1 of 3" ---------- */
+.la .r5-ctrl { display: flex; align-items: center; column-gap: 10px; }
+.la .r5-arrow {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  color: var(--r5-ink); background: #fff; box-shadow: 0 0 0 1px #D9D9D9, 0 10px 22px -16px rgba(14, 30, 24, 0.5); cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.la .r5-arrow:hover { color: #fff; background: var(--r5-ink); }
+.la .r5-arrow:focus-visible, .la .r5-brand [tabindex="0"]:focus-visible, .la .r5-go:focus-visible { outline: 2px solid var(--r5-ink); outline-offset: 4px; }
+.la .r5-of { margin-left: 8px; font-size: 14px; font-weight: 500; line-height: 1.4; color: var(--r5-soft); font-variant-numeric: tabular-nums; }
+
+/* ---------- 1. Heading in the first card (and 4's deck): Event packs' deck, the next card waiting on the right ---------- */
+.la .r5-d1, .la .r5-d4 { overflow-x: clip; }
+.la .r5-deck { --cw: 84%; position: relative; height: var(--r5-ch); }
+.la .r5-dcard {
+  position: absolute; top: 0; left: 0; width: var(--cw); height: 100%; overflow: hidden; border-radius: 24px;
+  display: grid; grid-template-columns: minmax(0, 50%) minmax(0, 1fr);
+  transform-origin: 0 50%; transform: translateX(var(--x, 0)) scale(var(--s, 1));
+  transition: transform 0.85s var(--r5-ease), opacity 0.6s ease;
+  box-shadow: inset 0 -70px 90px -70px rgba(0, 0, 0, 0.10), 0 1px 2px rgba(0, 0, 0, 0.04), 0 36px 70px -44px rgba(0, 0, 0, 0.35);
+}
+.la .r5-dcard::after {
+  content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; border-radius: inherit; background: #D9D9DC;
+  opacity: 0.45; transition: opacity 0.6s ease;
+}
+.la .r5-dcard[data-at="on"] { z-index: 3; }
+.la .r5-dcard[data-at="on"]::after { opacity: 0; }
+.la .r5-dcard[data-at="next"] { --x: calc(100% + 24px); --s: 0.9; z-index: 2; cursor: pointer; }
+.la .r5-dcard[data-at="next"]:hover { --s: 0.915; }
+.la .r5-dcard[data-at="next"]:hover::after { opacity: 0.3; }
+.la .r5-dcard[data-at="before"] { --x: -18%; --s: 0.94; opacity: 0; pointer-events: none; }
+.la .r5-dcard:not([data-at="on"]) > * { pointer-events: none; }
+.la .r5-dwords { position: relative; z-index: 2; display: flex; flex-direction: column; min-width: 0; padding: 44px 24px 40px 48px; }
+.la .r5-dwords .r5-disc { color: var(--r5-ink); }
+.la .r5-dstep { margin-top: auto; padding-top: 24px; }
+/* design 1: the arrows sit where the words end, on the card on show; the step's words end above them */
+.la .r5-d1 .r5-dcard { grid-template-columns: minmax(0, 55%) minmax(0, 1fr); }
+.la .r5-d1 .r5-dwords { padding: 44px 16px 100px 48px; }
+.la .r5-d1 .r5-pic-ai { --w: min(46cqw, 54cqh); }
+.la .r5-d1 .r5-ctrl { position: absolute; z-index: 6; left: 48px; bottom: 36px; }
+
+/* ---------- 4. Heading above, tight to the deck ---------- */
+.la .r5-d4-hd { display: flex; align-items: flex-end; justify-content: space-between; column-gap: 64px; margin-bottom: 24px; }
+.la .r5-d4 .r5-sub { margin-top: 12px; max-width: 760px; }
+.la .r5-d4 .r5-ctrl { flex-direction: row; }
+.la .r5-d4 .r5-ctrl .r5-of { order: -1; margin: 0 8px 0 0; }
+.la .r5-d4 > .la-wrap { display: flex; flex-direction: column; height: var(--r5-ch); }
+.la .r5-d4 .r5-deck { flex: 1 1 auto; height: auto; min-height: 0; }
+.la .r5-d4 .r5-dcard { grid-template-columns: minmax(0, 46%) minmax(0, 1fr); }
+.la .r5-d4 .r5-dstep { margin-top: 0; padding-top: 0; }
+.la .r5-d4 .r5-dwords { padding: 40px 24px 36px 44px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .la .r5-l { transform: none; translate: none; transition: none; }
+  .la .r5-dcard, .la .r5-tile, .la .r5-print, .la .r5-ostep, .la .r5-dcard::after { transition: none; }
+  .la .r5-run.is-playing [data-at="on"] * { animation: none !important; }
+}
+/* a card going from the left back to the right travels unseen (home-r5.js sets this for one frame) */
+.la .r5-jump, .la .r5-jump * { transition: none !important; }
+.la .r5-d4 .r5-hat { height: 84cqh; }
+
+/* main session, 2026-12-01: the page's 16 px between a section heading and its line, in every design (a later
+   margin reset had set it to 0, so the line sat against the heading) */
+.la .r5-brand h2.r5-h + p.r5-sub { margin-top: 16px; }

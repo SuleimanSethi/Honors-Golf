@@ -1,6 +1,7 @@
 // Buyer account pages for look A (UI-40 overview, UI-41 My designs, then UI-42 to UI-44; spec C-10): our pages, not Shopify's customer account pages (D-28).
 // One sample account drawn from one set of data, so every account page tells the same story. Prices are examples (OQ-3).
 // The account pages always show this demo account, never an empty view (owner's note on UI-40; sample data D-63).
+// The one exception is the review state ?state=empty on each page: what a new buyer with nothing saved sees (C-10).
 (function () {
   'use strict';
 
@@ -18,11 +19,12 @@
   ];
   // Buyers see three stages only: Received, In production, Shipped (D-31).
   var STAGES = [{ id: 'received', name: 'Received' }, { id: 'production', name: 'In production' }, { id: 'shipped', name: 'Shipped' }];
-  // Newest first. The price is what the order was placed at (example prices).
+  // Newest first. The price is what the order was placed at (example prices). needBy is the date the buyer picked in the
+  // cart (C-17, D-123): at least the 5-week lead time after the order (D-199); Honors confirms it, the site never promises it.
   var ORDERS = [
-    { number: '1047', placed: '2026-09-27', design: 'HGS-10431', qty: 24, price: 22, stage: 'received' },
-    { number: '1042', placed: '2026-09-18', design: 'HGS-10423', qty: 48, price: 20, stage: 'production' },
-    { number: '1036', placed: '2026-09-05', design: 'HGS-10377', qty: 12, price: 49, stage: 'shipped', shipped: '2026-09-15' }
+    { number: '1047', placed: '2026-09-27', design: 'HGS-10431', qty: 24, price: 22, stage: 'received', needBy: '2026-11-06' },
+    { number: '1042', placed: '2026-09-18', design: 'HGS-10423', qty: 48, price: 20, stage: 'production', needBy: '2026-10-30' },
+    { number: '1036', placed: '2026-09-05', design: 'HGS-10377', qty: 12, price: 49, stage: 'shipped', shipped: '2026-09-15', needBy: '2026-10-16' }
   ];
   // Most recent first, as every designer lists them (C-10).
   var LOGOS = [
@@ -30,6 +32,10 @@
     { name: 'pinecrest-logo.jpg', art: 'ring', uploaded: '2026-09-12' },
     { name: 'pinecrest-crest.svg', art: 'crest', uploaded: '2026-09-02' }
   ];
+  // Review state ?state=empty: the same signed-in buyer with nothing saved yet (C-10, UI-40 to UI-44). The default stays
+  // the demo account (D-63).
+  var EMPTY = new URLSearchParams(location.search).get('state') === 'empty';
+  if (EMPTY) { DESIGNS.length = 0; ORDERS.length = 0; LOGOS.length = 0; }
 
   function byId(id) { return document.getElementById(id); }
   function $$(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
@@ -39,6 +45,8 @@
     var o = { month: 'short', day: 'numeric', timeZone: 'UTC' }; if (withYear) o.year = 'numeric';
     return new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', o);
   }
+  // The need-by date as the buyer reads it: the weekday matters for an event ("Needed by Fri, Nov 6").
+  function needBy(o) { return 'Needed by ' + new Date(o.needBy + 'T00:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }); }
   function isHat(d) { return d.product === 'hat'; }
   function designOf(code) { return DESIGNS.filter(function (d) { return d.code === code; })[0]; }
   function usedIn(logoName) { return DESIGNS.filter(function (d) { return d.logo === logoName; }); }
@@ -122,7 +130,8 @@
           '<p class="lane-what">' + countOf(d, o.qty) + ', design ' + esc(o.design) + '</p></div>' +
         holeHtml(o) +
       '</div>' +
-      '<div class="lane-side"><p class="lane-total">' + money(o.qty * o.price) + '</p><p class="lane-date">' + when + '</p></div></li>';
+      '<div class="lane-side"><p class="lane-total">' + money(o.qty * o.price) + '</p><p class="lane-date">' + when + '</p>' +
+        '<p class="lane-need">' + needBy(o) + '</p></div></li>';
   }
 
   // ---- The overview's shelf: the chosen designs standing on one stage ----
@@ -192,12 +201,14 @@
       '<h3 class="od-h"><button type="button" class="od-row" id="od-row-' + n + '" aria-expanded="false" aria-controls="od-more-' + n + '">' +
         '<span class="od-pic">' + thumb(d) + '</span>' +
         '<span class="od-id"><span class="od-num">#' + n + '</span><span class="od-what">' + countOf(d, o.qty) + '</span></span>' +
-        '<span class="od-stage"><span class="od-stage-name">' + stage + '</span>' + stageMini(o) + '</span>' +
+        '<span class="od-stage"><span class="od-stage-name">' + stage + '</span>' + stageMini(o) + '<span class="od-need">' + needBy(o) + '</span></span>' +
         '<span class="od-sum"><span class="od-total">' + money(o.qty * o.price) + '</span><span class="od-when">' + when + '</span></span>' +
         '<span class="od-chev">' + CHEVRON + '</span>' +
       '</button></h3>' +
       '<div class="od-more" id="od-more-' + n + '" role="region" aria-labelledby="od-row-' + n + '" hidden>' +
         '<div class="od-where">' + holeHtml(o) + '<p class="od-now">' + stageNow(o, d) + '</p>' +
+          // The date is the buyer's ask, not a promise: Honors checks it while the order is new (C-17, D-123).
+          (o.stage === 'received' ? '<p class="od-need-note">Honors checks the date you need it by and gets in touch if it’s too tight.</p>' : '') +
           '<a class="text-link od-status" href="#" data-status="' + n + '">Order status and receipt</a></div>' +
         '<div class="od-design"><p class="od-name">' + productName(d) + '</p>' +
           '<p class="od-code"><a href="account-designs.html#' + code + '">Design ' + code + '</a></p>' +
@@ -231,7 +242,7 @@
   var OVERVIEW_DESIGNS = ['HGS-10423', 'HGS-10398'];
   function fill(name, html) { var list = document.querySelector('[data-list="' + name + '"]'); if (list) list.innerHTML = html; }
   fill('orders', ORDERS.slice(0, 3).map(orderLane).join(''));
-  fill('designs', OVERVIEW_DESIGNS.map(designOf).map(shelfItem).join(''));
+  fill('designs', OVERVIEW_DESIGNS.map(designOf).filter(Boolean).map(shelfItem).join(''));
   fill('logos', LOGOS.slice(0, 3).map(logoItem).join(''));
   fill('all-designs', DESIGNS.map(designTile).join(''));
   if (document.querySelector('[data-list="orders-now"]')) initOrders();
@@ -246,6 +257,54 @@
   var counts = { designs: DESIGNS.length, logos: LOGOS.length, orders: ORDERS.length };
   $$('[data-count]').forEach(function (n) { n.textContent = String(counts[n.getAttribute('data-count')]); });
 
+  // ---- A new buyer with nothing saved (review state ?state=empty; C-10, UI-40 to UI-44): each page says what will show
+  // there and how to start, and puts the products on the account's own grey shelf, each one a link to start from. ----
+  var START = [
+    { name: 'Hats', href: 'hat.html', img: 'img/hat-origin-001.webp' },
+    { name: 'Golf balls', href: './', img: '../shared/ball-titleist.webp' },
+    { name: 'Drinkware', href: 'accessory.html?brand=brawn-and-fox', img: 'img/tumbler-brawn-and-fox-white-tile.webp' },
+    { name: 'Apparel', href: 'shop.html?c=apparel', img: 'img/sd-sullivan-polo-herb-tile.webp' },
+    { name: 'Towels', href: 'towel.html', img: 'img/towel-bf-white-front.webp' },
+    { name: 'Caddy Kit', href: 'caddy.html', img: 'img/caddy-bf-white-tile.webp' }
+  ];
+  function startBlock(how) {
+    return '<div class="acct-empty" data-empty>' +
+      '<p class="empty-how">' + how + '</p>' +
+      '<ul class="empty-shelf" aria-label="Products to start with">' + START.map(function (p) {
+        return '<li><a class="empty-link" href="' + p.href + '"><span class="empty-pic"><img src="' + p.img + '" alt=""></span>' +
+          '<span class="empty-name">' + p.name + '</span></a></li>';
+      }).join('') + '</ul>' +
+      '<p class="empty-all"><a class="text-link" href="shop.html">Shop all products</a></p></div>';
+  }
+  if (EMPTY) showEmpty();
+  function showEmpty() {
+    var content = document.querySelector('.acct-content'); if (!content) return;
+    var page = (location.pathname.split('/').pop() || 'account.html').replace('.html', '');
+    var lede = content.querySelector('.gallery-lede');
+    var C = window.HonorsCart, lead = C && C.leadText ? ' The minimum lead time is ' + C.leadText(C.leadDays([])) + '.' : '';
+    // No logo is saved yet, so the masthead has no club mark; the side menu keeps the new buyer's view from page to page.
+    $$('[data-club-mark]').forEach(function (n) { n.hidden = true; });
+    $$('.side-nav a').forEach(function (a) { a.setAttribute('href', a.getAttribute('href') + '?state=empty'); });
+    if (page === 'account') {
+      $$('.acct-content > .acct-section').forEach(function (s) { s.hidden = true; });
+      content.insertAdjacentHTML('afterbegin', '<section class="acct-section" aria-labelledby="start-title">' +
+        '<div class="sec-head"><h2 id="start-title">Start your first design</h2>' +
+          '<div class="sec-links"><a class="btn btn-secondary btn-small" href="account-logos.html?state=empty">Upload a logo</a></div></div>' +
+        '<p class="gallery-lede">Your orders, designs and logos show here once you have them.</p>' +
+        startBlock('Pick a product and add your logo or lettering. Save the design to come back to it, or add it to your cart.') + '</section>');
+    } else if (page === 'account-designs') {
+      lede.textContent = 'Designs you save show here, each with its own number.';
+      lede.insertAdjacentHTML('afterend', startBlock('To start, pick a product, add your logo or lettering and choose Save design. You can change it until you order it.'));
+    } else if (page === 'account-logos') {
+      lede.textContent = 'Logos you upload show here, each tried on a golf ball and a hat. Upload a PNG, JPG, SVG or PDF, up to 25 MB.';
+      content.querySelector('.lg-list').insertAdjacentHTML('beforebegin', startBlock('A logo you upload here is ready in every designer. You can also start with a product and add your logo there.'));
+    } else if (page === 'account-orders') {
+      $$('.acct-content .review-note, .od-group').forEach(function (n) { n.hidden = true; });
+      lede.textContent = 'Orders you place show here, with where each one is and the date you need it by.';
+      lede.insertAdjacentHTML('afterend', startBlock('To start, design a product, add it to your cart and pick the date you need it by.' + lead));
+    }
+  }
+
   // Sign out goes through Shopify's customer accounts in the real store.
   var toastTimer;
   function showToast(msg) {
@@ -256,8 +315,8 @@
   var out = byId('sign-out');
   if (out) out.addEventListener('click', function () { showToast('In the real store, this signs you out and takes you to the home page.'); });
 
-  // ---- Reorder (UI-42): the same design at a chosen quantity, added to the cart (C-10); minimum and price breaks
-  // apply (C-3). The prices come from cart.js's own rules (the page reads them in cart.js's export mode, see
+  // ---- Reorder (UI-42): the same design at a chosen quantity, added to the cart (C-10); the minimum and Chuck's price per
+  // unit apply (C-3, D-181); the order discount is the cart's (D-179). The prices come from cart.js's own rules (the page reads them in cart.js's export mode, see
   // account-designs.html), so the dialog prices exactly as the cart and its drawer do. If an option of the design is
   // no longer sold, the reorder stops and points to the designer (D-33).
   var RULES = window.HonorsCartRules;
@@ -290,10 +349,6 @@
               '<button type="button" data-ro="inc">+</button></div>' +
               '<span class="ro-unit" data-ro="unit"></span></div>' +
             '<p class="ro-min" id="ro-min" data-ro="min"></p>' +
-            '<div class="ro-breaks" data-ro="breaks">' +
-              '<div class="ro-line" aria-hidden="true"><span class="ro-tick" style="left: 33.333%"></span><span class="ro-tick" style="left: 66.667%"></span>' +
-                '<img class="ro-ball" src="../shared/ball.webp" alt=""></div>' +
-              '<div class="ro-tiers" data-ro="tiers" role="group" aria-label="Price breaks"></div></div>' +
             '<div class="ro-total"><p class="ro-each" data-ro="each"></p><p class="ro-sum" data-ro="sum" aria-live="polite"></p></div>' +
             '<button type="button" class="btn btn-primary ro-add" data-ro="add">Add to cart</button>' +
           '</div>' +
@@ -309,26 +364,18 @@
     var cur = null, trigger = null, qty = 0;
 
     function rules(d) { return RULES.PRODUCTS[isHat(d) ? 'hat' : 'ball']; }
+    function priceOf(d) { return RULES.unitPrice({ product: isHat(d) ? 'hat' : 'ball', style: d.style, brand: d.brand }); }
     function unit(d, n) { return isHat(d) ? (n === 1 ? 'hat' : 'hats') : 'dozen'; }
     function each(d, price) { return money(price).replace('.00', '') + (isHat(d) ? ' each' : ' a dozen'); }
-    // Where the quantity sits on the line: each price break gets a third; the last one fills at twice its start.
-    function pos(d, n) {
-      var tiers = rules(d).tiers; if (n < tiers[0].min) return 0;
-      var i = 0; tiers.forEach(function (t, k) { if (n >= t.min) i = k; });
-      var lo = tiers[i].min, hi = i + 1 < tiers.length ? tiers[i + 1].min : tiers[i].min * 2;
-      return (i + Math.min(1, (n - lo) / (hi - lo))) / tiers.length * 100;
-    }
     function update() {
-      var d = cur, r = rules(d), short = !(qty >= r.min), t = RULES.tierFor(Math.max(qty, r.min), isHat(d) ? 'hat' : 'ball');
+      var d = cur, r = rules(d), short = !(qty >= r.min), price = priceOf(d);
       q('qty').value = qty ? String(qty) : '';
       q('unit').textContent = unit(d, qty);
       q('dec').disabled = qty <= r.min;
       q('min').textContent = short ? 'Minimum ' + r.min + ' ' + unit(d, r.min) + ' per design. Add more to reorder.' : 'Minimum ' + r.min + ' ' + unit(d, r.min) + ' per design.';
       q('min').classList.toggle('is-short', short);
-      q('breaks').style.setProperty('--at', pos(d, qty || 0).toFixed(2) + '%');
-      $$('.ro-tier').forEach(function (b) { b.setAttribute('aria-pressed', String(!short && Number(b.dataset.min) === t.min)); });
-      q('each').textContent = short ? 'Choose at least ' + r.min + ' ' + unit(d, r.min) + '.' : qty + ' ' + unit(d, qty) + ' at ' + each(d, t.price);
-      q('sum').textContent = short ? '' : money(qty * t.price);
+      q('each').textContent = short ? 'Choose at least ' + r.min + ' ' + unit(d, r.min) + '.' : qty + ' ' + unit(d, qty) + ' at ' + each(d, price);
+      q('sum').textContent = short ? '' : money(qty * price);
       q('add').disabled = short;
     }
     function setQty(n) { qty = Math.max(0, Math.min(9999, Math.round(n) || 0)); update(); }
@@ -351,18 +398,11 @@
         q('stop-link').textContent = 'Open the ' + name;
         q('stop-link').setAttribute('href', designerHref(d));
       } else {
-        q('tiers').innerHTML = rules(d).tiers.map(function (t) {
-          return '<button type="button" class="ro-tier" data-min="' + t.min + '" aria-pressed="false"><span class="ro-tier-range">' + esc(t.name) + '</span>' +
-            '<span class="ro-tier-price">' + each(d, t.price) + '</span></button>';
-        }).join('');
         q('dec').setAttribute('aria-label', isHat(d) ? 'One hat fewer' : 'One dozen fewer');
         q('inc').setAttribute('aria-label', isHat(d) ? 'One hat more' : 'One dozen more');
         setQty(o ? o.qty : rules(d).min);          // the last order's quantity, or the minimum
       }
-      // The ball is placed, not slid, when the dialog opens; it glides only when the buyer changes the quantity.
-      q('breaks').classList.add('is-placing');
       dlg.showModal();
-      requestAnimationFrame(function () { requestAnimationFrame(function () { q('breaks').classList.remove('is-placing'); }); });
       (gone ? q('stop-link') : q('qty')).focus();
     }
     function closeDialog() { if (dlg.open) dlg.close(); if (trigger && document.activeElement !== trigger) trigger.focus(); }
@@ -377,7 +417,6 @@
     q('inc').addEventListener('click', function () { setQty(qty + 1); });
     q('qty').addEventListener('input', function () { qty = Math.max(0, Math.min(9999, parseInt(q('qty').value, 10) || 0)); var v = q('qty').value; update(); q('qty').value = v; });
     q('qty').addEventListener('change', function () { setQty(qty); });
-    q('tiers').addEventListener('click', function (e) { var b = e.target.closest('.ro-tier'); if (b) setQty(Number(b.dataset.min)); });
 
     // Add to cart: the approved cart drawer (cart.js) takes the design and slides in, as it does from the designers.
     q('add').addEventListener('click', function () {
@@ -478,6 +517,8 @@
     function draw() {
       logoList.innerHTML = LOGOS.map(row).join('');
       $$('[data-count="logos"]').forEach(function (n) { n.textContent = String(LOGOS.length); });
+      // A new buyer's first saved logo takes the place of the how-to-start shelf.
+      if (EMPTY) { logoList.hidden = !LOGOS.length; $$('.acct-empty').forEach(function (n) { n.hidden = !!LOGOS.length; }); }
     }
     draw();
 

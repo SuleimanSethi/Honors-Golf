@@ -1,0 +1,52 @@
+/* The home page's system (round 5, 2026-12-01): one set of text colours, one type scale and one spacing rhythm for the
+   whole page, from the design critique (~/honors-home-material/reports/round5-critique.md) and the owner's words:
+   "we don't want green on the text" (text only: "not buttons or logo and stuff"); "everything feels so crammed in …
+   if you look at the Brawn and Fox website, everything is spaced out"; the spacing as a switch ("make it as a
+   variation"), then the owner's pick, Roomy (Brawn & Fox's rhythm, about 112 px between sections; some sections run
+   taller than a screen): "i like roomy for sure". Loaded last. */
+
+:root {
+  --hs-ink: #111111;    /* headings, names, prices, the open item, text links */
+  --hs-body: #525252;   /* body text */
+  --hs-soft: #6B6B6B;   /* sub-lines, captions, quieter items, small facts */
+  --hs-pad: 112px;      /* space above each section's heading */
+  --hs-gap: 40px;       /* heading block to content */
+}
+
+/* Text colour: the page's text tokens turn neutral; buttons, the logo and green grounds keep their own colours. */
+body.la, body.la .xb {
+  --ink: var(--hs-ink);
+  --muted: var(--hs-body);
+  --la-muted: var(--hs-body);
+  --la-meta: var(--hs-soft);
+  --sage: rgba(255, 255, 255, 0.72);
+}
+body.la { --a4-muted: var(--hs-body); --a4-meta: var(--hs-soft); }   /* Event packs' text tokens (its --a4-ink and --a4-forest also paint buttons, so their text uses are set below) */
+body.la .a4-tag, body.la .a4-pv, body.la .r3-card-price strong, body.la .r3-deck-at strong { color: var(--hs-ink); }
+body.la .ft nav a, body.la .ft-brand p, body.la .ft .placeholder, body.la .footer .placeholder { color: rgba(255, 255, 255, 0.72); }   /* the footer's sage text, neutral on its green ground */
+body.la .ft-base, body.la .ft-base span, body.la .ft-soon { color: rgba(255, 255, 255, 0.56); }
+body.la .hdr-row[aria-current="page"] .hdr-name, body.la .hdr-foot a { color: var(--hs-ink); }
+body.la .hdr-trigger:hover .hdr-link, body.la .hdr-item.is-open .hdr-link { text-decoration-color: var(--hs-ink); }
+/* ghost buttons' hover rings stay Pine (buttons keep their colours) */
+body.la .xb .b-btn-ghost:hover, body.la .xb .b-round:hover:not(:disabled) { box-shadow: inset 0 0 0 1px #12342A; }
+
+/* Type: one section heading size, one sub-line. */
+body.la #range h2, body.la .xb .b-feat .b-head h2, body.la #packs h2, body.la .a2-who h2 {
+  font-size: 48px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.08; color: var(--hs-ink);
+}
+body.la #range .la-sub, body.la .xb .b-feat .b-head p, body.la #packs .la-sub, body.la .a2-who .la-sub {
+  margin-top: 16px; font-size: 18px; font-weight: 400; line-height: 1.5; color: var(--hs-soft);
+}
+body.la .xb .b-story h2, body.la .a3-close h2 { font-size: 56px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
+
+/* Spacing: every section's heading sits --hs-pad below the section before it; its content --hs-gap below the heading. */
+body.la #range.a1-range, body.la .xb .b-section.b-feat, body.la #packs.a4-packs, body.la .a2-sec.a2-who { padding-top: var(--hs-pad); }
+body.la #range .a1-head, body.la .xb .b-feat .b-head, body.la #packs .a4-packs-head { margin-bottom: var(--hs-gap); }
+body.la .xb .b-story, body.la .a3-close { margin-top: var(--hs-pad); }
+
+/* The story band stands on plain white: no half-grey seam behind it (critique §5). */
+body.la .xb .b-story { background: none; }
+
+/* Common questions ends at its content; the photo band's --hs-pad above it is the whole gap (owner, 2026-12-01:
+   "theres too much space between the last two sections cut that down by half": 216 px became 112 px). */
+body.la #faq, body.la #faq .r6-v { padding-bottom: 0; }

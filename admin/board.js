@@ -41,6 +41,8 @@
       return d.product === 'hat' ? n + ' rope hats' : n + ' dozen golf balls';
     });
   }
+  // The buyer's need-by date (C-17), just the date: no judging of it (D-67).
+  function needBy(o) { return '<p class="kcard-need">Needed by <span>' + A.needBy(o) + '</span></p>'; }
   function goods(o) { return '<div class="goods">' + o.designs.map(function (c) { return A.thumb(A.DESIGNS[c]); }).join('') + '</div>'; }
   function inStage(o) {
     if (o.stage === 'shipped') return A.day(o.since);
@@ -66,13 +68,13 @@
     if (o.stage === 'shipped') {
       return '<article class="kcard is-shipped' + (o.flash ? ' is-moved' : '') + '" data-order="' + o.no + '" title="Open order #' + o.no + '">' + A.thumb(A.DESIGNS[o.designs[0]]) +
         '<div class="kcard-text"><h3 class="kcard-club">' + esc(A.BUYERS[o.buyer].club) + '</h3>' +
-        '<a class="kcard-no" href="' + orderHref(o) + '">#' + o.no + ', ' + A.day(o.since) + '</a></div></article>';
+        '<a class="kcard-no" href="' + orderHref(o) + '">#' + o.no + ', ' + A.day(o.since) + '</a>' + needBy(o) + '</div></article>';
     }
     return '<article class="' + cls + '" data-order="' + o.no + '">' +
       '<div class="kcard-main">' + goods(o) +
         '<div class="kcard-text"><h3 class="kcard-club">' + esc(A.BUYERS[o.buyer].club) + '</h3>' +
           '<a class="kcard-no" href="' + orderHref(o) + '">#' + o.no + '</a>' +
-          '<p class="kcard-items">' + items(o).join('<br>') + '</p></div></div>' +
+          '<p class="kcard-items">' + items(o).join('<br>') + '</p>' + needBy(o) + '</div></div>' +
       '<div class="kcard-foot">' + (hold ? '<span class="kcard-time">' + badge('On hold', 'warning') + ' ' + inStage(o) + '</span>'
         : '<span class="kcard-time">' + icon('clock', 16) + inStage(o) + '</span>') + '<span class="kcard-actions">' + moveBtn(o) + menuBtn(o) + '</span></div></article>';
   }
@@ -99,7 +101,7 @@
       '<div class="tabs" role="tablist" aria-label="Stages">' + tabs.map(function (t) {
         return '<button type="button" role="tab" aria-selected="' + (t.id === picked) + '" data-filter="' + t.id + '">' + t.name + ' <span class="n">' + t.n + '</span></button>';
       }).join('') + '</div>' +
-      '<table class="table ltable"><thead><tr><th class="col-goods"><span class="visually-hidden">Products</span></th><th>Order</th><th>Club</th><th>Items</th><th>Stage</th><th>In stage</th><th class="col-act"><span class="visually-hidden">Next step</span></th></tr></thead><tbody>' +
+      '<table class="table ltable"><thead><tr><th class="col-goods"><span class="visually-hidden">Products</span></th><th>Order</th><th>Club</th><th>Items</th><th>Needed by</th><th>Stage</th><th>In stage</th><th class="col-act"><span class="visually-hidden">Next step</span></th></tr></thead><tbody>' +
       rows.map(function (o) {
         var b = A.BUYERS[o.buyer];
         return '<tr data-order="' + o.no + '"' + (o.flash ? ' class="is-moved"' : '') + '>' +
@@ -107,6 +109,7 @@
           '<td><a class="row-link" href="' + orderHref(o) + '">#' + o.no + '</a></td>' +
           '<td><div class="cell-2"><span class="strong">' + esc(b.club) + '</span><span class="subdued">' + esc(b.name) + '</span></div></td>' +
           '<td><div class="cell-2">' + items(o).map(function (t) { return '<span class="nowrap">' + t + '</span>'; }).join('') + '</div></td>' +
+          '<td class="nowrap">' + A.needBy(o) + '</td>' +
           '<td>' + badge(stage(o.stage).name, TONES[o.stage]) + '</td>' +
           '<td class="nowrap">' + inStage(o) + '</td>' +
           '<td class="col-act">' + moveBtn(o) + menuBtn(o) + '</td></tr>';

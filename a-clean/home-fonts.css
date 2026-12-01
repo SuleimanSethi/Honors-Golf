@@ -1,0 +1,11 @@
+/* The home page's lettering: Plus Jakarta Sans (the owner's pick, 2026-12-01, home page only for now; the trial of six
+   pairings is in git history, 37bc419). html[data-hf="jakarta"] sets it; home-fonts.js marks large text (28 px and up:
+   headings, big prices, big lines) with .hf-display for the display weight and tracking. */
+
+html[data-hf="jakarta"] { --hf-body: "Plus Jakarta Sans", system-ui, sans-serif; --hf-head: "Plus Jakarta Sans", system-ui, sans-serif; --hf-w: 700; --hf-t: -0.035em; --hf-v: normal; }
+
+html[data-hf] body.la, html[data-hf] body.la * { font-family: var(--hf-body) !important; }
+html[data-hf] body.la .hf-display {
+  font-family: var(--hf-head) !important; font-weight: var(--hf-w) !important;
+  letter-spacing: var(--hf-t) !important; font-variation-settings: var(--hf-v);
+}

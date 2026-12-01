@@ -250,43 +250,367 @@
   }
 
   // ---- Stitches, in analysis pixels: [x1, y1, x2, y2] ----
+  // Satin in a wide shape (a stretch wider than 0.15 in, such as a logo's tree) runs one way across the whole shape, as a
+  // digitizer sets it: the shape's own stroke directions averaged into one. Following the direction field there made
+  // the stitches fan out and cross where it turns. Narrow strokes (lettering, rings) keep turning with the stroke.
+  // Answers each pixel's fixed angle, or NaN where the stitches follow the stroke.
+  function satinWays(p, W, H, sp) {
+    var M = p.mask, D = p.D, T = p.theta, b = p.bbox, lab = new Int32Array(W * H).fill(-1), way = new Float32Array(W * H).fill(NaN);
+    var wide = 0.15 * sp / LIMITS.spacing / 2, stack = [], x, y, i;   // half the width, in analysis pixels
+    for (y = b.y0; y <= b.y1; y++) for (x = b.x0; x <= b.x1; x++) {
+      i = y * W + x; if (!M[i] || lab[i] >= 0) continue;
+      var members = [], maxD = 0, C = 0, S = 0; lab[i] = i; stack.push(i);
+      while (stack.length) {
+        var j = stack.pop(), jx = j % W, jy = (j / W) | 0; members.push(j);
+        if (D[j] > maxD) maxD = D[j]; C += Math.cos(2 * T[j]); S += Math.sin(2 * T[j]);
+        if (jx > 0 && M[j - 1] && lab[j - 1] < 0) { lab[j - 1] = i; stack.push(j - 1); }
+        if (jx < W - 1 && M[j + 1] && lab[j + 1] < 0) { lab[j + 1] = i; stack.push(j + 1); }
+        if (jy > 0 && M[j - W] && lab[j - W] < 0) { lab[j - W] = i; stack.push(j - W); }
+        if (jy < H - 1 && M[j + W] && lab[j + W] < 0) { lab[j + W] = i; stack.push(j + W); }
+      }
+      if (maxD <= wide) continue;
+      var a = 0.5 * Math.atan2(S, C);
+      for (var k = 0; k < members.length; k++) way[members[k]] = a;
+    }
+    return way;
+  }
+  // Satin is laid the way an embroidery machine lays it: a column of stitches straight across each stroke, edge to
+  // edge, one beside the next along the stroke's centre line and turning with it, never crossing and never stopping
+  // partway across. The centre lines come from centreLines; a wide shape (satinWays) gets parallel rows instead.
+  // Where a column meets one that runs on through the join, it tucks under that one; the corners and serif tips no
+  // column reaches get short rows laid under the columns beside them. The stitches come back in the order they're
+  // drawn, bottom first, each carrying its group (`g`): the rows, then the gap rows, then the columns, the last laid
+  // first, so a column that tucks under another is drawn beneath it.
+  //
+  // The centre lines of one stroke shape, as chains of points [x, y, distance to the edge]: the shape thinned to one
+  // pixel (Zhang and Suen, as stitchRun), cut into pieces at every join, the short spurs thinning leaves in corners
+  // and serifs pruned, and two pieces that run straight on through a join (a crossbar's halves) joined into one chain.
+  // Each chain says whether it runs through joins others end at (`through`) and whether each end carries on to the
+  // shape's edge (`extA`, `extB`: a stroke's end or a corner) or tucks under a chain that runs through (false).
+  function centreLines(keep, D, W, x0, y0, x1, y1) {
+    var PW = x1 - x0 + 3, PH = y1 - y0 + 3, m = new Uint8Array(PW * PH), live = [], x, y, i, k, t;
+    var NB = [-PW - 1, -PW, -PW + 1, -1, 1, PW - 1, PW, PW + 1];
+    function gx(j) { return j % PW + x0 - 1; }
+    function gy(j) { return ((j / PW) | 0) + y0 - 1; }
+    function dAt(j) { return D[gy(j) * W + gx(j)]; }
+    function count(j) { var c = 0; for (var o = 0; o < 8; o++) c += m[j + NB[o]]; return c; }
+    for (y = y0; y <= y1; y++) for (x = x0; x <= x1; x++) if (keep(y * W + x)) { i = (y - y0 + 1) * PW + x - x0 + 1; m[i] = 1; live.push(i); }
+    for (var changed = true; changed;) {
+      changed = false;
+      for (var step = 0; step < 2; step++) {
+        var del = [];
+        for (k = 0; k < live.length; k++) {
+          i = live[k];
+          var p2 = m[i - PW], p3 = m[i - PW + 1], p4 = m[i + 1], p5 = m[i + PW + 1], p6 = m[i + PW], p7 = m[i + PW - 1], p8 = m[i - 1], p9 = m[i - PW - 1];
+          var B = p2 + p3 + p4 + p5 + p6 + p7 + p8 + p9; if (B < 2 || B > 6) continue;
+          var A = (!p2 && p3) + (!p3 && p4) + (!p4 && p5) + (!p5 && p6) + (!p6 && p7) + (!p7 && p8) + (!p8 && p9) + (!p9 && p2); if (A !== 1) continue;
+          if (step === 0 ? (p2 && p4 && p6) || (p4 && p6 && p8) : (p2 && p4 && p8) || (p2 && p6 && p8)) continue;
+          del.push(i);
+        }
+        if (del.length) { changed = true; for (k = 0; k < del.length; k++) m[del[k]] = 0; live = live.filter(function (j) { return m[j]; }); }
+      }
+    }
+    // Thinning leaves a pixel in some corners whose neighbours touch anyway (Yokoi's connectivity number is 1): taken
+    // away, every pixel along a line has two neighbours and only a join has three or more.
+    function simple(j) {
+      var e = 1 - m[j + 1], ne = 1 - m[j - PW + 1], n = 1 - m[j - PW], nw = 1 - m[j - PW - 1], w = 1 - m[j - 1], sw = 1 - m[j + PW - 1], s = 1 - m[j + PW], se = 1 - m[j + PW + 1];
+      return (e - e * ne * n) + (n - n * nw * w) + (w - w * sw * s) + (s - s * se * e) === 1;
+    }
+    for (t = 0; t < 2; t++) for (k = 0; k < live.length; k++) { i = live[k]; if (m[i] && count(i) >= 2 && simple(i)) m[i] = 0; }
+    live = live.filter(function (j) { return m[j]; });
+    // Nodes: each loose end, and each join (its touching pixels with three or more neighbours together).
+    var node = new Int32Array(PW * PH).fill(-1), nodes = [];
+    function addNode(px) {
+      var nd = { px: px, x: 0, y: 0, d: 0, ends: [] };
+      px.forEach(function (q) { node[q] = nodes.length; nd.x += gx(q) + 0.5; nd.y += gy(q) + 0.5; nd.d = Math.max(nd.d, dAt(q)); });
+      nd.x /= px.length; nd.y /= px.length; nodes.push(nd); return nodes.length - 1;
+    }
+    live.forEach(function (j) {
+      var c = count(j); if (node[j] >= 0 || c === 2 || c === 0) return;
+      var px = [j], st = [j]; node[j] = -2;
+      while (c > 2 && st.length) { var q = st.pop(); for (var o = 0; o < 8; o++) { var r = q + NB[o]; if (m[r] && node[r] === -1 && count(r) > 2) { node[r] = -2; px.push(r); st.push(r); } } }
+      addNode(px);
+    });
+    // Edges: the pixel runs between nodes.
+    var used = new Uint8Array(PW * PH), edges = [], seen = {};
+    function edge(a, b, path) {
+      var na = nodes[a], nb = nodes[b], pts = [[na.x, na.y, na.d]], len = 0;
+      path.forEach(function (j) { pts.push([gx(j) + 0.5, gy(j) + 0.5, dAt(j)]); });
+      pts.push([nb.x, nb.y, nb.d]);
+      for (var q = 1; q < pts.length; q++) len += Math.hypot(pts[q][0] - pts[q - 1][0], pts[q][1] - pts[q - 1][1]);
+      var e = { a: a, b: b, pts: pts, len: len, alive: true };
+      e.end = [{ e: e, side: 0 }, { e: e, side: 1 }]; na.ends.push(e.end[0]); nb.ends.push(e.end[1]); edges.push(e);
+    }
+    for (var a = 0; a < nodes.length; a++) nodes[a].px.forEach(function (q) {
+      for (var o = 0; o < 8; o++) {
+        var j = q + NB[o]; if (!m[j]) continue;
+        if (node[j] >= 0) { var key = Math.min(a, node[j]) + ',' + Math.max(a, node[j]); if (node[j] !== a && !seen[key]) { seen[key] = 1; edge(a, node[j], []); } continue; }
+        if (used[j]) continue;
+        var path = [], prev = q, cur = j, to = -1;
+        for (;;) {
+          used[cur] = 1; path.push(cur);
+          var next = -1;
+          for (var o2 = 0; o2 < 8; o2++) {
+            var r = cur + NB[o2]; if (r === prev || !m[r]) continue;
+            if (node[r] >= 0) { if (node[r] !== a || path.length > 2) { to = node[r]; break; } continue; }
+            if (!used[r]) next = r;
+          }
+          if (to >= 0 || next < 0) break;
+          prev = cur; cur = next;
+        }
+        if (to < 0) { if (path.length < 2) continue; to = addNode([path.pop()]); }
+        edge(a, to, path);
+      }
+    });
+    // Closed lines with no node on them (an O, a ring).
+    var chains = [];
+    live.forEach(function (j) {
+      if (used[j] || node[j] >= 0) return;
+      var path = [], cur = j;
+      for (;;) { used[cur] = 1; path.push(cur); var next = -1; for (var o = 0; o < 8; o++) { var r = cur + NB[o]; if (m[r] && !used[r] && node[r] < 0) { next = r; break; } } if (next < 0) break; cur = next; }
+      if (path.length < 4) return;
+      var pts = path.map(function (q) { return [gx(q) + 0.5, gy(q) + 0.5, dAt(q)]; }), len = 0;
+      for (var q = 0; q < pts.length; q++) { var nx = pts[(q + 1) % pts.length]; len += Math.hypot(nx[0] - pts[q][0], nx[1] - pts[q][1]); }
+      chains.push({ pts: pts, closed: true, through: 0, len: len });
+    });
+    // Prune spurs: a branch from a join to a loose end, shorter than the join is wide, is a corner or serif tip.
+    function deg(n) { var c = 0; nodes[n].ends.forEach(function (en) { if (en.e.alive) c++; }); return c; }
+    for (var again = true; again;) {
+      again = false;
+      edges.slice().sort(function (u, v) { return u.len - v.len; }).forEach(function (e) {
+        if (!e.alive || e.a === e.b) return;
+        var tip = deg(e.a) === 1 ? e.a : deg(e.b) === 1 ? e.b : -1, root = tip === e.a ? e.b : e.a;
+        if (tip >= 0 && deg(root) >= 2 && e.len < 1.5 * nodes[root].d + 2) { e.alive = false; again = true; }
+      });
+    }
+    // At each join, the branches that run straight on through it are paired: they become one chain.
+    function away(en) {
+      var P = en.e.pts, n = P.length, nd = nodes[en.side ? en.e.b : en.e.a], want = Math.min(en.e.len, Math.max(3, 1.5 * nd.d)), acc = 0, q;
+      function at(u) { return en.side ? P[n - 1 - u] : P[u]; }
+      for (q = 1; q < n - 1; q++) { acc += Math.hypot(at(q)[0] - at(q - 1)[0], at(q)[1] - at(q - 1)[1]); if (acc >= want) break; }
+      var dx = at(Math.min(q, n - 1))[0] - at(0)[0], dy = at(Math.min(q, n - 1))[1] - at(0)[1], l = Math.hypot(dx, dy) || 1;
+      return [dx / l, dy / l];
+    }
+    nodes.forEach(function (nd) {
+      var ends = nd.ends.filter(function (en) { return en.e.alive; }), dirs = ends.map(away), lim = ends.length === 2 ? -0.42 : -0.82;
+      nd.deg = ends.length;
+      for (;;) {
+        var best = null, bc = lim;
+        for (var u = 0; u < ends.length; u++) for (var v = u + 1; v < ends.length; v++) {
+          if (ends[u].link || ends[v].link) continue;
+          var c = dirs[u][0] * dirs[v][0] + dirs[u][1] * dirs[v][1]; if (c < bc) { bc = c; best = [u, v]; }
+        }
+        if (!best) break;
+        ends[best[0]].link = ends[best[1]]; ends[best[1]].link = ends[best[0]];
+        if (ends.length > 2) nd.through = true;
+      }
+    });
+    // Chains: follow the pairings from each chain's first edge to its last.
+    edges.forEach(function (e) {
+      if (!e.alive || e.done) return;
+      var cur = e, dir = 0, closed = false, guard = 0, l;
+      while ((l = cur.end[dir].link) && guard++ <= edges.length) {
+        if (l.e === e) { closed = true; cur = e; dir = 0; break; }
+        cur = l.e; dir = 1 - l.side;
+      }
+      var first = cur.end[dir], pts = [], through = 0, last;
+      for (;;) {
+        cur.done = true;
+        var P = dir ? cur.pts.slice().reverse() : cur.pts;
+        for (var u = pts.length ? 1 : 0; u < P.length; u++) pts.push(P[u]);
+        last = cur.end[1 - dir]; l = last.link;
+        if (!l || l.e.done) break;
+        if (nodes[l.side ? l.e.b : l.e.a].through) through++;
+        cur = l.e; dir = l.side;
+      }
+      if (closed && pts.length > 1) pts.pop();
+      var len = 0; for (var q = 1; q < pts.length; q++) len += Math.hypot(pts[q][0] - pts[q - 1][0], pts[q][1] - pts[q - 1][1]);
+      var na = nodes[first.side ? first.e.b : first.e.a], nb = nodes[last.side ? last.e.b : last.e.a];
+      chains.push({ pts: pts, closed: closed, through: through, len: len, extA: !closed && !na.through, extB: !closed && !nb.through });
+    });
+    return chains;
+  }
   function stitchSatin(p, W, H, sp, maxLen) {
-    var M = p.mask, T = p.theta, occ = new Uint8Array(W * H), out = [];
+    var M = p.mask, D = p.D, T = p.theta, b = p.bbox, way = satinWays(p, W, H, sp);
+    var own = new Int32Array(W * H).fill(-1), at = new Int32Array(W * H), cov = new Uint8Array(W * H), tuck = sp * 0.6 + 1;
+    var rowsWide = [], gaps = [], cols = [], x, y, i;
     function inside(x, y) { if (x < 0 || y < 0) return false; var xi = x | 0, yi = y | 0; return xi < W && yi < H && M[yi * W + xi] === 1; }
-    function reach(x, y, dx, dy) { var t = 0, lim = maxLen * 6; while (t < lim && inside(x + dx * (t + 0.5), y + dy * (t + 0.5))) t += 0.5; return t; }
-    function mark(x1, y1, x2, y2, rad) {
-      var len = Math.hypot(x2 - x1, y2 - y1), steps = Math.max(1, Math.ceil(len * 2)), r2 = rad * rad, R = Math.ceil(rad);
-      for (var k = 0; k <= steps; k++) {
-        var cx = x1 + (x2 - x1) * k / steps, cy = y1 + (y2 - y1) * k / steps;
-        for (var yy = Math.floor(cy - R); yy <= cy + R; yy++) for (var xx = Math.floor(cx - R); xx <= cx + R; xx++) {
-          if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
-          var ex = xx + 0.5 - cx, ey = yy + 0.5 - cy; if (ex * ex + ey * ey <= r2) occ[yy * W + xx] = 1;
+    function reach(x, y, dx, dy, ok, lim) { var t = 0; while (t < lim && ok(x + dx * (t + 0.5), y + dy * (t + 0.5))) t += 0.5; return t; }
+    // A stitch, split into staggered lengths when it's longer than one satin stitch may be.
+    function put(list, ax, ay, bx, by) {
+      var n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / maxLen));
+      if (n === 1) { list.push([ax, ay, bx, by]); return; }
+      var off = (list.length % 3) / 3, cuts = [0];
+      for (var k = 1; k < n; k++) cuts.push(Math.min(1, (k - 0.5 + off) / n));
+      cuts.push(1);
+      for (k = 0; k < cuts.length - 1; k++) list.push([ax + (bx - ax) * cuts[k], ay + (by - ay) * cuts[k], ax + (bx - ax) * cuts[k + 1], ay + (by - ay) * cuts[k + 1]]);
+    }
+    // Parallel rows across a region at one angle, `sp` apart and centred on it, each from one side of the region to
+    // the other (and on under the stitches beside it by up to `more`).
+    function rows(px, isIn, a, more, list) {
+      var dx = Math.cos(a), dy = Math.sin(a), nx = -dy, ny = dx, n0 = Infinity, n1 = -Infinity, t0 = Infinity, t1 = -Infinity;
+      px.forEach(function (j) { var x = j % W + 0.5, y = ((j / W) | 0) + 0.5, n = x * nx + y * ny, t = x * dx + y * dy; n0 = Math.min(n0, n); n1 = Math.max(n1, n); t0 = Math.min(t0, t); t1 = Math.max(t1, t); });
+      n0 -= 0.5; n1 += 0.5; t0 -= 1; t1 += 1;
+      var count = Math.max(1, Math.ceil((n1 - n0) / sp - 0.05)), step = (n1 - n0) / count;
+      function emit(nn, ta, tb) {
+        if (more) { ta -= reach(nx * nn + dx * ta, ny * nn + dy * ta, -dx, -dy, inside, more); tb += reach(nx * nn + dx * tb, ny * nn + dy * tb, dx, dy, inside, more); }
+        if (tb - ta >= 0.75) put(list, nx * nn + dx * ta, ny * nn + dy * ta, nx * nn + dx * tb, ny * nn + dy * tb);
+      }
+      for (var r = 0; r < count; r++) {
+        var nn = n0 + step * (r + 0.5), run = null, t;
+        for (t = t0; t <= t1; t += 0.5) {
+          var ins = isIn(nx * nn + dx * t, ny * nn + dy * t);
+          if (ins && run === null) run = t; else if (!ins && run !== null) { emit(nn, run - 0.25, t - 0.25); run = null; }
+        }
+        if (run !== null) emit(nn, run - 0.25, t - 0.25);
+      }
+    }
+    function member(lab, id) { return function (x, y) { if (x < 0 || y < 0) return false; var xi = x | 0, yi = y | 0; return xi < W && yi < H && lab[yi * W + xi] === id; }; }
+    // The part's separate shapes (as satinWays finds them): a wide one gets rows, a narrow one columns.
+    var lab = new Int32Array(W * H).fill(-1), comps = [], stack = [], chains = [];
+    for (y = b.y0; y <= b.y1; y++) for (x = b.x0; x <= b.x1; x++) {
+      i = y * W + x; if (!M[i] || lab[i] >= 0) continue;
+      var c = { id: comps.length, px: [], x0: x, y0: y, x1: x, y1: y }; lab[i] = c.id; stack.push(i);
+      while (stack.length) {
+        var j = stack.pop(), jx = j % W, jy = (j / W) | 0; c.px.push(j);
+        if (jx < c.x0) c.x0 = jx; if (jx > c.x1) c.x1 = jx; if (jy < c.y0) c.y0 = jy; if (jy > c.y1) c.y1 = jy;
+        if (jx > 0 && M[j - 1] && lab[j - 1] < 0) { lab[j - 1] = c.id; stack.push(j - 1); }
+        if (jx < W - 1 && M[j + 1] && lab[j + 1] < 0) { lab[j + 1] = c.id; stack.push(j + 1); }
+        if (jy > 0 && M[j - W] && lab[j - W] < 0) { lab[j - W] = c.id; stack.push(j - W); }
+        if (jy < H - 1 && M[j + W] && lab[j + W] < 0) { lab[j + W] = c.id; stack.push(j + W); }
+      }
+      comps.push(c);
+      var w0 = way[c.px[0]];
+      if (w0 === w0) { var list = []; rows(c.px, member(lab, c.id), w0, 0, list); rowsWide.push(list); }
+      else centreLines(function (q) { return lab[q] === c.id; }, D, W, c.x0, c.y0, c.x1, c.y1).forEach(function (ch) { chains.push(ch); });
+    }
+    // Columns: the chains that others tuck under first, then the longest.
+    chains.sort(function (u, v) { return v.through - u.through || v.len - u.len; });
+    chains.forEach(function (ch, id) { var list = []; column(ch, id, list); if (list.length) cols.push(list); });
+    function column(ch, id, list) {
+      var P = ch.pts, n = P.length; if (!n) return;
+      var hw = Math.max(1, P.map(function (q) { return q[2]; }).sort(function (u, v) { return u - v; })[n >> 1]);
+      // The centre line smoothed over most of the stroke's width, so the stitches turn evenly.
+      var h = Math.max(2, Math.round(hw * 0.8)), X = new Float64Array(n), Y = new Float64Array(n), L = new Float64Array(n), Dm = new Float64Array(n), u, v;
+      for (u = 0; u < n; u++) {
+        var w = ch.closed ? Math.min(h, (n - 1) >> 1) : Math.min(h, u, n - 1 - u), sx = 0, sy = 0;
+        for (v = -w; v <= w; v++) { var q = P[ch.closed ? (u + v + n) % n : u + v]; sx += q[0]; sy += q[1]; }
+        X[u] = sx / (2 * w + 1); Y[u] = sy / (2 * w + 1);
+      }
+      for (u = 1; u < n; u++) L[u] = L[u - 1] + Math.hypot(X[u] - X[u - 1], Y[u] - Y[u - 1]);
+      var end = L[n - 1], total = end + (ch.closed ? Math.hypot(X[0] - X[n - 1], Y[0] - Y[n - 1]) : 0);
+      if (end < 1) return;   // a dot with no line to follow: the gap rows stitch it
+      // The stroke's half-width: the narrowest within a stroke's width or so, so a join's wider middle doesn't
+      // stretch the stitches of the column running through it into the stroke that joins.
+      for (u = 0; u < n; u++) {
+        var mn = P[u][2];
+        for (v = u - 1; v >= 0 && L[u] - L[v] <= 1.5 * hw; v--) mn = Math.min(mn, P[v][2]);
+        for (v = u + 1; v < n && L[v] - L[u] <= 1.5 * hw; v++) mn = Math.min(mn, P[v][2]);
+        Dm[u] = mn;
+      }
+      function find(s) { var lo = 0, hi = n - 1; while (lo < hi) { var mid = (lo + hi + 1) >> 1; if (L[mid] <= s) lo = mid; else hi = mid - 1; } return lo; }
+      function inner(s) {
+        if (ch.closed) { s = ((s % total) + total) % total; if (s > end) { var f0 = (s - end) / ((total - end) || 1); return [X[n - 1] + (X[0] - X[n - 1]) * f0, Y[n - 1] + (Y[0] - Y[n - 1]) * f0]; } }
+        s = Math.max(0, Math.min(end, s));
+        var a = find(s), b2 = Math.min(n - 1, a + 1), f = L[b2] > L[a] ? (s - L[a]) / (L[b2] - L[a]) : 0;
+        return [X[a] + (X[b2] - X[a]) * f, Y[a] + (Y[b2] - Y[a]) * f];
+      }
+      function unit(dx, dy) { var l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l]; }
+      var span = Math.min(end, 2 * hw), pA = inner(span), pB = inner(end - span);
+      var oA = unit(X[0] - pA[0], Y[0] - pA[1]), oB = unit(X[n - 1] - pB[0], Y[n - 1] - pB[1]);
+      // Beyond a free end the centre line carries straight on, to the shape's edge.
+      function pos(s) { if (!ch.closed && s < 0) return [X[0] - oA[0] * s, Y[0] - oA[1] * s]; if (!ch.closed && s > end) return [X[n - 1] + oB[0] * (s - end), Y[n - 1] + oB[1] * (s - end)]; return inner(s); }
+      function tan(s) {
+        if (!ch.closed && s <= 0 && end > 0) return [-oA[0], -oA[1]];
+        if (!ch.closed && s >= end) return oB;
+        var e = Math.max(1.5, 0.6 * hw), p1 = inner(ch.closed ? s - e : Math.max(0, s - e)), p2 = inner(ch.closed ? s + e : Math.min(end, s + e));
+        return unit(p2[0] - p1[0], p2[1] - p1[1]);
+      }
+      function half(s) { return Dm[find(Math.max(0, Math.min(end, ch.closed ? ((s % total) + total) % total : s)))]; }
+      var k = 0;
+      // Inside the shape and not under another column (nor under this one's own stitches further back).
+      function ok(x, y) {
+        if (x < 0 || y < 0) return false; var xi = x | 0, yi = y | 0; if (xi >= W || yi >= H) return false;
+        var j = yi * W + xi; if (M[j] !== 1) return false;
+        var o = own[j]; return o < 0 || (o === id && (k - at[j] <= 3 || (ch.closed && at[j] <= 2 && k > 6)));
+      }
+      function make(s) {
+        var c = pos(s), tg = tan(s), nx = -tg[1], ny = tg[0], cap = 1.3 * half(s) + 1.5;
+        if (!ok(c[0], c[1])) return null;
+        var r1 = reach(c[0], c[1], -nx, -ny, ok, cap), r2 = reach(c[0], c[1], nx, ny, ok, cap);
+        // Stopped by another column before its edge: it tucks a little way under that one.
+        if (r1 < cap && inside(c[0] - nx * (r1 + 0.5), c[1] - ny * (r1 + 0.5))) r1 += reach(c[0] - nx * r1, c[1] - ny * r1, -nx, -ny, inside, tuck);
+        if (r2 < cap && inside(c[0] + nx * (r2 + 0.5), c[1] + ny * (r2 + 0.5))) r2 += reach(c[0] + nx * r2, c[1] + ny * r2, nx, ny, inside, tuck);
+        if (r1 + r2 < 0.5) return null;
+        return { ax: c[0] - nx * (r1 + 0.25), ay: c[1] - ny * (r1 + 0.25), bx: c[0] + nx * (r2 + 0.25), by: c[1] + ny * (r2 + 0.25), tx: tg[0], ty: tg[1] };
+      }
+      // How far apart two neighbouring stitches lie at their ends (the outer side of a curve fans out).
+      function gap(st, pr) { return Math.max(Math.abs((st.ax - pr.ax) * pr.tx + (st.ay - pr.ay) * pr.ty), Math.abs((st.bx - pr.bx) * pr.tx + (st.by - pr.by) * pr.ty)); }
+      // On the inside of a tight curve a stitch would cross the last ones: it's shortened to end where it meets them.
+      function trim(st, recent) {
+        var full = Math.hypot(st.bx - st.ax, st.by - st.ay);
+        for (var r = 0; r < recent.length; r++) {
+          var pr = recent[r], ex = st.bx - st.ax, ey = st.by - st.ay, fx = pr.bx - pr.ax, fy = pr.by - pr.ay, den = ex * fy - ey * fx;
+          if (Math.abs(den) < 1e-9) continue;
+          var gx = pr.ax - st.ax, gy = pr.ay - st.ay, uu = (gx * fy - gy * fx) / den, vv = (gx * ey - gy * ex) / den;
+          if (uu <= 0 || uu >= 1 || vv < 0 || vv > 1) continue;
+          if (uu < 0.5) { st.ax += ex * uu; st.ay += ey * uu; } else { st.bx = st.ax + ex * uu; st.by = st.ay + ey * uu; }
+        }
+        return Math.hypot(st.bx - st.ax, st.by - st.ay) >= Math.max(0.75, full * 0.3) ? st : null;
+      }
+      function claim(st) {
+        var R = 0.72 * sp, R0 = 0.6 * sp, vx = st.bx - st.ax, vy = st.by - st.ay, l2 = vx * vx + vy * vy || 1e-9;
+        var xa = Math.max(0, Math.floor(Math.min(st.ax, st.bx) - R)), xb = Math.min(W - 1, Math.ceil(Math.max(st.ax, st.bx) + R));
+        var ya = Math.max(0, Math.floor(Math.min(st.ay, st.by) - R)), yb = Math.min(H - 1, Math.ceil(Math.max(st.ay, st.by) + R));
+        for (var yy = ya; yy <= yb; yy++) for (var xx = xa; xx <= xb; xx++) {
+          var j = yy * W + xx; if (!M[j]) continue;
+          var px = xx + 0.5 - st.ax, py = yy + 0.5 - st.ay, tt = Math.max(0, Math.min(1, (px * vx + py * vy) / l2)), ex = px - vx * tt, ey = py - vy * tt, d2 = ex * ex + ey * ey;
+          if (d2 > R * R) continue;
+          cov[j] = 1; if (d2 <= R0 * R0 && own[j] < 0) { own[j] = id; at[j] = k; }
         }
       }
-    }
-    function seed(i) {
-      if (!M[i] || occ[i]) return;
-      var x = i % W, y = (i / W) | 0, a = T[i], dx = Math.cos(a), dy = Math.sin(a), cx = x + 0.5, cy = y + 0.5;
-      var t1 = reach(cx, cy, -dx, -dy), t2 = reach(cx, cy, dx, dy), len = t1 + t2 + 0.5;
-      // Satin crosses a stroke the short way: near a stroke's end the direction field can point along it, so a
-      // stitch much longer than the crossing at right angles takes that crossing instead.
-      var u1 = reach(cx, cy, dy, -dx), u2 = reach(cx, cy, -dy, dx);
-      if (len > 1.6 * (u1 + u2 + 0.5)) { var ox = dx; dx = -dy; dy = ox; t1 = u1; t2 = u2; len = t1 + t2 + 0.5; }
-      var ax = cx - dx * (t1 + 0.25), ay = cy - dy * (t1 + 0.25), bx = cx + dx * (t2 + 0.25), by = cy + dy * (t2 + 0.25);
-      var n = Math.max(1, Math.ceil(len / maxLen));
-      if (n === 1) out.push([ax, ay, bx, by]);
-      else {
-        // Split satin: long stitches broken into staggered lengths.
-        var off = (out.length % 3) / 3, cuts = [0];
-        for (var k = 1; k < n; k++) cuts.push(Math.min(1, (k - 0.5 + off) / n));
-        cuts.push(1);
-        for (k = 0; k < cuts.length - 1; k++) out.push([ax + (bx - ax) * cuts[k], ay + (by - ay) * cuts[k], ax + (bx - ax) * cuts[k + 1], ay + (by - ay) * cuts[k + 1]]);
+      var sA = 0, sB = ch.closed ? total - 0.5 * sp : end, e0;
+      if (ch.extA) { for (e0 = 0; e0 < 2.5 * P[0][2] + 3 && inside.apply(null, pos(-(e0 + 0.5))); e0 += 0.5); sA = -e0; }
+      if (ch.extB) { for (e0 = 0; e0 < 2.5 * P[n - 1][2] + 3 && inside.apply(null, pos(end + e0 + 0.5)); e0 += 0.5); sB = end + e0; }
+      if (!ch.closed) { var inset = Math.min(0.3 * sp, (sB - sA) / 2); sA += inset; sB -= inset; }
+      var s = sA, prev = null, recent = [];
+      while (s <= sB + 1e-6) {
+        var st = make(s), at_s = s;
+        if (st && prev && s - prev.s <= sp * 1.01) {
+          // Where the stitches fan out round the outside of a curve, a shorter step keeps them close there.
+          for (var d = s - prev.s; d > 0.3 * sp && gap(st, prev) > 1.2 * sp;) { var st2 = make(prev.s + d * 0.6); if (!st2) break; d *= 0.6; st = st2; at_s = prev.s + d; }
+        }
+        if (st) st = trim(st, recent);
+        if (!st) { s += sp * 0.5; continue; }
+        st.s = at_s; put(list, st.ax, st.ay, st.bx, st.by); claim(st); k++;
+        recent.push(st); if (recent.length > 3) recent.shift();
+        prev = st; s = at_s + sp;
       }
-      mark(ax, ay, bx, by, sp * 0.74);
     }
-    (p.ridge || []).forEach(seed);
-    var b = p.bbox;
-    for (var y = b.y0; y <= b.y1; y++) for (var x = b.x0; x <= b.x1; x++) seed(y * W + x);
+    // Gaps: what no column reached (a corner, a serif's tip, a dot too small to have a centre line), in rows across
+    // the stroke there, laid under the columns beside them.
+    var glab = new Int32Array(W * H).fill(-1), N8 = [-W - 1, -W, -W + 1, -1, 1, W - 1, W, W + 1];
+    comps.forEach(function (c) {
+      if (way[c.px[0]] === way[c.px[0]]) return;
+      c.px.forEach(function (i0) {
+        if (cov[i0] || D[i0] <= 1.5 || glab[i0] >= 0) return;
+        var px = [], st = [i0], g = i0; glab[i0] = g;
+        while (st.length) {
+          var j = st.pop(), jx = j % W; px.push(j);
+          for (var o = 0; o < 8; o++) {
+            var r = j + N8[o], rx = r % W; if (r < 0 || r >= W * H || Math.abs(rx - jx) > 1) continue;
+            if (lab[r] === c.id && !cov[r] && D[r] > 1.5 && glab[r] < 0) { glab[r] = g; st.push(r); }
+          }
+        }
+        if (px.length < 4) return;
+        var C = 0, S = 0; px.forEach(function (j) { C += Math.cos(2 * T[j]); S += Math.sin(2 * T[j]); });
+        rows(px, member(glab, g), 0.5 * Math.atan2(S, C), tuck, gaps);
+      });
+    });
+    var out = [], gi = 0;
+    function add(list) { if (!list.length) return; list.forEach(function (st) { st.g = gi; out.push(st); }); gi++; }
+    rowsWide.forEach(add); add(gaps);
+    for (var cI = cols.length - 1; cI >= 0; cI--) add(cols[cI]);
     return out;
   }
   function stitchFill(p, W, H, sp, L, deg) {
@@ -513,29 +837,60 @@
       drawShape(g); g.globalCompositeOperation = 'source-in'; g.fillStyle = 'rgb(128,128,128)'; g.fillRect(0, 0, w, h);
       return (layers[k] = { color: col, height: hgt, x: x, y: y, w: w, h: h });
     }
-    var tw = spPx * (q.style === 'outline' ? 1.5 : 1.4), rand = rng(hashStr(k)), LEVELS = 12, buckets = [];
-    q.stitches.forEach(function (st) {
+    var tw = spPx * (q.style === 'outline' ? 1.5 : 1.4), rand = rng(hashStr(k)), LEVELS = 12, buckets = [], columns = [];
+    // Satin: no shortened ends (a column's stitches run edge to edge and the shape's edge trims them; an end that meets
+    // another column lies under it), and the light follows the thread's direction alone, so it changes slowly round a
+    // curve, never stitch by stitch. Kept in the order stitchSatin gives, in runs of one light level.
+    if (q.style === 'satin') q.stitches.forEach(function (st) {
+      var x1 = ox + st[0] * s, y1 = oy + st[1] * s, x2 = ox + st[2] * s, y2 = oy + st[3] * s, len = Math.hypot(x2 - x1, y2 - y1);
+      if (len < 0.3) return;
+      var dx = (x2 - x1) / len, dy = (y2 - y1) / len, lv = Math.round((0.84 + 0.22 * sheen(dx, dy)) * 200), lit = -dy * LX + dx * LY;
+      var G = columns[columns.length - 1]; if (!G || G.g !== st.g) columns.push(G = { g: st.g, runs: [] });
+      var run = G.runs[G.runs.length - 1]; if (!run || run.lv !== lv) G.runs.push(run = { lv: lv, list: [] });
+      // The light side's offset scales with how squarely the thread's side faces the light, so it never jumps sides.
+      run.list.push([x1 - dx * 0.4, y1 - dy * 0.4, x2 + dx * 0.4, y2 + dy * 0.4, -dy * lit, dx * lit, -dy, dx]);
+    });
+    else q.stitches.forEach(function (st) {
       var x1 = ox + st[0] * s, y1 = oy + st[1] * s, x2 = ox + st[2] * s, y2 = oy + st[3] * s, len = Math.hypot(x2 - x1, y2 - y1);
       if (len < 0.3) return;
       var dx = (x2 - x1) / len, dy = (y2 - y1) / len, cut = Math.min(q.style === 'fill' ? 0.2 : 0.3, len * 0.1);
-      var f = 0.7 + 0.5 * sheen(dx, dy) + (rand() - 0.5) * 0.08, lv = Math.max(0, Math.min(LEVELS - 1, Math.round((f - 0.65) / 0.6 * (LEVELS - 1))));
+      // A gentle sheen: a thread lying across the light is a little lighter than one along it, never blown out, so
+      // close up a satin shape reads as smooth thread rather than streaks (the towel's stage is shown close up).
+      var f = 0.84 + 0.22 * sheen(dx, dy) + (rand() - 0.5) * 0.05, lv = Math.max(0, Math.min(LEVELS - 1, Math.round((f - 0.65) / 0.6 * (LEVELS - 1))));
       var nx = -dy, ny = dx; if (nx * LX + ny * LY < 0) { nx = -nx; ny = -ny; }
       (buckets[lv] = buckets[lv] || []).push([x1 + dx * cut, y1 + dy * cut, x2 - dx * cut, y2 - dy * cut, nx, ny]);
     });
     function path(ctx, list, off) { ctx.beginPath(); list.forEach(function (t) { ctx.moveTo(t[0] + t[4] * off, t[1] + t[5] * off); ctx.lineTo(t[2] + t[4] * off, t[3] + t[5] * off); }); }
     c.lineCap = g.lineCap = 'butt';
+    // Satin lies on its underlay: the shape in the thread's shaded tone first, so a hairline between two rows shows
+    // thread, not the fabric (it read as light lines across a satin shape close up).
+    if (q.style === 'satin') { drawShape(c); c.globalCompositeOperation = 'source-in'; c.fillStyle = shade(base, 0.62); c.fillRect(0, 0, w, h); c.globalCompositeOperation = 'source-over'; }
     buckets.forEach(function (list, lv) {
       if (!list) return;
       var f = 0.65 + lv / (LEVELS - 1) * 0.6;
-      // Each thread: darker where it dips into the fabric at its sides, its own color, then a fine glint on top.
+      // Each thread: darker where it dips into the fabric at its sides, its own color, then a soft light along its
+      // top (it was a bright fine glint, which read as light streaks across the shape close up).
       c.lineWidth = tw; c.strokeStyle = shade(base, f * 0.8); path(c, list, 0); c.stroke();
       c.lineWidth = tw * 0.68; c.strokeStyle = shade(base, f); path(c, list, tw * 0.05); c.stroke();
-      c.lineWidth = Math.max(0.6, tw * 0.2); c.strokeStyle = shade(base, f * 1.08 + 0.2); path(c, list, tw * 0.17); c.stroke();
+      c.globalAlpha = 0.55; c.lineWidth = Math.max(0.6, tw * 0.3); c.strokeStyle = shade(base, f + 0.1); path(c, list, tw * 0.12); c.stroke(); c.globalAlpha = 1;
       // Twisted strands along each thread.
       if (tw >= 3.2) { c.lineWidth = 0.55; c.strokeStyle = 'rgba(0,0,0,0.12)'; path(c, list, -tw * 0.22); c.stroke(); }
       // Height: each thread a little ridge.
       g.lineWidth = tw; g.strokeStyle = 'rgb(116,116,116)'; path(g, list, 0); g.stroke();
       g.lineWidth = tw * 0.5; g.strokeStyle = 'rgb(146,146,146)'; path(g, list, 0); g.stroke();
+    });
+    // Satin, group by group from the bottom up, each drawn whole layer by layer (every thread's dark sides, then the
+    // threads, then their light), so every stitch meets its neighbours the same way along the column.
+    function along(ctx, list, off, at) { ctx.beginPath(); list.forEach(function (t) { ctx.moveTo(t[0] + t[at] * off, t[1] + t[at + 1] * off); ctx.lineTo(t[2] + t[at] * off, t[3] + t[at + 1] * off); }); }
+    columns.forEach(function (G) {
+      c.lineWidth = tw; G.runs.forEach(function (r) { c.strokeStyle = shade(base, r.lv / 200 * 0.8); along(c, r.list, 0, 4); c.stroke(); });
+      c.lineWidth = tw * 0.68; G.runs.forEach(function (r) { c.strokeStyle = shade(base, r.lv / 200); along(c, r.list, tw * 0.05, 4); c.stroke(); });
+      c.globalAlpha = 0.55; c.lineWidth = Math.max(0.6, tw * 0.3);
+      G.runs.forEach(function (r) { c.strokeStyle = shade(base, r.lv / 200 + 0.1); along(c, r.list, tw * 0.12, 4); c.stroke(); });
+      c.globalAlpha = 1;
+      if (tw >= 3.2) { c.lineWidth = 0.55; c.strokeStyle = 'rgba(0,0,0,0.12)'; G.runs.forEach(function (r) { along(c, r.list, -tw * 0.22, 6); c.stroke(); }); }
+      g.lineWidth = tw; g.strokeStyle = 'rgb(116,116,116)'; G.runs.forEach(function (r) { along(g, r.list, 0, 4); g.stroke(); });
+      g.lineWidth = tw * 0.5; g.strokeStyle = 'rgb(146,146,146)'; G.runs.forEach(function (r) { along(g, r.list, 0, 4); g.stroke(); });
     });
     // Only inside the part (an outline's run lies along the edge or the middle of a line, so it keeps its own width).
     if (q.style !== 'outline') {

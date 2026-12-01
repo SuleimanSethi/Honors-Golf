@@ -36,7 +36,7 @@ body.sheet-page { background: var(--desk); color: var(--ink); font: 400 12.5px/1
 .sheet-title { text-align: right; }
 .sheet-title h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
 .sheet-title p { margin: 2px 0 0; color: var(--label); font-size: 13px; font-variant-numeric: tabular-nums; }
-.facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 24px; margin: 0; padding: 16px 0 6px; }
+.facts { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 24px; margin: 0; padding: 16px 0 6px; }
 .facts div { min-width: 0; }
 .facts dt { color: var(--label); font-size: 11px; }
 .facts dd { margin: 2px 0 0; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
